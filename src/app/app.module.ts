@@ -14,6 +14,7 @@ import { RegisterFormComponentTunisie } from './components/register-form-tunisie
 import { NavbarComponent } from './components/Navbar/Navbar.component';
 import { VerificationTelephoniqueComponent } from './components/Pop-Up-Verification-Telephonique/VerificationTelephonique.component';
 import { CompteCreerWithSucessComponent } from './components/Pop-Up-CompteCreerWithSucess/CompteCreerWithSucess.component';
+import { QuizComponent } from './components/quiz/quiz.component';
 
 
 @NgModule({
@@ -27,6 +28,7 @@ import { CompteCreerWithSucessComponent } from './components/Pop-Up-CompteCreerW
     RegisterCandidatTunisieComponent,
     VerificationTelephoniqueComponent,
     CompteCreerWithSucessComponent,
+    QuizComponent,
   ],
   imports: [
     BrowserModule,
