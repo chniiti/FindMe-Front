@@ -1,4 +1,4 @@
-import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
+import {  NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -14,9 +14,14 @@ import { RegisterFormComponentTunisie } from './components/register-form-tunisie
 import { NavbarComponent } from './components/Navbar/Navbar.component';
 import { VerificationTelephoniqueComponent } from './components/Pop-Up-Verification-Telephonique/VerificationTelephonique.component';
 import { CompteCreerWithSucessComponent } from './components/Pop-Up-CompteCreerWithSucess/CompteCreerWithSucess.component';
+
 import { SessionLoginComponent } from './pages/session-login/session-login.component';
 import { MotDePasseOublierComponent } from './pages/mot-de-passe-oublier/mot-de-passe-oublier.component';
 import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/reinitialiser-mot-passe.component';
+
+import { QuizComponent } from './components/quiz/quiz.component';
+
+
 
 @NgModule({
   declarations: [
@@ -29,9 +34,12 @@ import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/
     RegisterCandidatTunisieComponent,
     VerificationTelephoniqueComponent,
     CompteCreerWithSucessComponent,
+
     SessionLoginComponent,
     MotDePasseOublierComponent,
-    ReinitialiserMotPasseComponent
+    ReinitialiserMotPasseComponent,
+    QuizComponent,
+
   ],
   imports: [
     BrowserModule,
