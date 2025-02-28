@@ -1,9 +1,23 @@
-<nav class="container mx-auto flex items-center justify-between bg-gray-100">
-    <div class="text-[#FF7F37] text-xl font-semibold">Find Me</div>
-    <div class="space-x-6">
-        <a href="#" class="text-sm text-[#002160] hover:text-gray-200">Mission & Offre D'emploi</a>
-        <a href="#" class="text-sm text-[#002160] hover:text-gray-200">Accueil</a>                      
-      <button class="text-sm bg-blue-500 hover:bg-blue-400 px-4 py-2 rounded">Connexion</button>
-      <button class="text-sm text-[#002160] border border-[#1F78FF] px-4 py-2 rounded">Inscrit</button>
+<header class="bg-white shadow-md py-4 px-6 flex items-center justify-between">
+  <div class="text-2xl font-bold text-orange-500">Find Me</div>
+
+  <nav class="hidden sm:flex items-center space-x-4">
+    <a routerLink="/mission" routerLinkActive="text-blue-500" class="text-gray-700 hover:text-blue-500">Mission &
+      Offre D'emploi</a>
+    <a routerLink="/" routerLinkActive="text-blue-500" class="text-gray-700 hover:text-blue-500">Accueil</a>
+
+    <button routerLink="/login"
+      class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Connexion</button>
+    <button routerLink="/register" class="bg-blue-100 text-blue-700 font-bold py-2 px-4 rounded">Inscrit</button>
+  </nav>
+
+  <div class="sm:hidden">
+    <button (click)="toggleMenu()" class="focus:outline-none">☰</button>
+    <div *ngIf="isMenuOpen" class="absolute top-full right-0 bg-white shadow-md rounded-md mt-1 p-4">
+      <a routerLink="/mission" routerLinkActive="text-blue-500" class="block py-2">Mission & Offre D'emploi</a>
+      <a routerLink="/" routerLinkActive="text-blue-500" class="block py-2">Accueil</a>
+      <button routerLink="/login" class="block py-2">Connexion</button>
+      <button routerLink="/register" class="block py-2">Inscrit</button>
     </div>
-</nav>
+  </div>
+</header>

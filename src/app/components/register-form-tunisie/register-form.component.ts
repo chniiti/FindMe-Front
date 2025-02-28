@@ -16,7 +16,7 @@ export class RegisterFormComponentTunisie implements OnInit {
         firstName: ['', Validators.required],
         lastName: ['', Validators.required],
         email: ['', [Validators.required, Validators.email]],
-        country: ['', Validators.required],
+        country: ['Tunisie'],
         phoneNumber: ['', Validators.required],
         residenceType: ['', Validators.required],
         residenceCardNumber: ['', Validators.required],

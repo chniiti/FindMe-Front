@@ -18,7 +18,7 @@ export class RegisterFormComponentFrance implements OnInit {
         firstName: ['', Validators.required],
         lastName: ['', Validators.required],
         email: ['', [Validators.required, Validators.email]],
-        country: ['', Validators.required],
+        country: ['France'],
         phoneNumber: ['', Validators.required],
         residenceType: ['', Validators.required],
         residenceCardNumber: ['', Validators.required],
@@ -29,6 +29,7 @@ export class RegisterFormComponentFrance implements OnInit {
   }
 
   ngOnInit(): void {
+    
   }
 
   onSubmit() {
