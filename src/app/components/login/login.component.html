@@ -1,0 +1,78 @@
+<div class="flex justify-center items-center h-screen">
+    <div class="flex justify-center items-center w-full">
+
+        <div class="bg-white rounded-lg shadow-xl p-9 w-96 login ml-8">
+            <h2 class="text-2xl font-semibold mb-8 text-center text-gray-700">S'identifier</h2>
+
+            <form [formGroup]="login" (ngSubmit)="onSubmit()">
+                <div class="mb-8">
+                    <input type="email" formControlName="email" placeholder="Email"
+                        class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 bg-[#F0EFFF] text-[#A7A3FF] placeholder:text-[#A7A3FF] text-sm"
+                        [ngClass]="{'border-red-500': login.get('email')?.invalid && (login.get('email')?.dirty || login.get('email')?.touched)}">
+                    <div *ngIf="login.get('email')?.invalid && (login.get('email')?.dirty || login.get('email')?.touched)"
+                        class="text-red-500 text-sm mt-1">Please enter a valid email.</div>
+                </div>
+
+                <div class="mb-2">
+                    <div class="relative">
+                        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Mot de passe"
+                            class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-100 bg-[#F0EFFF] text-[#A7A3FF] placeholder:text-[#A7A3FF] text-sm"
+                            [ngClass]="{'border-red-500': login.get('password')?.invalid && (login.get('password')?.dirty || login.get('password')?.touched)}">
+                        <button type="button" class="absolute inset-y-0 right-0 px-4 py-2 focus:outline-none"
+                            (click)="togglePasswordVisibility()">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                stroke="currentColor" class="w-5 h-5 text-gray-400">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div *ngIf="login.get('password')?.invalid && (login.get('password')?.dirty || login.get('password')?.touched)"
+                        class="text-red-500 text-sm mt-1">Password is required.</div>
+                </div>
+
+                <div class="flex items-center justify-end mb-5">
+                    <div>
+                        <a href="#" class="text-xs text-blue-500 hover:underline">Mot de passe oublié ?</a>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="bg-[#7367F0] hover:bg-[#5A50D7] text-white font-bold py-2 px-4 rounded-lg w-full shadow-md">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="mt-4 space-x-2 flex justify-center">
+                <!-- Google Button -->
+                <button
+                    class="bg-white text-[#7367F0] border border-[#7367F0] hover:bg-gray-50 font-semibold py-2 px-4 rounded-lg shadow-sm  flex items-center justify-center">
+                    <svg class="inline-block w-5 h-5 mr-2" viewBox="0 0 48 48">
+                        <defs>
+                            <path id="a"
+                                d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.7 6.3 29.1 4 24 4c-11.3 0-20.5 9.2-20.5 20.5S12.7 45 24 45c12.4 0 22.5-10.3 22.5-22.5.0-1.7-.2-3.4-.5-5z" />
+                        </defs>
+                        <clipPath id="b">
+                            <use xlink:href="#a" overflow="visible" />
+                        </clipPath>
+                        <path clip-path="url(#b)" fill="#FBBC05" d="M0 37V11l17 13z" />
+                        <path clip-path="url(#b)" fill="#EA4335" d="M0 11l17 13 7-6.1L48 14V0H0z" />
+                        <path clip-path="url(#b)" fill="#34A853" d="M0 37l30-23 7.9 1L48 48H0z" />
+                        <path clip-path="url(#b)" fill="#4285F4" d="M48 48L17 24 24 16H0z" />
+                    </svg>
+                    Google
+                </button>
+                <!-- LinkedIn Button -->
+                <button
+                    class="bg-white text-[#7367F0] border border-[#7367F0] hover:bg-gray-50 font-semibold py-2 px-4 rounded-lg shadow-sm  flex items-center justify-center">
+                    <svg class="inline-block w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M20.447,20.448H17.234V14.911c0-1.314-0.468-2.216-1.541-2.216c-0.841,0-1.359,0.561-1.577,1.102 c-0.081,0.192-0.101,0.459-0.101,0.727v6.021h-3.214c0,0,0.043-9.799,0-10.799h3.214v1.714c0,0,0.021,0.032,0.049,0.067 c0.339,0.491,0.946,1.184,1.924,1.184c1.309,0,2.271-0.864,2.271-2.946c0-1.399-1.004-2.295-2.527-2.295 c-1.829,0-3.021,1.25-3.021,1.25H7.987V7.763h3.342c0,0,0.417-0.684,1.728-0.684c1.38,0,2.557,0.926,2.557,2.908v6.793H20.447z M3.558,7.763h3.224v12.685H3.558V7.763z M5.169,0c-2.907,0-5.262,2.355-5.262,5.262c0,2.907,2.355,5.262,5.262,5.262 c2.907,0,5.262-2.355,5.262-5.262C10.431,2.355,8.076,0,5.169,0z" />
+                    </svg>
+                    LinkedIn
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
