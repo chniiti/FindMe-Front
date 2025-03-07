@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-register-form-tunisie',
@@ -11,7 +13,9 @@ export class RegisterFormComponentTunisie implements OnInit {
   showPassword = false;
   showConfirmPassword = false;
   showPopup = false
-  constructor(private fb: FormBuilder) {
+  showJobVerificationPopup = false;
+
+  constructor(private fb: FormBuilder, private router: Router) {
       this.registerFormTunisie = this.fb.group({
         firstName: ['', Validators.required],
         lastName: ['', Validators.required],
@@ -54,5 +58,9 @@ export class RegisterFormComponentTunisie implements OnInit {
 
   toggleConfirmPasswordVisibility() {
     this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  navigateToVerifPage() {
+    this.router.navigate(['/verif']);
   }
 }

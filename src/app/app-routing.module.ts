@@ -10,19 +10,31 @@ import { AcceuilFindMeComponent } from './pages/acceuil-find-me/acceuil-find-me.
 
 
 import { QuizComponent } from './components/quiz/quiz.component';
+import { CvInformationPersonnellesComponent } from './pages/cv-information-personnelles/cv-information-personnelles.component';
+import { LoginPageComponent } from './pages/login-page/login-page.component';
+import { VerificationComponent } from './components/verification/verification.component';
+import { QuizSeulepageComponent } from './components/quiz-seulepage/quiz-seulepage.component';
+import { PopupSuccessQuizComponent } from './components/popup-success-quiz/popup-success-quiz.component';
+import { PopupEchecQuizComponent } from './components/popup-echec-quiz/popup-echec-quiz.component';
+import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
 
 
 const routes: Routes = [
   { path: '', redirectTo: 'register-france', pathMatch: 'full' }, // Default Route
   { path: 'register-france', component: RegisterCandidatFranceComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
-
   { path: 'session-login', component: SessionLoginComponent },
   { path: 'mot-de-passe-oublier', component: MotDePasseOublierComponent },
   { path: 'reinitialiser-mot-passe', component: ReinitialiserMotPasseComponent },
   { path: 'acceuil-find-me', component: AcceuilFindMeComponent },
-
-  {path:'quiz', component: QuizComponent}
+  { path:'quiz', component: QuizComponent},
+  { path: 'sidebar-header-pages', component:CvInformationPersonnellesComponent},
+  { path: 'login', component:LoginPageComponent},
+  { path: 'verif', component: VerificationComponent},
+  { path: 'quiz-popup', component: QuizSeulepageComponent},
+  { path: 'pop-up-success-quiz', component: PopupSuccessQuizComponent},
+  { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
+  { path: 'upload-cv', component: UploadCvPdfComponent}
 
 ];
 
