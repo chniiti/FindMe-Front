@@ -9,14 +9,14 @@
             class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 bg-[#F0EFFF] text-[#A7A3FF] placeholder:text-[#A7A3FF]"
             [ngClass]="{'border-red-500': registerFormFrance.get('firstName')?.invalid && (registerFormFrance.get('firstName')?.dirty || registerFormFrance.get('firstName')?.touched)}">
           <div *ngIf="registerFormFrance.get('firstName')?.invalid && (registerFormFrance.get('firstName')?.dirty || registerFormFrance.get('firstName')?.touched)"
-            class="text-red-500 text-sm mt-1">Prénom est obligatoire.</div>
+            class="text-red-500 text-sm mt-1">Nom est obligatoire.</div>
         </div>
         <div>
           <input type="text" formControlName="lastName" placeholder="Prénom"
             class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 bg-[#F0EFFF] text-[#A7A3FF] placeholder:text-[#A7A3FF]"
             [ngClass]="{'border-red-500': registerFormFrance.get('lastName')?.invalid && (registerFormFrance.get('lastName')?.dirty || registerFormFrance.get('lastName')?.touched)}">
           <div *ngIf="registerFormFrance.get('lastName')?.invalid && (registerFormFrance.get('lastName')?.dirty || registerFormFrance.get('lastName')?.touched)"
-            class="text-red-500 text-sm mt-1">Nom est obligatoire.</div>
+            class="text-red-500 text-sm mt-1">Prénom est obligatoire.</div>
         </div>
       </div>
 
@@ -124,8 +124,7 @@
     <button type="submit" (click)="openPopup()"
       class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50">Créer
       un compte</button>
-
-      <app-VerificationTelephonique *ngIf="showPopup" (close)="closePopup()"></app-VerificationTelephonique>
+      <app-CompteCreerWithSucess *ngIf="showPopup" (close)="closePopup()" [successMessage]="'Votre compte a été mis à jour avec succès'"></app-CompteCreerWithSucess>
      
   </form>
 

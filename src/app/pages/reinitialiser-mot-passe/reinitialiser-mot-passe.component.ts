@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { ApiRoutingService } from '../../services/api-routing.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-reinitialiser-mot-passe',
@@ -10,8 +12,13 @@ export class ReinitialiserMotPasseComponent implements OnInit {
   resetPasswordForm: FormGroup;
   passwordVisible = false;
   confirmPasswordVisible = false;
+  token: string;
+  successMessage: string | null = null;
+  errorMessage: string | null = null;
+  showPopup = false;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private apiRoutingService: ApiRoutingService, private route: ActivatedRoute) {
+    this.token = this.route.snapshot.queryParams['token'];
     this.resetPasswordForm = this.fb.group({
       password: ['', [Validators.required, Validators.minLength(6)]],
       confirmPassword: ['', Validators.required]
@@ -36,12 +43,30 @@ export class ReinitialiserMotPasseComponent implements OnInit {
   }
 
   onSubmit() {
+
     if (this.resetPasswordForm.valid) {
       console.log('Formulaire valide, envoi des données...');
-      // Ajoutez ici la logique d'envoi des données
+      const password = this.resetPasswordForm.get('password')!.value;
+      const confirmPassword = this.resetPasswordForm.get('confirmPassword')!.value;
+      const body = {
+        password,
+        confirmPassword,
+        token: this.token
+      };
+      this.apiRoutingService.requestApi('/reset-password', body).subscribe(
+        response => {
+          console.log('Password reset response:', response);
+          this.openPopup();
+          this.errorMessage = null;
+        },
+        error => {
+          console.error('Error resetting password:', error);
+          this.errorMessage = 'Lien expiré. ';
+          this.successMessage = null;
+        }
+      );
     } else {
       console.log('Formulaire invalide');
-      // Affichez les erreurs ou effectuez d'autres actions
       Object.keys(this.resetPasswordForm.controls).forEach(key => {
         this.resetPasswordForm.get(key)!.markAsTouched();
       });
@@ -54,5 +79,12 @@ export class ReinitialiserMotPasseComponent implements OnInit {
 
   toggleConfirmPasswordVisibility() {
     this.confirmPasswordVisible = !this.confirmPasswordVisible;
+  }
+  openPopup() {
+    this.showPopup = true;
+  }
+
+  closePopup() {
+    this.showPopup = false;
   }
 }
