@@ -9,14 +9,14 @@
                         class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 bg-[#F0EFFF] text-[#A7A3FF] placeholder:text-[#A7A3FF]"
                         [ngClass]="{'border-red-500': registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)}">
                     <div *ngIf="registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)"
-                        class="text-red-500 text-sm mt-1">Prénom est obligatoire.</div>
+                        class="text-red-500 text-sm mt-1">Nom est obligatoire.</div>
                 </div>
                 <div>
                     <input type="text" formControlName="lastName" placeholder="Prénom"
                         class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-200 bg-[#F0EFFF] text-[#A7A3FF] placeholder:text-[#A7A3FF]"
                         [ngClass]="{'border-red-500': registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)}">
                     <div *ngIf="registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)"
-                        class="text-red-500 text-sm mt-1">Nom est obligatoire.</div>
+                        class="text-red-500 text-sm mt-1">Prénom est obligatoire.</div>
                 </div>
             </div>
 

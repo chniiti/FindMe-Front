@@ -20,6 +20,7 @@ import { MotDePasseOublierComponent } from './pages/mot-de-passe-oublier/mot-de-
 import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/reinitialiser-mot-passe.component';
 
 import { QuizComponent } from './components/quiz/quiz.component';
+import { provideHttpClient, withFetch } from '@angular/common/http';
 
 
 
@@ -51,7 +52,7 @@ import { QuizComponent } from './components/quiz/quiz.component';
   ],
 
   providers: [
-    provideClientHydration(),
+    provideClientHydration(), provideHttpClient(withFetch()),
   ],
   bootstrap: [AppComponent]
 })

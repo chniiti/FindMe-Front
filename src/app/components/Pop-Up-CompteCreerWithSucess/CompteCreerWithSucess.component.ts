@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-CompteCreerWithSucess',
   templateUrl: './CompteCreerWithSucess.component.html',
-  styleUrl: './CompteCreerWithSucess.component.scss'
+  styleUrls: ['./CompteCreerWithSucess.component.scss'] // Corrected styleUrl to styleUrls
 })
 export class CompteCreerWithSucessComponent {
+
+  @Input() successMessage: string = 'votre compte a été créé avec succès';
 
 }
