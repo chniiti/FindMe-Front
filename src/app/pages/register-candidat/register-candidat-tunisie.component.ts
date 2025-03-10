@@ -90,4 +90,7 @@ registerFormTunisie: FormGroup;
   openSuccessPopup() {
     this.showSuccessPopup = true;
   }
+  navigateToVerifPage() {
+    this.router.navigate(['/verif']);
+  }
 }

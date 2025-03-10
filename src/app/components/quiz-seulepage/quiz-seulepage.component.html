@@ -1,0 +1,334 @@
+<div class="relative flex flex-col bg-gray-400">
+    <button
+      (click)="closeQuizPopup()"
+      class="absolute top-2 right-2 text-gray-500 hover:text-gray-700 focus:outline-none"
+    >
+      <svg
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M6 18L18 6M6 6l12 12"
+        />
+      </svg>
+    </button>
+    <div class="overflow-y-auto" style="padding: 20px">
+      <main class="container mx-auto flex-grow flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl w-1/2">
+          <section>
+            <div class="p-4">
+              <div>
+                <p class="text-[11px] text-gray-400">
+                  {{ startDate.toLocaleDateString('fr-FR', {
+                  weekday: 'long',
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  }) }} - {{ startTime }}
+                </p>
+              </div>
+              <h1 class="text-2xl font-semibold text-gray-800 mt-2">
+                Test D’évaluation
+              </h1>
+  
+              <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <p class="font-bold text-black">Merci d'avoir participé</p>
+                <p class="text-gray-600 mt-1">
+                  Veuillez répondre à cette question avant de passer à l'étape
+                  suivante.
+                </p>
+              </div>
+              <form [formGroup]="quizForm" (ngSubmit)="submitQuiz()">
+                <!-- All Quizzes on One Page -->
+                <div class="p-9">
+                  <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">
+                      Quiz 1: Notions de Base en Programmation
+                    </h3>
+                    <div class="space-y-3">
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz1"
+                          type="radio"
+                          value="10"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">A) 10</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz1"
+                          type="radio"
+                          value="37"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">B) 37</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz1"
+                          type="radio"
+                          value="Erreur de syntaxe"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">C) Erreur de syntaxe</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz1"
+                          type="radio"
+                          value="null"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">D) null</span>
+                      </label>
+                    </div>
+                  </div>
+  
+                  <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">
+                      Quiz 2: Concepts de Réseau
+                    </h3>
+                    <div class="space-y-3">
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz2"
+                          type="radio"
+                          value="127.0.0.1"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">A) 127.0.0.1</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz2"
+                          type="radio"
+                          value="192.168.0.1"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">B) 192.168.0.1</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz2"
+                          type="radio"
+                          value="8.8.8.8"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">C) 8.8.8.8</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz2"
+                          type="radio"
+                          value="255.255.255.0"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">D) 255.255.255.0</span>
+                      </label>
+                    </div>
+                  </div>
+  
+                  <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">
+                      Quiz 3: Sécurité Informatique
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                      <button
+                        type="button"
+                        class="bg-gray-200 hover:bg-gray-300 rounded py-2 px-4 text-sm text-gray-700 focus:outline-none"
+                        (click)="quizForm.get('quiz3')?.setValue('Antivirus')"
+                        [ngClass]="{
+                          'bg-blue-300':
+                            quizForm.get('quiz3')?.value === 'Antivirus'
+                        }"
+                      >
+                        A) Antivirus
+                      </button>
+                      <button
+                        type="button"
+                        class="bg-gray-200 hover:bg-gray-300 rounded py-2 px-4 text-sm text-gray-700 focus:outline-none"
+                        (click)="quizForm.get('quiz3')?.setValue('Spyware')"
+                        [ngClass]="{
+                          'bg-blue-300': quizForm.get('quiz3')?.value === 'Spyware'
+                        }"
+                      >
+                        B) Spyware
+                      </button>
+                      <button
+                        type="button"
+                        class="bg-gray-200 hover:bg-gray-300 rounded py-2 px-4 text-sm text-gray-700 focus:outline-none"
+                        (click)="quizForm.get('quiz3')?.setValue('Firewall')"
+                        [ngClass]="{
+                          'bg-blue-300':
+                            quizForm.get('quiz3')?.value === 'Firewall'
+                        }"
+                      >
+                        C) Firewall
+                      </button>
+                      <button
+                        type="button"
+                        class="bg-gray-200 hover:bg-gray-300 rounded py-2 px-4 text-sm text-gray-700 focus:outline-none"
+                        (click)="quizForm.get('quiz3')?.setValue('Proxy')"
+                        [ngClass]="{
+                          'bg-blue-300': quizForm.get('quiz3')?.value === 'Proxy'
+                        }"
+                      >
+                        D) Proxy
+                      </button>
+                    </div>
+                  </div>
+  
+                  <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">
+                      Quiz 4: Systèmes d'Exploitation
+                    </h3>
+                    <div class="space-y-3">
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz4"
+                          type="radio"
+                          value="Windows"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">A) Windows</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz4"
+                          type="radio"
+                          value="MacOS"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">B) MacOS</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz4"
+                          type="radio"
+                          value="Linux"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">C) Linux</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz4"
+                          type="radio"
+                          value="Android"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">D) Android</span>
+                      </label>
+                    </div>
+                  </div>
+  
+                  <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">
+                      Quiz 5: Langages de Programmation
+                    </h3>
+                    <div class="space-y-3">
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz5"
+                          type="radio"
+                          value="Java"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">A) Java</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz5"
+                          type="radio"
+                          value="Python"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">B) Python</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz5"
+                          type="radio"
+                          value="C++"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">C) C++</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz5"
+                          type="radio"
+                          value="JavaScript"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">D) JavaScript</span>
+                      </label>
+                    </div>
+                  </div>
+  
+                  <div class="mb-6">
+                    <h3 class="text-lg font-medium text-gray-700 mb-3">
+                      Quiz 6: Bases de Données
+                    </h3>
+                    <div class="space-y-3">
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz6"
+                          type="radio"
+                          value="MySQL"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">A) MySQL</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz6"
+                          type="radio"
+                          value="PostgreSQL"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">B) PostgreSQL</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz6"
+                          type="radio"
+                          value="MongoDB"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">C) MongoDB</span>
+                      </label>
+                      <label class="flex items-center">
+                        <input
+                          formControlName="quiz6"
+                          type="radio"
+                          value="SQLite"
+                          class="form-radio h-5 w-5 text-blue-600"
+                        />
+                        <span class="ml-2 text-gray-700">D) SQLite</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex justify-end m-6">
+                  <button
+                    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                    type="submit"
+                    [disabled]="!quizForm.valid"
+                  >
+                    Envoyer
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>

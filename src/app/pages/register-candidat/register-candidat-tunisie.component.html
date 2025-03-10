@@ -120,12 +120,12 @@
                <div class="identification-metier-class">
                   <div
                       class="checkbox">
-                      <input type="checkbox" class="sr-only peer" id="toggleSwitch">
-                      <label for="toggleSwitch"
+                      <input type="checkbox" class="sr-only peer" id="toggleSwitch" >
+                      <button for="toggleSwitch" (click)="navigateToVerifPage()"
                           class="absolute cursor-pointer inset-0 flex items-center rounded-full peer-checked:bg-purple-600 peer-checked:border-purple-600 peer-checked:justify-end transition-all duration-200">
                           <span
                               class="w-4 h-4 bg-white rounded-full shadow-md transform transition-transform duration-200 peer-checked:translate-x-4"></span>
-                      </label>
+                      </button>
                   </div>
                   <label for="jobIdentification" class="text-sm text-gray-700">Identification de Métier *</label>
               </div>

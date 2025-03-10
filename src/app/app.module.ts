@@ -19,8 +19,21 @@ import { MotDePasseOublierComponent } from './pages/mot-de-passe-oublier/mot-de-
 import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/reinitialiser-mot-passe.component';
 
 import { QuizComponent } from './components/quiz/quiz.component';
+
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { RegisterCandidatTunisieComponent } from './pages/register-candidat/register-candidat-tunisie.component';
+
+import { CreezCvComponent } from './components/creez-cv/creez-cv.component';
+import { LoginComponent } from './components/login/login.component';
+import { PopupEchecQuizComponent } from './components/popup-echec-quiz/popup-echec-quiz.component';
+import { PopupSuccessQuizComponent } from './components/popup-success-quiz/popup-success-quiz.component';
+import { QuizSeulepageComponent } from './components/quiz-seulepage/quiz-seulepage.component';
+import { VerificationComponent } from './components/verification/verification.component';
+import { LoginPageComponent } from './pages/login-page/login-page.component';
+import { CvInformationPersonnellesComponent } from './pages/cv-information-personnelles/cv-information-personnelles.component';
+import { UploadCvComponent } from './components/upload-cv/upload-cv.component';
+import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
+
 
 
 
@@ -35,6 +48,16 @@ import { RegisterCandidatTunisieComponent } from './pages/register-candidat/regi
     MotDePasseOublierComponent,
     ReinitialiserMotPasseComponent,
     QuizComponent,
+    CreezCvComponent,
+    LoginComponent,
+    PopupEchecQuizComponent,
+    PopupSuccessQuizComponent,
+    QuizSeulepageComponent,
+    VerificationComponent,
+    LoginPageComponent,
+    CvInformationPersonnellesComponent,
+    UploadCvComponent,
+    UploadCvPdfComponent,
 
   ],
   imports: [
