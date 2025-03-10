@@ -20,14 +20,14 @@
           <form [formGroup]="registerFormTunisie" (ngSubmit)="onSubmit()">
               <div class="nom-prenom-container">
                   <div>
-                      <input type="text" formControlName="firstName" placeholder="field"
+                      <input type="text" formControlName="firstName" placeholder="Nom"
                           class="field"
                           [ngClass]="{'border-red-500': registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)}">
                       <div *ngIf="registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)"
                           class="field-input">Nom est obligatoire.</div>
                   </div>
                   <div>
-                      <input type="text" formControlName="lastName" placeholder="Préfield"
+                      <input type="text" formControlName="lastName" placeholder="Prénom"
                           class="field"
                           [ngClass]="{'border-red-500': registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)}">
                       <div *ngIf="registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)"
@@ -157,16 +157,16 @@
     
                 <!-- Six Static Input Fields Without ngModel -->
                 <div class="Input-Fields-notification">
-                    <input #input1 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input2)">
-                    <input #input2 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input3)">
-                    <input #input3 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input4)">
-                    <input #input4 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input5)">
-                    <input #input5 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input6)">
-                    <input #input6 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric">
-                </div>
+                    <input #input1 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input2)" [(ngModel)]="otp1">
+                    <input #input2 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input3)" [(ngModel)]="otp2">
+                    <input #input3 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input4)" [(ngModel)]="otp3">
+                    <input #input4 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input5)" [(ngModel)]="otp4">
+                    <input #input5 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input6)" [(ngModel)]="otp5">
+                    <input #input6 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" [(ngModel)]="otp6">
+                  </div>
     
                 <a href="#" class="renvoyer-code">Renvoyer le code !</a>
-                <button (click)="openSuccessPopup()"
+                <button (click)="onSubmit()"
                 class="envoyer-code">
                 Envoyer
               </button>
