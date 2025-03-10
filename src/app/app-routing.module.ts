@@ -1,7 +1,5 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { RegisterCandidatFranceComponent } from './pages/register-candidat-france/register-candidat-france.component';
-import { RegisterCandidatTunisieComponent } from './pages/register-candidat-tunisie/register-candidat-tunisie.component';
 
 import { SessionLoginComponent } from './pages/session-login/session-login.component';
 import { MotDePasseOublierComponent } from './pages/mot-de-passe-oublier/mot-de-passe-oublier.component';
@@ -10,11 +8,12 @@ import { AcceuilFindMeComponent } from './pages/acceuil-find-me/acceuil-find-me.
 
 
 import { QuizComponent } from './components/quiz/quiz.component';
+import { RegisterCandidatTunisieComponent } from './pages/register-candidat/register-candidat-tunisie.component';
 
 
 const routes: Routes = [
   { path: '', redirectTo: 'register-france', pathMatch: 'full' }, // Default Route
-  { path: 'register-france', component: RegisterCandidatFranceComponent },
+  { path: 'register-france', component: RegisterCandidatTunisieComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
 
   { path: 'session-login', component: SessionLoginComponent },

@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
-export class ApiRoutingService {
+export class ApiRoutingServiceUser {
   private apiUrl = 'http://localhost:9068'; 
   constructor(private http: HttpClient) { }
   requestApi(urlPath: string, body: any): Observable<string> {
