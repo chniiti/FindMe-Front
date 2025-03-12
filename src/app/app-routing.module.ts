@@ -19,6 +19,7 @@ import { PopupSuccessQuizComponent } from './components/popup-success-quiz/popup
 import { PopupEchecQuizComponent } from './components/popup-echec-quiz/popup-echec-quiz.component';
 import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
+import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
 
 
 const routes: Routes = [
@@ -37,7 +38,8 @@ const routes: Routes = [
   { path: 'pop-up-success-quiz', component: PopupSuccessQuizComponent},
   { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
   { path: 'upload-cv', component: UploadCvPdfComponent},
-  { path: 'infromation-cv', component: InformationCvComponent}
+  { path: 'infromation-cv', component: InformationCvComponent},
+  { path: 'cv-manuelle', component: CvManuelleComponent}
 
 ];
 
