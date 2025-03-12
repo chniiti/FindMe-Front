@@ -266,7 +266,8 @@
   margin-top: 0.5rem; /* Equivalent to mt-2 in Tailwind (2 = 0.5rem) */
   font-size: 0.875rem; /* Equivalent to text-sm in Tailwind */
   color: #4D47C3; /* Sets the text color to #4D47C3 */
-  transition: color 0.2s ease-in-out; /* Smooth transition for color change */
+  transition: color 0.2s ease-in-out;
+  margin-left: 10rem; /* Smooth transition for color change */
 }
 
 .renvoyer-code:hover {
