@@ -20,8 +20,12 @@ import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/
 
 import { QuizComponent } from './components/quiz/quiz.component';
 
+<<<<<<< HEAD
+import { HttpClientModule, HttpHeaders, provideHttpClient, withFetch } from '@angular/common/http';
+=======
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { RegisterCandidatTunisieComponent } from './pages/register-candidat/register-candidat-tunisie.component';
+>>>>>>> 06e5711f07d48056e329285f219790832eadf995
 
 import { CreezCvComponent } from './components/creez-cv/creez-cv.component';
 import { LoginComponent } from './components/login/login.component';
@@ -33,6 +37,7 @@ import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { CvInformationPersonnellesComponent } from './pages/cv-information-personnelles/cv-information-personnelles.component';
 import { UploadCvComponent } from './components/upload-cv/upload-cv.component';
 import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
+import { InformationCvComponent } from './components/information-cv/information-cv.component';
 
 
 
@@ -58,6 +63,7 @@ import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.compon
     CvInformationPersonnellesComponent,
     UploadCvComponent,
     UploadCvPdfComponent,
+    InformationCvComponent,
 
   ],
   imports: [
@@ -65,7 +71,7 @@ import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.compon
     ReactiveFormsModule,
     AppRoutingModule,
     FormsModule,
-
+    HttpClientModule,
    
   ],
 
