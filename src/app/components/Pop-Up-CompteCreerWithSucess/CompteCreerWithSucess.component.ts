@@ -8,5 +8,5 @@ import { Component, Input } from '@angular/core';
 export class CompteCreerWithSucessComponent {
 
   @Input() successMessage: string = 'votre compte a été créé avec succès';
-
+  @Input() link: string = '/';
 }
