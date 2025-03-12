@@ -44,7 +44,4 @@ export class AutService {
     );
   }
 
-  requestPasswordForgot(credentials: PasswordForgot): Observable<string> {
-    return this.http.post<string>(`http://localhost:9068/forgot-password`, credentials);
-  }
 }

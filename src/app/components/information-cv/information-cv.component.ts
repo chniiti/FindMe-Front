@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, FormArray, Validators, FormControl  } from '@angular/forms';
+import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-information-cv',
   templateUrl: './information-cv.component.html',
-  styleUrl: './information-cv.component.scss'
+  styleUrls: ['./information-cv.component.scss']
 })
-export class InformationCvComponent {
+export class InformationCvComponent implements OnInit {
   form: FormGroup;
 
   constructor(private fb: FormBuilder) {
@@ -34,8 +34,9 @@ export class InformationCvComponent {
     this.addLanguage();
   }
 
-  academicFormations(): FormArray {
-    return this.form.get("academicFormations") as FormArray
+  // Academic Formations
+  get academicFormations(): FormArray {
+    return this.form.get('academicFormations') as FormArray;
   }
 
   newAcademicFormation(): FormGroup {
@@ -44,19 +45,20 @@ export class InformationCvComponent {
       endDate: ['', Validators.required],
       university: ['', Validators.required],
       diploma: ['', Validators.required],
-    })
+    });
   }
 
-  addAcademicFormation() {
-    this.academicFormations().push(this.newAcademicFormation());
+  addAcademicFormation(): void {
+    this.academicFormations.push(this.newAcademicFormation());
   }
 
-  removeAcademicFormation(i: number) {
-    this.academicFormations().removeAt(i);
+  removeAcademicFormation(index: number): void {
+    this.academicFormations.removeAt(index);
   }
 
-  professionalExperiences(): FormArray {
-    return this.form.get("professionalExperiences") as FormArray
+  // Professional Experiences
+  get professionalExperiences(): FormArray {
+    return this.form.get('professionalExperiences') as FormArray;
   }
 
   newProfessionalExperience(): FormGroup {
@@ -67,37 +69,61 @@ export class InformationCvComponent {
       projectName: [''],
       company: ['', Validators.required],
       description: ['']
-    })
+    });
   }
 
-  addProfessionalExperience() {
-    this.professionalExperiences().push(this.newProfessionalExperience());
+  addProfessionalExperience(): void {
+    this.professionalExperiences.push(this.newProfessionalExperience());
   }
 
-  removeProfessionalExperience(i: number) {
-    this.professionalExperiences().removeAt(i);
+  removeProfessionalExperience(index: number): void {
+    this.professionalExperiences.removeAt(index);
   }
 
-  languages(): FormArray {
-    return this.form.get("languages") as FormArray
+  // Languages
+  get languages(): FormArray {
+    return this.form.get('languages') as FormArray;
   }
 
   newLanguage(): FormGroup {
     return this.fb.group({
       language: ['', Validators.required],
       level: ['', Validators.required]
-    })
+    });
   }
 
-  addLanguage() {
-    this.languages().push(this.newLanguage());
+  addLanguage(): void {
+    this.languages.push(this.newLanguage());
   }
 
-  removeLanguage(i: number) {
-    this.languages().removeAt(i);
+  removeLanguage(index: number): void {
+    this.languages.removeAt(index);
   }
 
-  onSubmit() {
-    console.log(this.form.value); // Process the form data
+  onSubmit(): void {
+    if (this.form.valid) {
+      console.log('Form Submitted', this.form.value);
+      // Add your form submission logic here
+    } else {
+      console.log('Form is invalid');
+      this.markAllAsTouched();
+    }
+  }
+
+  private markAllAsTouched(): void {
+    Object.values(this.form.controls).forEach(control => {
+      if (control instanceof FormGroup || control instanceof FormArray) {
+        control.markAllAsTouched();
+      } else {
+        control.markAsTouched();
+      }
+    });
+  }
+
+  goToStep(stepNumber: number): void {
+    console.log('Going to step: ', stepNumber);
+    // Add your logic here to navigate to the appropriate step
+    // Example using Angular Router:
+    // this.router.navigate(['/step' + stepNumber]);
   }
 }
