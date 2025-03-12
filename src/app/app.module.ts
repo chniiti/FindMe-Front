@@ -5,14 +5,13 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 
 import { InfoCardsComponent } from './components/info-cards/info-cards.component';
-import { RegisterCandidatFranceComponent } from './pages/register-candidat-france/register-candidat-france.component';
+
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import { RegisterCandidatTunisieComponent } from './pages/register-candidat-tunisie/register-candidat-tunisie.component';
-import { RegisterFormComponentFrance } from './components/register-form-france/register-form.component';
-import { RegisterFormComponentTunisie } from './components/register-form-tunisie/register-form.component';
+
+
+
 import { NavbarComponent } from './components/Navbar/Navbar.component';
-import { VerificationTelephoniqueComponent } from './components/Pop-Up-Verification-Telephonique/VerificationTelephonique.component';
 import { CompteCreerWithSucessComponent } from './components/Pop-Up-CompteCreerWithSucess/CompteCreerWithSucess.component';
 
 import { SessionLoginComponent } from './pages/session-login/session-login.component';
@@ -22,6 +21,7 @@ import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/
 import { QuizComponent } from './components/quiz/quiz.component';
 
 import { provideHttpClient, withFetch } from '@angular/common/http';
+import { RegisterCandidatTunisieComponent } from './pages/register-candidat/register-candidat-tunisie.component';
 
 import { CreezCvComponent } from './components/creez-cv/creez-cv.component';
 import { LoginComponent } from './components/login/login.component';
@@ -41,14 +41,9 @@ import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.compon
   declarations: [
     AppComponent,
     NavbarComponent,
-    RegisterFormComponentFrance,
-    RegisterFormComponentTunisie,
     InfoCardsComponent,
-    RegisterCandidatFranceComponent,
     RegisterCandidatTunisieComponent,
-    VerificationTelephoniqueComponent,
     CompteCreerWithSucessComponent,
-
     SessionLoginComponent,
     MotDePasseOublierComponent,
     ReinitialiserMotPasseComponent,

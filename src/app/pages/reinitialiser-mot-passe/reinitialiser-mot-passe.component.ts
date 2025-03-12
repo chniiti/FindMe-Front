@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormBuilder, FormControl, FormGroup, ValidationErrors, Validators } from '@angular/forms';
-import { ApiRoutingService } from '../../services/api-routing.service';
+
 import { ActivatedRoute } from '@angular/router';
+import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 
 @Component({
   selector: 'app-reinitialiser-mot-passe',
@@ -17,7 +18,7 @@ export class ReinitialiserMotPasseComponent implements OnInit {
   errorMessage: string | null = null;
   showPopup = false;
 
-  constructor(private fb: FormBuilder, private apiRoutingService: ApiRoutingService, private route: ActivatedRoute) {
+  constructor(private fb: FormBuilder, private apiRoutingService: ApiRoutingServiceUser, private route: ActivatedRoute) {
     this.token = this.route.snapshot.queryParams['token'];
     this.resetPasswordForm = this.fb.group({
       password: ['', [Validators.required, Validators.minLength(6)]],

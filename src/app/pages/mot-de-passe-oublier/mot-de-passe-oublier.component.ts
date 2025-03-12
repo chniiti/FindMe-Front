@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ApiRoutingService } from '../../services/api-routing.service';
+import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
+
 
 @Component({
   selector: 'app-mot-de-passe-oublier',
@@ -20,7 +21,7 @@ export class MotDePasseOublierComponent {
   errorMessage: string | null = null;
   responseMessage: string | null = null; // New property to hold response message
 
-  constructor(private apiRoutingService: ApiRoutingService) { }
+  constructor(private apiRoutingService: ApiRoutingServiceUser) { }
 
   onSubmit() {
     if (this.forgotPasswordForm.valid) {
