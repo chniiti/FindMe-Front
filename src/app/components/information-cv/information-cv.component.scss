@@ -1,4 +1,15 @@
-.steps-container {
+.card-container {
+    @apply bg-gray-50 rounded-lg shadow-md p-6 mx-auto my-8;
+    @apply md:max-w-5xl; /* Largeur maximale sur les écrans moyens et plus grands */
+    @apply xl:max-w-7xl; /* Largeur maximale sur les écrans très grands */
+    border: 2px solid #d4d4d8;;
+  }
+  
+  .card-content {
+    @apply w-full;
+  }
+  
+  .steps-container {
     @apply relative h-32;
   
     .step-item {
@@ -36,7 +47,7 @@
     }
   }
   
-    .formation-group {
+  .formation-group {
     @apply bg-gray-50 border-2 border-solid border-gray-200 rounded p-4 mb-4;
   }
   
@@ -76,7 +87,9 @@
     @apply bg-gray-300 hover:bg-gray-400 text-gray-700 px-6 py-2 rounded-md mr-4 transition-colors;
   }
   
-  input, select, textarea {
+  input,
+  select,
+  textarea {
     @apply w-full p-2 border rounded-md focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500;
   }
   
@@ -84,22 +97,18 @@
     @apply block text-gray-700 text-sm font-bold mb-2;
   }
   
-  .card-container {
-    @apply bg-gray-50 rounded-lg shadow-md p-4 border-2 border-solid border-gray-300;
-  }
-  
-  .card-content {
-    @apply p-4;
-  }
-  
   h3 {
-    @apply text-lg font-semibold text-gray-700 mb-0; // Réduire la marge inférieure
+    @apply text-lg font-semibold text-gray-700 mb-0;
   }
   
   .separator-line {
     border: none;
     height: 1px;
     background-color: #000;
-    margin: 0 0 2rem 0; // Supprimer la marge supérieure
+    margin: 0 0 2rem 0;
+  }
+  
+  .form-step {
+    @apply mt-4; // Ajoute une marge au-dessus de chaque étape
   }
   
