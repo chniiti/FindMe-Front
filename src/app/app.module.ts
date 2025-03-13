@@ -20,8 +20,9 @@ import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/
 
 import { QuizComponent } from './components/quiz/quiz.component';
 
-
 import { HttpClientModule, HttpHeaders, provideHttpClient, withFetch } from '@angular/common/http';
+
+
 
 import { RegisterCandidatTunisieComponent } from './pages/register-candidat/register-candidat-tunisie.component';
 
@@ -37,6 +38,7 @@ import { CvInformationPersonnellesComponent } from './pages/cv-information-perso
 import { UploadCvComponent } from './components/upload-cv/upload-cv.component';
 import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
+import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
 
 
 
@@ -63,6 +65,7 @@ import { InformationCvComponent } from './components/information-cv/information-
     UploadCvComponent,
     UploadCvPdfComponent,
     InformationCvComponent,
+    CvManuelleComponent,
 
   ],
   imports: [
