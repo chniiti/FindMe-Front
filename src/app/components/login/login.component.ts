@@ -35,36 +35,53 @@ export class LoginComponent {
     if (this.login.valid) {
       const email = this.login.get('email')!.value;
       const password = this.login.get('password')!.value;
-      console.log('Sending password reset request for:', email,password);
-      this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email,password }).subscribe(
-        (response:any) => {
+      
+      this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email, password }).subscribe(
+        (response: any) => {
           localStorage.setItem("token", response.token);
-            const token = localStorage.getItem('token');
-            if (token) {
-              const role=this.decodeToken(token).role;
-              const email=this.decodeToken(token).email;
-              localStorage.setItem("role", role);
-              localStorage.setItem("email", email);
-              this.router.navigate(['/acceuil-find-me']).then(() => {
-                window.location.reload();
-              });
-            } else {
-              console.log('No token found');
+          const token = localStorage.getItem('token');
+  
+          if (token) {
+            const decodedToken = this.decodeToken(token);
+            const role = decodedToken.role;
+            const email = decodedToken.email;
+            
+            localStorage.setItem("role", role);
+            localStorage.setItem("email", email);
+  
+            console.log(`Login réussi: ${email}, rôle: ${role}`);
+  
+            // Redirection en fonction du rôle
+            switch (role) {
+              case 'CANDIDAT':
+                this.router.navigate(['/sidebar-header-pages']);
+                break;
+              case 'INGENIEUR_AFFAIRE':
+                this.router.navigate(['/ing']);
+                break;
+              case 'SUPERADMIN':
+                this.router.navigate(['/dashboard']);
+                break;
+              default:
+                console.warn('Rôle inconnu. Redirection vers /login.');
+                this.router.navigate(['/login']);
+                break;
             }
-          
-           // Store token in localStorage
+          } else {
+            console.log('Aucun token trouvé.');
+          }
         },
         error => {
-          console.error('Error sending password reset request:', error);
+          console.error('Erreur lors de l\'authentification:', error);
         }
       );
-      
-      console.log(this.login.value);
     } else {
       Object.keys(this.login.controls).forEach(key => {
         this.login.get(key)?.markAsTouched();
       });
-    }}
+    }
+  }
+  
 
 
 
@@ -74,7 +91,7 @@ export class LoginComponent {
   }
   
   navigate(){
-    this.router.navigate(['/acceuil-find-me'])
+    this.router.navigate(['/sidebar-header-pages'])
   }
 
 }

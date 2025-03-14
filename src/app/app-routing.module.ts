@@ -20,10 +20,12 @@ import { PopupEchecQuizComponent } from './components/popup-echec-quiz/popup-ech
 import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
 import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
+import { AuthGuard } from './guards/auth.guard' 
+import { roleGuard } from './guards/role.guard';
+
 
 
 const routes: Routes = [
-  { path: '', redirectTo: 'acceuil-find-me', pathMatch: 'full' }, // Default Route
   { path: 'register-france', component: RegisterCandidatTunisieComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
   { path: 'session-login', component: SessionLoginComponent },
@@ -31,16 +33,19 @@ const routes: Routes = [
   { path: 'reinitialiser-mot-passe', component: ReinitialiserMotPasseComponent },
   { path: 'acceuil-find-me', component: AcceuilFindMeComponent },
   { path:'quiz', component: QuizComponent},
-  { path: 'sidebar-header-pages', component:CvInformationPersonnellesComponent},
+  { path: 'sidebar-header-pages', component:CvInformationPersonnellesComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'login', component:LoginPageComponent},
   { path: 'verif', component: VerificationComponent},
   { path: 'quiz-popup', component: QuizSeulepageComponent},
   { path: 'pop-up-success-quiz', component: PopupSuccessQuizComponent},
   { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
-  { path: 'upload-cv', component: UploadCvPdfComponent},
-  { path: 'infromation-cv', component: InformationCvComponent},
-  { path: 'cv-manuelle', component: CvManuelleComponent}
+  { path: 'upload-cv', component: UploadCvPdfComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
 
+  { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},
+  },
+  { path: 'cv-manuelle', component: CvManuelleComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}
+  },
+  { path: '**', redirectTo: '/login', pathMatch: 'full' }
 ];
 
 @NgModule({
