@@ -23,7 +23,7 @@ import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
 
 
 const routes: Routes = [
-  { path: '', redirectTo: 'register-france', pathMatch: 'full' }, // Default Route
+  { path: '', redirectTo: 'acceuil-find-me', pathMatch: 'full' }, // Default Route
   { path: 'register-france', component: RegisterCandidatTunisieComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
   { path: 'session-login', component: SessionLoginComponent },

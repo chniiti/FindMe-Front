@@ -73,8 +73,8 @@ import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
     ReactiveFormsModule,
     AppRoutingModule,
     FormsModule,
+
     HttpClientModule,
-   
   ],
 
   providers: [
