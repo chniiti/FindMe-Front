@@ -23,6 +23,7 @@ export class NavbarComponent {
       localStorage.removeItem('token');
       localStorage.removeItem('role');
       localStorage.removeItem('email');
+      
       this.router.navigate(['/acceuil-find-me']).then(() => {
         window.location.reload();
       });
