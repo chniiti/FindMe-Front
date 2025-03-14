@@ -14,6 +14,7 @@ export class LoginComponent {
   private jwtHelper = new JwtHelperService();
 
   constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private router: Router, ) {
+
       this.login = this.fb.group({
 
         email: ['', [Validators.required, Validators.email]],
@@ -23,6 +24,7 @@ export class LoginComponent {
 
   ngOnInit(): void {
   }
+
   private isTokenExpired(token: string): boolean {
     return this.jwtHelper.isTokenExpired(token);
   }
@@ -62,15 +64,18 @@ export class LoginComponent {
       Object.keys(this.login.controls).forEach(key => {
         this.login.get(key)?.markAsTouched();
       });
-    }
-  }
+    }}
+
 
 
   togglePasswordVisibility() {
     console.log("test")
     this.showPassword = !this.showPassword;
   }
-
+  
+  navigate(){
+    this.router.navigate(['/acceuil-find-me'])
+  }
 
 }
 
