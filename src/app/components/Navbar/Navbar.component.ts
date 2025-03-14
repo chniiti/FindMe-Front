@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Router } from '@angular/router';
 @Component({
   selector: 'app-Navbar',
   templateUrl: './Navbar.component.html',
@@ -7,7 +8,27 @@ import { Component } from '@angular/core';
 })
 export class NavbarComponent {
   isMenuOpen = false;
+  localStorageRole: string | null = null;
+  
+  constructor(@Inject(PLATFORM_ID) private platformId: Object,private router: Router,) {}
 
+  ngOnInit() {
+    if (isPlatformBrowser(this.platformId)) {
+      this.localStorageRole = localStorage.getItem('role');
+      console.log(this.localStorageRole)
+    }
+  }
+  logout() {
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('role');
+      localStorage.removeItem('email');
+      this.router.navigate(['/acceuil-find-me']).then(() => {
+        window.location.reload();
+      });
+      ;
+    }
+  }
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }

@@ -65,8 +65,6 @@ import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.compon
     ReactiveFormsModule,
     AppRoutingModule,
     FormsModule,
-
-   
   ],
 
   providers: [

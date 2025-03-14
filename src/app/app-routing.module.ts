@@ -21,7 +21,7 @@ import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.compon
 
 
 const routes: Routes = [
-  { path: '', redirectTo: 'register-france', pathMatch: 'full' }, // Default Route
+  { path: '', redirectTo: 'acceuil-find-me', pathMatch: 'full' }, // Default Route
   { path: 'register-france', component: RegisterCandidatTunisieComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
   { path: 'session-login', component: SessionLoginComponent },

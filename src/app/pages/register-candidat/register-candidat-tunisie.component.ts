@@ -1,9 +1,10 @@
-import { Component} from '@angular/core';
+import { Component, ElementRef, ViewChild} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiRoutingServiceTwilio } from '../../services/api-routing-twilio.service';
 import { HttpParams } from '@angular/common/http';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
+import { ApiRoutingServiceQuiz } from '../../services/api-routing-quiz.service';
 
 @Component({
   selector: 'app-register-candidat-tunisie',
@@ -11,44 +12,8 @@ import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
   styleUrls: ['./register-candidat-tunisie.component.scss']
 })
 export class RegisterCandidatTunisieComponent {
-  questions = [
-    {
-      title: 'Quiz 1: Notions de Base en Programmation - What is 5 + 5?',
-      options: ['10', '37', 'Erreur de syntaxe', 'null'],
-      correctAnswer: '10',
-      name: 'quiz1'
-    },
-    {
-      title: 'Quiz 2: Concepts de Réseau - What is the localhost IP address?',
-      options: ['127.0.0.1', '192.168.0.1', '8.8.8.8', '255.255.255.0'],
-      correctAnswer: '127.0.0.1',
-      name: 'quiz2'
-    },
-    {
-      title: 'Quiz 3: Sécurité Informatique - What is a tool that blocks unauthorized access to a network?',
-      options: ['Antivirus', 'Spyware', 'Firewall', 'Proxy'],
-      correctAnswer: 'Firewall',
-      name: 'quiz3'
-    },
-    {
-      title: 'Quiz 4: Systèmes d\'Exploitation - Which of the following is a popular operating system?',
-      options: ['Windows', 'MacOS', 'Linux', 'Android'],
-      correctAnswer: 'Windows',
-      name: 'quiz4'
-    },
-    {
-      title: 'Quiz 5: Langages de Programmation - Which of the following is a popular programming language?',
-      options: ['Java', 'Python', 'C++', 'JavaScript'],
-      correctAnswer: 'JavaScript',
-      name: 'quiz5'
-    },
-    {
-      title: 'Quiz 6: Bases de Données - Which of the following is a popular database management system?',
-      options: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite'],
-      correctAnswer: 'MySQL',
-      name: 'quiz6'
-    }
-  ];
+  
+  questions: any[] = []; 
   isSuccess = false; 
   currentPage = 1;
   startDate = new Date();
@@ -80,7 +45,9 @@ export class RegisterCandidatTunisieComponent {
   isChoixMetierVisible=false;
   isToggleChecked=false;
 
-  constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private apiRoutingServiceTwilio: ApiRoutingServiceTwilio, private apiRoutingServiceUser: ApiRoutingServiceUser) {
+  constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private apiRoutingServiceTwilio: ApiRoutingServiceTwilio, private apiRoutingServiceUser: ApiRoutingServiceUser, private apiRoutingServiceQuiz:  ApiRoutingServiceQuiz
+
+  ) {
     // Initialize form group
     this.registerFormTunisie = this.fb.group({
       firstName: ['', Validators.required],
@@ -128,7 +95,6 @@ export class RegisterCandidatTunisieComponent {
 
   onSubmit() {
     if (this.registerFormTunisie.valid && this.otpString) {
-      // Prepare DTO from form values
       const formValue = this.registerFormTunisie.value;
       const registrationDTO = {
         userId: 0,
@@ -175,7 +141,6 @@ this.sendOTP(this.fullPhone);
     this.showPopup = true;
   }
   sendOTP(phoneNumber:string){
-    console.log("thabet feya ya aziz")
     const params = new HttpParams().set('phone', phoneNumber);
     this.apiRoutingServiceTwilio.requestApi('/sendotp',null, params).subscribe({
       next: (response: any) => {
@@ -184,13 +149,11 @@ this.sendOTP(this.fullPhone);
           this.openPopup();
         } else {
           console.warn('OTP sending failed:', response.message);
-          // Show error to user
         }
       },
       error: (error: any) => {
         console.error('Error sending OTP:', error);
         if (error.status === 400) {
-          // Handle invalid phone number case
           alert('Invalid phone number format');
         } else {
           alert('Error sending OTP. Please try again.');
@@ -251,12 +214,15 @@ this.sendOTP(this.fullPhone);
       }
   }
   checkIfQuizIsSuccess(): boolean {
+    let isSuccess = true;
     for (const question of this.questions) {
+      // Compare user's response to correct answer
       if (this.quizResponses[question.name] !== question.correctAnswer) {
-        return false; 
+        isSuccess = false; // If any answer is incorrect
+        break;
       }
     }
-    return true; // Retourne true si toutes les réponses sont correctes
+    return isSuccess;
   }
   closePopupQuiz(): void {
     this.isPopupVisible = false;
@@ -267,9 +233,26 @@ this.sendOTP(this.fullPhone);
   }
   CloseChoixMetier(){
     this.isChoixMetierVisible=false;}
-  OpenQuiz(){
-    this.isQuizVisible=true;
-  }
+
+    @ViewChild('metierSelect') metierSelect!: ElementRef;
+    OpenQuiz() {
+      const TypeMetier = this.metierSelect.nativeElement.value; // Get selected job type
+      const params = new HttpParams().set('type', TypeMetier); // Pass job type as a parameter
+  
+      // Call API to get quiz questions
+      this.apiRoutingServiceQuiz.requestApiGet('/api/v1/quiz/questions', params).subscribe(
+        (response: any) => {
+          this.questions = JSON.parse(response); // Store questions
+          console.log(typeof(this.questions))
+          console.log("questions: ",this.questions)
+          this.isQuizVisible = true; // Show quiz section
+        },
+        (error) => {
+          console.error('Error fetching quiz questions:', error);
+          // Handle error appropriately
+        }
+      );
+    }
   CloseQuiz(){
     const toggleSwitch = document.getElementById('toggleSwitch') as HTMLInputElement;
     toggleSwitch.checked = false;
@@ -281,3 +264,4 @@ this.sendOTP(this.fullPhone);
   }
 
 }
+  
