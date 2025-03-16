@@ -15,10 +15,12 @@ export class CvService {
   createCv(userId: number, cvData: Cv): Observable<Cv> {
     return this.http.post<Cv>(`${this.apiUrl}/create/Cv/${userId}`, cvData);
   }
+  
 
+  
   //  Récupérer un CV par userId
-  getCvByUserId(userId: number): Observable<Cv> {
-    return this.http.get<Cv>(`${this.apiUrl}/CVs/${userId}`);
+  getCvByUserId(userId: number): Observable<Cv| null> {
+    return this.http.get<Cv| null>(`${this.apiUrl}/CVs/${userId}`);
   }
 
   //  Mettre à jour un CV
