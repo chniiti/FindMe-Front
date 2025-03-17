@@ -121,13 +121,19 @@ export class LoginComponent {
   private redirectUser(role: string) {
     switch (role) {
       case 'CANDIDAT':
-        this.router.navigate(['/sidebar-header-pages']);
+        this.router.navigate(['/sidebar-header-pages']).then(() => {
+          window.location.reload();
+        });
         break;
       case 'INGENIEUR_AFFAIRE':
-        this.router.navigate(['/ing']);
+        this.router.navigate(['/ing']).then(() => {
+          window.location.reload();
+        });;
         break;
       case 'SUPERADMIN':
-        this.router.navigate(['/dashboard']);
+        this.router.navigate(['/dashboard']).then(() => {
+          window.location.reload();
+        });;
         break;
       default:
         console.warn('Rôle inconnu. Redirection vers /login.');
