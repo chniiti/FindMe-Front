@@ -217,7 +217,9 @@ this.sendOTP(this.fullPhone);
     let isSuccess = true;
     for (const question of this.questions) {
       // Compare user's response to correct answer
-      if (this.quizResponses[question.name] !== question.correctAnswer) {
+      console.log(question.id)
+      console.log(this.quizResponses)
+      if (this.quizResponses[question.id] !== question.correctAnswer) {
         isSuccess = false; // If any answer is incorrect
         break;
       }
