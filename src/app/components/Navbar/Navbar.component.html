@@ -11,7 +11,7 @@
     <a routerLink="/acceuil-find-me" routerLinkActive="active-link">Mission & Offre D'emploi</a>
   </div>
   <!-- Right of the header -->
-  <div class="header-right flex items-center justify-end">
+  <div class="header-right flex items-center justify-end" >
     <!-- Login and Register buttons -->
     <div *ngIf="!localStorageRole" class="flex items-center mr-4">
       <button routerLink="/login" class="bg-[#7367F0] hover:bg-[#5A50D7] text-white font-bold py-2 px-4 rounded mr-2">Connexion</button>
@@ -19,7 +19,7 @@
     </div>
   
     <!-- Search Bar -->
-    <div class="mr-4 relative">
+    <div class="mr-4 relative"  *ngIf="localStorageRole">
       <input type="text" placeholder="Rechercher" class="px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-200 w-40">
       <svg class="absolute right-2 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-6a7 7 0 10-14 0 7 7 0 0014 0z" />
@@ -27,14 +27,14 @@
     </div>
   
     <!-- Notification Icon -->
-    <div href="#" class="text-gray-700 hover:text-gray-900 ml-2 mr-4 relative">
+    <div href="#" class="text-gray-700 hover:text-gray-900 ml-2 mr-4 relative"  *ngIf="localStorageRole">
       <svg class="h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.16 6 9.248 6 12.285V14.158a2.032 2.032 0 01-1.095 1.405L4 17h5m6 0h1.995m-1.995 0l-1 3m1-3l1 3" />
       </svg>
     </div>
   
     <!-- Profile Dropdown -->
-    <div class="relative inline-block text-left" *ngIf="localStorageRole">
+    <div class="relative inline-block text-left"  *ngIf="localStorageRole">
       <div class="flex items-center cursor-pointer" (click)="toggleDropdown()">
         <span class="text-sm text-gray-700 mr-2">Mon espace</span>
         <img src="assets/images/cv-informationPersonnelle/Picture.png" alt="Profile" class="rounded-full h-10 w-10 border border-purple-200">
