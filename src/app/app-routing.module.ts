@@ -20,6 +20,7 @@ import { PopupEchecQuizComponent } from './components/popup-echec-quiz/popup-ech
 import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
 import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
+import { ProfilComponent } from './components/profil/profil.component';
 
 
 const routes: Routes = [
@@ -39,7 +40,9 @@ const routes: Routes = [
   { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
   { path: 'upload-cv', component: UploadCvPdfComponent},
   { path: 'infromation-cv', component: InformationCvComponent},
-  { path: 'cv-manuelle', component: CvManuelleComponent}
+  { path: 'cv-manuelle', component: CvManuelleComponent},
+  { path: 'candidat-profil', component: ProfilComponent
+  }
 
 ];
 

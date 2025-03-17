@@ -1,0 +1,117 @@
+<div class="flex justify-center items-center min-h-screen bg-white">
+    <div class="bg-gray-50 rounded-xl shadow-md p-6 w-full max-w-3xl border border-gray-300">
+      <div class="flex">
+        <!-- Photo de Profil -->
+        <div class="relative mr-6">
+          <img [src]="profilePhoto" alt="Profile Photo" class="w-24 h-24 rounded-full border-2 border-gray-300 object-cover" />
+          <button (click)="triggerFileInput()" class="absolute bottom-0 left-0 bg-white p-1 rounded-full shadow-md z-10">
+            📷
+          </button>
+        </div>
+  
+      <!-- Titre -->
+      <div class="flex-grow">
+        <br>
+        <h2 *ngIf="!isEditingTitle" class="text-xl font-semibold text-gray-800">
+          {{ profileTitre }}
+        </h2>
+        <div *ngIf="isEditingTitle">
+          <input [(ngModel)]="profileTitre" class="w-full border p-2 rounded-lg" placeholder="Titre" />
+        </div>
+        <button (click)="editInfo('Titre')" class="text-gray-700 hover:text-gray-700 focus:outline-none">
+          <i class="fas fa-pen"></i>
+        </button>
+        <div *ngIf="isEditingTitle">
+          <button (click)="saveBlock('Titre')" class="mt-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
+            Enregistrer
+          </button>
+        </div>
+        <p class="text-sm text-gray-500 flex items-center space-x-2">
+        </p>
+        <br>
+      </div>
+    </div>
+
+            
+        <!-- Informations Personnelles -->
+        <div class="mt-4">
+            <br>
+            <h3 class="text-gray-700 font-semibold border-b pb-2 flex items-center justify-between">
+                Informations Personnelles
+                <button (click)="editBlock('personal')" class="text-gray-700 hover:text-blue-700 focus:outline-none">
+                    <i class="fas fa-pen"></i>
+                </button>
+            </h3>
+            <div *ngIf="isEditingPersonal">
+                <div class="mt-2 space-y-2 text-gray-600">
+                    <input [(ngModel)]="profileName" class="w-full border p-2 rounded-lg" placeholder="Nom" />
+                    <input [(ngModel)]="profileBirthDate" class="w-full border p-2 rounded-lg" placeholder="Date de naissance" />
+                    <textarea [(ngModel)]="profileDescription" class="w-full border p-2 rounded-lg" placeholder="Description"></textarea>
+                </div>
+                <button (click)="saveBlock('personal')" class="mt-4 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
+                    Enregistrer
+                </button>
+            </div>
+            <div *ngIf="!isEditingPersonal">
+                <div class="mt-2 space-y-2 text-gray-600">
+                    <p><strong>Nom:</strong> {{ profileName }}</p>
+                    <p><strong>Date de naissance:</strong> {{ profileBirthDate }}</p>
+                    <p><strong>Description:</strong> {{ profileDescription }}</p>
+                </div>
+            </div>
+        </div>
+  
+      <!-- Coordonnées -->
+      <div class="mt-4">
+        <br>
+        <h3 class="text-gray-700 font-semibold border-b pb-2 flex items-center justify-between">
+          Coordonnées
+          <button (click)="editBlock('contact')" class="text-gray-700 hover:text-blue-700 focus:outline-none">
+            <i class="fas fa-pen"></i>
+          </button>
+        </h3>
+        <div *ngIf="isEditingContact">
+          <div class="mt-2 space-y-2 text-gray-600">
+            <input [(ngModel)]="profileEmail" class="w-full border p-2 rounded-lg" placeholder="Email" />
+            <input [(ngModel)]="profilePhone" class="w-full border p-2 rounded-lg" placeholder="Numéro de téléphone" />
+            <input [(ngModel)]="profileLinkedIn" class="w-full border p-2 rounded-lg" placeholder="LinkedIn URL" />
+          </div>
+          <button (click)="saveBlock('contact')" class="mt-4 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
+            Enregistrer
+          </button>
+        </div>
+        <div *ngIf="!isEditingContact">
+          <div class="mt-2 space-y-2 text-gray-600">
+            <p> <i class="fas fa-envelope"></i> <a [href]="'mailto:' + profileEmail" class="text-blue-500 hover:underline">
+                {{ profileEmail }}</a></p>
+            <p> <i class="fas fa-phone"></i> {{ profilePhone }}</p>
+            <p> <i class="fas fa-link"></i> <a [href]="profileLinkedIn" target="_blank" class="text-blue-500 hover:underline">
+                LinkedIn</a></p>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Localisation -->
+      <div class="mt-4">
+        <br>
+        <h3 class="text-gray-700 font-semibold border-b pb-2 flex items-center justify-between">
+          Localisation
+          <button (click)="editBlock('location')" class="text-gray-700 hover:text-blue-700 focus:outline-none">
+            <i class="fas fa-pen"></i>
+          </button>
+        </h3>
+        <div *ngIf="isEditingLocation">
+          <input [(ngModel)]="profileLocation" class="w-full border p-2 rounded-lg" placeholder="Localisation" />
+          <button (click)="saveBlock('location')" class="mt-4 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
+            Enregistrer
+          </button>
+        </div>
+        <div *ngIf="!isEditingLocation">
+          <p class="mt-2 text-gray-600"><i class="fas fa-location-dot"></i> {{ profileLocation }}</p>
+        </div>
+      </div>
+  
+      <!-- Hidden File Input for Profile Image -->
+      <input type="file" id="fileInput" (change)="onFileSelected($event)" style="display: none" />
+    </div>
+  </div>

@@ -39,6 +39,7 @@ import { UploadCvComponent } from './components/upload-cv/upload-cv.component';
 import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
 import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
+import { ProfilComponent } from './components/profil/profil.component';
 
 
 
@@ -66,6 +67,7 @@ import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
     UploadCvPdfComponent,
     InformationCvComponent,
     CvManuelleComponent,
+    ProfilComponent,
 
   ],
   imports: [
