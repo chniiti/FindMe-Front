@@ -13,9 +13,9 @@ export class CvService {
 
     // 🔹 Récupérer un CV par userId
     getCvByUserId(userId: number): Observable<Cv | null> {
-      return this.http.get<Cv | null>(`${this.apiUrl}/user/${userId}`);
+      return this.http.get<Cv | null>(`${this.apiUrl}/CVs/${userId}`); // ✅ Correction ici
     }
-  
+    
     // 🔹 Créer un CV
     createCv(userId: number, cvData: Cv): Observable<Cv> {
       return this.http.post<Cv>(`${this.apiUrl}/create/${userId}`, cvData);

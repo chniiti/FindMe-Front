@@ -58,7 +58,9 @@ export class InformationCvComponent implements OnInit {
     console.log("✅ UserId récupéré :", this.userId);
     
     this.loadCv();
+    
   }
+ 
   
 
   // 🔹 Charger le CV par userId
@@ -83,11 +85,35 @@ export class InformationCvComponent implements OnInit {
     cv.educations.forEach((edu) => this.addAcademicFormation(edu));
     cv.experiences.forEach((exp) => this.addProfessionalExperience(exp));
     cv.langues.forEach((lang) => this.addLanguage(lang));
-
-    this.form.patchValue({
-      technicalSkills: cv.competences[0] || {}
-    });
+  
+    console.log("✅ Backend a renvoyé ces compétences :", cv.competences); // 🔍 Debugging
+  
+    // 🟢 Vérifie que `competences` est bien défini
+    if (cv.competences && cv.competences.length > 0) {
+      this.form.patchValue({
+        technicalSkills: cv.competences[0]  // ✅ Copier competences dans technicalSkills
+      });
+    } else {
+      console.warn("⚠️ Aucune compétence reçue, initialisation d'une valeur par défaut...");
+      this.form.patchValue({
+        technicalSkills: {  // 🟢 Initialisation par défaut
+          langageBallsage: '',
+          languageProgrammation: '',
+          framework: '',
+          bibliotheque: '',
+          api: '',
+          db: '',
+          systemExploitation: '',
+          conception: '',
+          methodologie: '',
+          designPattern: '',
+          architechture: '',
+          outils: ''
+        }
+      });
+    }
   }
+  
 
   // 🔹 Ajout des Formations Académiques
   get academicFormations(): FormArray {
@@ -150,30 +176,37 @@ export class InformationCvComponent implements OnInit {
   // 🔹 Soumission du formulaire
   onSubmit(): void {
     if (!this.userId) {
-      alert("Erreur : utilisateur introuvable !");
-      return;
+        alert("❌ Erreur : userId non trouvé !");
+        return;
     }
-  
+
+    // 🔹 Vérification et extraction correcte des valeurs
+    const technicalSkillsData = this.form.value.technicalSkills || {}; // ✅ Vérifier que technicalSkills existe et éviter les erreurs
+
     const cvData: Cv = {
-      id_cv: this.idCv ?? undefined,  // 🔹 Correction ici (undefined si non défini)
-      userId: this.userId,
-      competences: [this.form.value.technicalSkills],
-      educations: this.form.value.academicFormations,
-      experiences: this.form.value.professionalExperiences,
-      langues: this.form.value.languages
+        id_cv: this.idCv ?? undefined,
+        userId: this.userId,
+        competences: [technicalSkillsData], // ✅ Utilisation directe sans `.map()`
+        educations: this.form.value.academicFormations || [],
+        experiences: this.form.value.professionalExperiences || [],
+        langues: this.form.value.languages || []
     };
-  
+
+    console.log("📤 Données envoyées au backend :", cvData);
+
     this.cvService.saveCv(this.userId, cvData).subscribe(
-      (response: Cv) => {
-        console.log('✅ CV enregistré avec succès:', response);
-        alert('Votre CV a été enregistré avec succès !');
-      },
-      (error: any) => {
-        console.error('❌ Erreur lors de la sauvegarde du CV:', error);
-        alert("Erreur lors de l’enregistrement du CV.");
-      }
+        (response: Cv) => {
+            console.log('✅ CV enregistré avec succès:', response);
+            alert('Votre CV a été enregistré avec succès !');
+        },
+        (error: any) => {
+            console.error('❌ Erreur lors de la sauvegarde du CV:', error);
+            alert("Erreur lors de l’enregistrement du CV.");
+        }
     );
-  }
+}
+
+  
   
 
   private markAllAsTouched(): void {
