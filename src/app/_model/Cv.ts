@@ -1,7 +1,13 @@
+import { Competence } from "./Competence";
+import { Education } from "./Education";
+import { Langue } from "./Langue";
+import { Experience } from "./Experience";
+
 export interface Cv {
+  id_cv?: number;
   userId: number;
-  competences: any[];  
-  educations: any[];  
-  experiences: any[];  
-  langues: any[];      
+  competences: Competence[];
+  educations: Education[];
+  experiences: Experience[];
+  langues: Langue[];     
 }

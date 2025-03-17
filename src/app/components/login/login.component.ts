@@ -4,6 +4,7 @@ import { ApiRoutingServiceUserAuth } from '../../services/api-routing-userJson.s
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { CvService } from '../../services/cv.service';
+import { Cv } from '../../_model/Cv';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -91,29 +92,29 @@ export class LoginComponent {
   }
   
 
-  // ✅ Fonction pour créer un CV vide
   private createEmptyCv(userId: number, role: string) {
-    const emptyCv = {
+    const emptyCv: Cv = {
+      id_cv: undefined,  // 🔹 Correction ici
       userId,
-      competences: [],   // ✅ S'assurer que les structures existent
+      competences: [],
       educations: [],
       experiences: [],
       langues: []
     };
   
-    console.log("📤 Envoi du CV vide:", emptyCv);  // ✅ Vérification avant requête
+    console.log("📤 Envoi du CV vide:", emptyCv);
   
-    this.cvService.createCv(userId, emptyCv)
-      .subscribe(
-        response => {
-          console.log('✅ CV vide créé avec succès:', response);
-          this.redirectUser(role);
-        },
-        error => {
-          console.error('❌ Erreur lors de la création du CV:', error);
-        }
-      );
+    this.cvService.createCv(userId, emptyCv).subscribe(
+      (response) => {
+        console.log('✅ CV vide créé avec succès:', response);
+        this.redirectUser(role);
+      },
+      (error) => {
+        console.error('❌ Erreur lors de la création du CV:', error);
+      }
+    );
   }
+  
   
   
             // ✅ Redirection en fonction du rôle

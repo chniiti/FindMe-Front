@@ -111,4 +111,68 @@
   .form-step {
     @apply mt-4; // Ajoute une marge au-dessus de chaque étape
   }
+
+  .card-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card-content {
+    padding: 20px;
+  }
+  
+  .steps-container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  
+  .step-item {
+    cursor: pointer;
+    text-align: center;
+  }
+  
+  .step-circle {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    background: #ddd;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  
+  .step-item.active .step-circle {
+    background: #7367F0;
+    color: #fff;
+  }
+  
+  .separator-line {
+    border-top: 1px solid #ccc;
+    margin: 10px 0;
+  }
+  
+  .form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .btn-primary {
+    background: #7367F0;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  
+  .btn-secondary {
+    background: #ccc;
+    color: black;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  
   
