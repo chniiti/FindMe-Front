@@ -21,3 +21,4 @@ describe('CreezCvComponent', () => {
     expect(component).toBeTruthy();
   });
 });
+

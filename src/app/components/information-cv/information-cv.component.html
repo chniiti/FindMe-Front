@@ -42,11 +42,11 @@
                   <!-- Form Fields -->
                   <div>
                     <label>Date de début</label>
-                    <input type="date" formControlName="startDate">
+                    <input type="date" formControlName="dateDebut">
                   </div>
                   <div>
                     <label>Date de fin</label>
-                    <input type="date" formControlName="endDate">
+                    <input type="date" formControlName="dateFin">
                   </div>
                   <div>
                     <label>Université</label>
@@ -54,7 +54,7 @@
                   </div>
                   <div>
                     <label>Diplôme</label>
-                    <input type="text" formControlName="diploma">
+                    <input type="text" formControlName="diplome">
                   </div>
                   <!-- Repeat for other fields -->
                 </div>
@@ -84,39 +84,51 @@
               <!-- Skills Inputs -->
               <div>
                 <label>Langages de balisage</label>
-                <input type="text" formControlName="markupLanguages">
+                <input type="text" formControlName="langageBallsage">
               </div>
               <div>
                 <label>Langages de programmation</label>
-                <input type="text" formControlName="programmingLanguages">
+                <input type="text" formControlName="languageProgrammation">
               </div>
               <div>
                 <label>Frameworks</label>
-                <input type="text" formControlName="frameworks">
+                <input type="text" formControlName="framework">
               </div>
               <div>
-                <label>Systèmes d'exploitation</label>
-                <input type="text" formControlName="operatingSystems">
+                <label>Bibliotheque</label>
+                <input type="text" formControlName="bibliotheque">
               </div>
               <div>
-                <label>Bases de données</label>
-                <input type="text" formControlName="databases">
+                <label>Apis</label>
+                <input type="text" formControlName="api">
               </div>
               <div>
-                <label>APIs</label>
-                <input type="text" formControlName="apis">
+                <label>Base de données</label>
+                <input type="text" formControlName="db">
               </div>
               <div>
-                <label>Design</label>
-                <input type="text" formControlName="design">
+                <label>Système d'exploitation</label>
+                <input type="text" formControlName="systemExploitation">
+              </div>
+              <div>
+                <label>Conception</label>
+                <input type="text" formControlName="conception">
               </div>
               <div>
                 <label>Méthodologie</label>
-                <input type="text" formControlName="methodology">
+                <input type="text" formControlName="methodologie">
+              </div>
+              <div>
+                <label>Design Pattern</label>
+                <input type="text" formControlName="designPattern">
+              </div>
+              <div>
+                <label>Architecture</label>
+                <input type="text" formControlName="architechture">
               </div>
               <div>
                 <label>Outils</label>
-                <input type="text" formControlName="tools">
+                <input type="text" formControlName="outils">
               </div>
               <!-- Repeat for other skills -->
             </div>
@@ -146,28 +158,45 @@
                   <!-- Form Fields -->
                   <div>
                     <label>Date de début</label>
-                    <input type="date" formControlName="startDate">
+                    <input type="date" formControlName="dateDebut">
                   </div>
                   <div>
                     <label>Date de fin</label>
-                    <input type="date" formControlName="endDate">
+                    <input type="date" formControlName="dateFin">
                   </div>
                   <div>
                     <label>Titre du poste</label>
-                    <input type="text" formControlName="jobTitle">
+                    <input type="text" formControlName="poste">
                   </div>
                   <div>
                     <label>Nom du projet</label>
-                    <input type="text" formControlName="projectName">
+                    <input type="text" formControlName="nomProjet">
                   </div>
                   <div>
                     <label>Entreprise</label>
-                    <input type="text" formControlName="company">
+                    <input type="text" formControlName="entreprise">
+                  </div>
+                  <div>
+                    <label>Client</label>
+                    <textarea formControlName="client"></textarea>
+                  </div>
+                  <div>
+                    <label>Equipe</label>
+                    <textarea formControlName="equipe"></textarea>
+                  </div>
+                  <div>
+                    <label>Travil réalise</label>
+                    <textarea formControlName="travailRealise"></textarea>
+                  </div>
+                  <div>
+                    <label>Environnement</label>
+                    <textarea formControlName="environnement"></textarea>
                   </div>
                   <div>
                     <label>Description</label>
                     <textarea formControlName="description"></textarea>
                   </div>
+                  
                   <!-- Repeat for other fields -->
                 </div>
                 <div class="flex justify-end mt-2">
@@ -202,11 +231,11 @@
                   <!-- Form Fields -->
                   <div>
                     <label>Langue</label>
-                    <input type="text" formControlName="language">
+                    <input type="text" formControlName="name">
                   </div>
                   <div>
                     <label>Niveau</label>
-                    <input type="text" formControlName="level">
+                    <input type="text" formControlName="niveau">
                   </div>
                   <!-- Repeat for other fields -->
                 </div>
@@ -235,6 +264,10 @@
             <button type="button" class="btn-primary" (click)="goToStep(activeStep + 1)">
               Suivant
             </button>
+            
+            <button type="submit" class="btn-primary">Enregistrer le CV</button>
+
+          
           </div>
         </div>
       </div>

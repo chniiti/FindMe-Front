@@ -1,21 +1,76 @@
-/* Page number buttons */
-.page-number {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  margin: 0 0.5rem;
+// Custom styles for the header
+header {
+  @apply bg-white shadow-md py-4 px-6 flex items-center justify-between;
 }
 
-.page-number.active {
-  background-color: #6b46c1; /* Purple-500 */
-  color: white;
+.header-left {
+  @apply flex items-center;
+  div {
+    @apply text-2xl font-bold text-orange-500;
+  }
 }
 
-/* Ensure radio button accent color */
-input[type="radio"] {
-  accent-color: #050653; /* Indigo-500 */
+.header-center {
+  @apply hidden sm:flex items-center space-x-4;
+  a {
+    @apply text-gray-700 hover:text-blue-500;
+  }
+}
+
+.header-right {
+  @apply flex items-center justify-end;
+  button {
+    &.bg-7367F0 {
+      @apply bg-[#7367F0] hover:bg-[#5A50D7] text-white font-bold py-2 px-4 rounded mr-4;
+    }
+    &.bg-blue-100 {
+      background-color: theme('colors.blue.100');
+      color: #5A50D7;
+      @apply font-bold py-2 px-4 rounded mr-4;
+    }
+  }
+}
+
+
+
+.profile-image {
+  @apply flex items-center cursor-pointer;
+  span {
+    @apply text-sm text-gray-700 p-2;
+  }
+  img {
+    @apply rounded-full h-10 w-10 border border-purple-200;
+  }
+}
+
+.dropdown {
+  @apply absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded shadow-lg;
+  button {
+    @apply block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100;
+    &:last-child {
+      @apply text-red-600 hover:bg-gray-100 hover:text-red-800;
+    }
+  }
+}
+
+.mobile-menu {
+  @apply sm:hidden flex justify-end;
+  button {
+    @apply focus:outline-none;
+  }
+  div {
+    @apply absolute top-full right-0 bg-white shadow-md rounded-md mt-1 p-4;
+    a {
+      @apply block py-2;
+      &.active-link {
+        @apply text-blue-500;
+      }
+    }
+    button {
+      @apply block py-2;
+    }
+  }
+}
+.header-container {
+  z-index: 0;
 }

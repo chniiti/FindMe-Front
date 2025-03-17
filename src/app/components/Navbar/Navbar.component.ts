@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID, HostListener } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 @Component({
@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
 export class NavbarComponent {
   isMenuOpen = false;
   localStorageRole: string | null = null;
+  showDropdown = false;
   
   constructor(@Inject(PLATFORM_ID) private platformId: Object,private router: Router,) {}
 
@@ -33,4 +34,9 @@ export class NavbarComponent {
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }
+  toggleDropdown() {
+    this.showDropdown = !this.showDropdown;
+  }
+
+  
 }

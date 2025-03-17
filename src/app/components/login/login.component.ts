@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ApiRoutingServiceUserAuth } from '../../services/api-routing-userJson.service';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
+import { CvService } from '../../services/cv.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -13,7 +14,7 @@ export class LoginComponent {
   showPassword = false;
   private jwtHelper = new JwtHelperService();
 
-  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private router: Router, ) {
+  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private router: Router,private cvService: CvService,  ) {
 
       this.login = this.fb.group({
 
@@ -35,36 +36,111 @@ export class LoginComponent {
     if (this.login.valid) {
       const email = this.login.get('email')!.value;
       const password = this.login.get('password')!.value;
-      console.log('Sending password reset request for:', email,password);
-      this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email,password }).subscribe(
-        (response:any) => {
+  
+      this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email, password }).subscribe(
+        (response: any) => {
           localStorage.setItem("token", response.token);
-            const token = localStorage.getItem('token');
-            if (token) {
-              const role=this.decodeToken(token).role;
-              const email=this.decodeToken(token).email;
-              localStorage.setItem("role", role);
-              localStorage.setItem("email", email);
-              this.router.navigate(['/acceuil-find-me']).then(() => {
-                window.location.reload();
-              });
-            } else {
-              console.log('No token found');
+          const token = localStorage.getItem('token');
+  
+          if (token) {
+            const decodedToken = this.decodeToken(token);
+            console.log("🔍 Token décodé:", decodedToken);  // ✅ Vérifier le contenu du token
+            
+            const role = decodedToken.role;
+            const userId = decodedToken.userId;
+  
+            if (!userId) {
+              console.error("⚠️ Erreur: userId est indéfini !");
+              return;
             }
-          
-           // Store token in localStorage
+  
+            localStorage.setItem("role", role);
+            localStorage.setItem("userId", userId.toString());
+  
+            console.log(`Login réussi: userId=${userId}, rôle=${role}`);
+  
+            // Vérifier si un CV existe avant de le créer
+            this.cvService.getCvByUserId(userId).subscribe(
+              (cv) => {
+                if (!cv) {
+                  console.log("🆕 Aucune CV trouvé, création en cours...");
+                  this.createEmptyCv(userId, role);
+                } else {
+                  console.log("✅ CV déjà existant, aucune création nécessaire.");
+                  this.redirectUser(role);
+                }
+              },
+              (error) => {
+                console.error('❌ Erreur lors de la vérification du CV:', error);
+                this.createEmptyCv(userId, role); // Si erreur, tenter de créer un CV
+              }
+            );
+          } else {
+            console.log('❌ Aucun token trouvé.');
+          }
         },
         error => {
-          console.error('Error sending password reset request:', error);
+          console.error('❌ Erreur lors de l\'authentification:', error);
         }
       );
-      
-      console.log(this.login.value);
     } else {
       Object.keys(this.login.controls).forEach(key => {
         this.login.get(key)?.markAsTouched();
       });
-    }}
+    }
+  }
+  
+
+  // ✅ Fonction pour créer un CV vide
+  private createEmptyCv(userId: number, role: string) {
+    const emptyCv = {
+      userId,
+      competences: [],   // ✅ S'assurer que les structures existent
+      educations: [],
+      experiences: [],
+      langues: []
+    };
+  
+    console.log("📤 Envoi du CV vide:", emptyCv);  // ✅ Vérification avant requête
+  
+    this.cvService.createCv(userId, emptyCv)
+      .subscribe(
+        response => {
+          console.log('✅ CV vide créé avec succès:', response);
+          this.redirectUser(role);
+        },
+        error => {
+          console.error('❌ Erreur lors de la création du CV:', error);
+        }
+      );
+  }
+  
+  
+            // ✅ Redirection en fonction du rôle
+  private redirectUser(role: string) {
+    switch (role) {
+      case 'CANDIDAT':
+        this.router.navigate(['/sidebar-header-pages']).then(() => {
+          window.location.reload();
+        });
+        break;
+      case 'INGENIEUR_AFFAIRE':
+        this.router.navigate(['/ing']).then(() => {
+          window.location.reload();
+        });;
+        break;
+      case 'SUPERADMIN':
+        this.router.navigate(['/dashboard']).then(() => {
+          window.location.reload();
+        });;
+        break;
+      default:
+        console.warn('Rôle inconnu. Redirection vers /login.');
+        this.router.navigate(['/login']);
+        break;
+    }
+  }
+  
 
 
 
@@ -74,7 +150,7 @@ export class LoginComponent {
   }
   
   navigate(){
-    this.router.navigate(['/acceuil-find-me'])
+    this.router.navigate(['/sidebar-header-pages'])
   }
 
 }
