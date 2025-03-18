@@ -4,10 +4,15 @@
     <div class="flex justify-center space-x-4">
         <button 
         class="bg-[#7a66cc] hover:bg-[#d8dfff] text-white font-semibold py-2 px-4 rounded-full"
-        onclick="window.location.href = '/upload-cv';">
+        (click)="CreateCvApartiePDF()">
         Commencer à partir du CV PDF
      </button>        
      <button class="bg-white hover:bg-gray-100 text-[#7a66cc] font-semibold py-2 px-4 rounded-full border border-[#7a66cc]" onclick="window.location.href = '/cv-manuelle';">
         Créer mon CV manuellement</button>
+     <button 
+  class="bg-white hover:bg-gray-100 text-[#7a66cc] font-semibold py-2 px-4 rounded-full border border-[#7a66cc]" 
+  (click)="CreateCvManuellement()">
+  Créer mon CV manuellement
+</button>
     </div>
 </div>
