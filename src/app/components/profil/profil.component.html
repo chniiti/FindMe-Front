@@ -1,117 +1,385 @@
-<div class="flex justify-center items-center min-h-screen bg-white">
-    <div class="bg-gray-50 rounded-xl shadow-md p-6 w-full max-w-3xl border border-gray-300">
-      <div class="flex">
-        <!-- Photo de Profil -->
-        <div class="relative mr-6">
-          <img [src]="profilePhoto" alt="Profile Photo" class="w-24 h-24 rounded-full border-2 border-gray-300 object-cover" />
-          <button (click)="triggerFileInput()" class="absolute bottom-0 left-0 bg-white p-1 rounded-full shadow-md z-10">
-            📷
-          </button>
+<!-- Conteneur global pour les deux cartes -->
+<div class="cards-wrapper">
+  <!-- Carte 1 : Profil Personnel -->
+  <div class="card-container">
+    <div class="scrollable-container">
+      <div class="card">
+        <div class="card-header">
+          <div class="profile-picture">
+            <button class="add-picture" (click)="triggerFileInput()">
+              <i class="fa-light fa-plus"></i>
+            </button>
+            <button class="camera-button" (click)="triggerFileInput()">
+              📷
+            </button>
+          </div>
+          <div class="title-section">
+            <h2 class="title">{{ profileTitre }}</h2>
+            <button class="edit-title" (click)="editInfo('Titre')">
+              <i class="fas fa-pen"></i>
+            </button>
+            <div *ngIf="isEditingTitle">
+              <input [(ngModel)]="profileTitre" class="title-input" placeholder="Titre" />
+              <button (click)="saveBlock('Titre')" class="save-button">
+                Enregistrer
+              </button>
+            </div>
+          </div>
         </div>
-  
-      <!-- Titre -->
-      <div class="flex-grow">
-        <br>
-        <h2 *ngIf="!isEditingTitle" class="text-xl font-semibold text-gray-800">
-          {{ profileTitre }}
-        </h2>
-        <div *ngIf="isEditingTitle">
-          <input [(ngModel)]="profileTitre" class="w-full border p-2 rounded-lg" placeholder="Titre" />
-        </div>
-        <button (click)="editInfo('Titre')" class="text-gray-700 hover:text-gray-700 focus:outline-none">
-          <i class="fas fa-pen"></i>
-        </button>
-        <div *ngIf="isEditingTitle">
-          <button (click)="saveBlock('Titre')" class="mt-2 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
-            Enregistrer
-          </button>
-        </div>
-        <p class="text-sm text-gray-500 flex items-center space-x-2">
-        </p>
-        <br>
-      </div>
-    </div>
+        <div class="card-body">
+          <!-- Informations Personnelles -->
+          <div class="section-header">
+            <h3>Informations Personnelles</h3>
+            <button (click)="editBlock('personal')" class="edit-button">
+              <i class="fas fa-pen"></i>
+            </button>
+          </div>
+          <div *ngIf="isEditingPersonal">
+            <div class="form-group">
+              <input [(ngModel)]="profileName" class="form-control" placeholder="Nom et prénom" />
+              <input [(ngModel)]="profileBirthDate" class="form-control" placeholder="Date de naissance" />
+              <textarea [(ngModel)]="profileDescription" class="form-control" placeholder="Résumé professionnel"></textarea>
+            </div>
+            <button (click)="saveBlock('personal')" class="save-button">
+              Enregistrer
+            </button>
+          </div>
+          <div *ngIf="!isEditingPersonal">
+            <div class="info-group">
+              <p><strong>Nom:</strong> {{ profileName }}</p>
+              <p><strong>Date de naissance:</strong> {{ profileBirthDate }}</p>
+              <p><strong>Description:</strong> {{ profileDescription }}</p>
+            </div>
+          </div>
+          <div class="section-spacer"></div>
 
-            
-        <!-- Informations Personnelles -->
-        <div class="mt-4">
-            <br>
-            <h3 class="text-gray-700 font-semibold border-b pb-2 flex items-center justify-between">
-                Informations Personnelles
-                <button (click)="editBlock('personal')" class="text-gray-700 hover:text-blue-700 focus:outline-none">
-                    <i class="fas fa-pen"></i>
-                </button>
-            </h3>
-            <div *ngIf="isEditingPersonal">
-                <div class="mt-2 space-y-2 text-gray-600">
-                    <input [(ngModel)]="profileName" class="w-full border p-2 rounded-lg" placeholder="Nom" />
-                    <input [(ngModel)]="profileBirthDate" class="w-full border p-2 rounded-lg" placeholder="Date de naissance" />
-                    <textarea [(ngModel)]="profileDescription" class="w-full border p-2 rounded-lg" placeholder="Description"></textarea>
-                </div>
-                <button (click)="saveBlock('personal')" class="mt-4 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
-                    Enregistrer
-                </button>
-            </div>
-            <div *ngIf="!isEditingPersonal">
-                <div class="mt-2 space-y-2 text-gray-600">
-                    <p><strong>Nom:</strong> {{ profileName }}</p>
-                    <p><strong>Date de naissance:</strong> {{ profileBirthDate }}</p>
-                    <p><strong>Description:</strong> {{ profileDescription }}</p>
-                </div>
-            </div>
-        </div>
-  
-      <!-- Coordonnées -->
-      <div class="mt-4">
-        <br>
-        <h3 class="text-gray-700 font-semibold border-b pb-2 flex items-center justify-between">
-          Coordonnées
-          <button (click)="editBlock('contact')" class="text-gray-700 hover:text-blue-700 focus:outline-none">
-            <i class="fas fa-pen"></i>
-          </button>
-        </h3>
-        <div *ngIf="isEditingContact">
-          <div class="mt-2 space-y-2 text-gray-600">
-            <input [(ngModel)]="profileEmail" class="w-full border p-2 rounded-lg" placeholder="Email" />
-            <input [(ngModel)]="profilePhone" class="w-full border p-2 rounded-lg" placeholder="Numéro de téléphone" />
-            <input [(ngModel)]="profileLinkedIn" class="w-full border p-2 rounded-lg" placeholder="LinkedIn URL" />
+          <!-- Coordonnées -->
+          <div class="section-header">
+            <h3>Coordonnées</h3>
+            <button (click)="editBlock('contact')" class="edit-button">
+              <i class="fas fa-pen"></i>
+            </button>
           </div>
-          <button (click)="saveBlock('contact')" class="mt-4 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
-            Enregistrer
-          </button>
-        </div>
-        <div *ngIf="!isEditingContact">
-          <div class="mt-2 space-y-2 text-gray-600">
-            <p> <i class="fas fa-envelope"></i> <a [href]="'mailto:' + profileEmail" class="text-blue-500 hover:underline">
-                {{ profileEmail }}</a></p>
-            <p> <i class="fas fa-phone"></i> {{ profilePhone }}</p>
-            <p> <i class="fas fa-link"></i> <a [href]="profileLinkedIn" target="_blank" class="text-blue-500 hover:underline">
-                LinkedIn</a></p>
+          <div *ngIf="isEditingContact">
+            <div class="form-group">
+              <input [(ngModel)]="profileEmail" class="form-control" placeholder="Email" />
+              <input [(ngModel)]="profilePhone" class="form-control" placeholder="Numéro de téléphone" />
+              <input [(ngModel)]="profileLinkedIn" class="form-control" placeholder="LinkedIn URL" />
+            </div>
+            <button (click)="saveBlock('contact')" class="save-button">
+              Enregistrer
+            </button>
+          </div>
+          <div *ngIf="!isEditingContact">
+            <div class="info-group">
+              <p> <i class="fas fa-envelope"></i> <a [href]="'mailto:' + profileEmail" class="text-blue-500 hover:underline">
+                  {{ profileEmail }}</a></p>
+              <p> <i class="fas fa-phone"></i> {{ profilePhone }}</p>
+              <p> <i class="fas fa-link"></i> <a [href]="profileLinkedIn" target="_blank" class="text-blue-500 hover:underline">
+                  LinkedIn</a></p>
+            </div>
+          </div>
+          <div class="section-spacer"></div>
+
+          <!-- Localisation -->
+          <div class="section-header">
+            <h3>Localisation</h3>
+            <button (click)="editBlock('location')" class="edit-button">
+              <i class="fas fa-pen"></i>
+            </button>
+          </div>
+          <div *ngIf="isEditingLocation">
+            <div class="form-group">
+              <input [(ngModel)]="profileLocation" class="form-control" placeholder="Localisation" />
+            </div>
+            <button (click)="saveBlock('location')" class="save-button">
+              Enregistrer
+            </button>
+          </div>
+          <div *ngIf="!isEditingLocation">
+            <p class="info-group"><i class="fas fa-location-dot"></i> {{ profileLocation }}</p>
           </div>
         </div>
       </div>
-  
-      <!-- Localisation -->
-      <div class="mt-4">
-        <br>
-        <h3 class="text-gray-700 font-semibold border-b pb-2 flex items-center justify-between">
-          Localisation
-          <button (click)="editBlock('location')" class="text-gray-700 hover:text-blue-700 focus:outline-none">
-            <i class="fas fa-pen"></i>
-          </button>
-        </h3>
-        <div *ngIf="isEditingLocation">
-          <input [(ngModel)]="profileLocation" class="w-full border p-2 rounded-lg" placeholder="Localisation" />
-          <button (click)="saveBlock('location')" class="mt-4 bg-gradient-to-r from-blue-500 to-blue-700 text-white py-2 px-6 rounded-lg shadow-lg hover:shadow-2xl transform transition-all duration-300 ease-in-out hover:scale-105 focus:outline-none">
-            Enregistrer
-          </button>
-        </div>
-        <div *ngIf="!isEditingLocation">
-          <p class="mt-2 text-gray-600"><i class="fas fa-location-dot"></i> {{ profileLocation }}</p>
-        </div>
-      </div>
-  
-      <!-- Hidden File Input for Profile Image -->
-      <input type="file" id="fileInput" (change)="onFileSelected($event)" style="display: none" />
     </div>
   </div>
+
+  <!-- Carte 2 : Information Professionnelle -->
+  <div class="card-container">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="title">Information Professionnelle</h1>
+        <button class="download-button">
+          Télécharger Votre CV
+          <i class="fas fa-download"></i>
+        </button>
+      </div>
+      <hr />
+      
+      <hr />
+      <div class="card-body">
+        <!-- Formation Académique -->
+      <!-- Formation Académique -->
+      <div class="section-header">
+        <h3>Formation Académique</h3>
+        <button (click)="openAcademicPopup()" class="consult-link">Consulter</button>
+      </div>
+
+<!-- Popup Modal -->
+<div *ngIf="showAcademicPopup" class="modal">
+  <div class="modal-content">
+    <!-- En-tête du popup -->
+    <div class="modal-header">
+      <h4 class="modal-title">Formation Académique</h4>
+      <button type="button" class="btn-add" (click)="addAcademicFormation()">
+        <i class="fa fa-plus"></i> Ajouter
+      </button>
+    </div>
+    <hr class="divider" />
+
+    <!-- Liste des formations académiques -->
+    <form [formGroup]="form" class="academic-form">
+      <div formArrayName="academicFormations">
+        <div *ngFor="let formation of academicFormations.controls; let i = index" [formGroupName]="i" class="academic-section">
+          <div class="grid">
+            <div class="form-group">
+              <label>Date de début:</label>
+              <input type="date" formControlName="dateDebut" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Date de fin:</label>
+              <input type="date" formControlName="dateFin" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Université:</label>
+              <input type="text" formControlName="university" placeholder="Université" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label>Diplôme:</label>
+              <input type="text" formControlName="diplome" placeholder="Diplôme" class="form-control" />
+            </div>
+          </div>
+          <!-- Bouton Supprimer -->
+          <button (click)="removeAcademicFormation(i)" type="button" class="btn-remove">
+            <i class="fa fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Footer avec les boutons Annuler et Terminer -->
+    <div class="modal-footer">
+      <button (click)="closeAcademicPopup()" type="button" class="btn-cancel">Annuler</button>
+      <button type="submit" class="btn-submit">Terminer</button>
+    </div>
+  </div>
+</div>
+
+  
+<!-- Section des Compétences Techniques dans la card -->
+<div class="section-header">
+  <h3>Compétences Techniques</h3>
+  <button (click)="openSkillsPopup()" class="consult-link">Consulter</button>
+</div>
+
+<!-- Popup Compétences Techniques -->
+<div *ngIf="showSkillsPopup" class="modal">
+  <div class="modal-content">
+      <div class="modal-header">
+          <h4 class="modal-title">Compétences Techniques</h4>
+          <button (click)="closeSkillsPopup()" class="close">×</button>
+      </div>
+      <hr class="divider" />
+
+      <!-- Formulaire des Compétences Techniques -->
+      <form class="skills-form">
+          <div class="skills-list">
+              <div class="skill-item">
+                  <label>Langage de balisage (HTML, XML...):</label>
+                  <input type="text" [(ngModel)]="skills.markupLanguages" name="markupLanguages" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Langages de programmation (PHP, Java, Node.js...):</label>
+                  <input type="text" [(ngModel)]="skills.programmingLanguages" name="programmingLanguages" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Framework (Laravel, Angular, Symfony...):</label>
+                  <input type="text" [(ngModel)]="skills.frameworks" name="frameworks" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Bibliothèque (React JS, Ajax, jQuery...):</label>
+                  <input type="text" [(ngModel)]="skills.libraries" name="libraries" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>API (REST, GraphQL, SOAP...):</label>
+                  <input type="text" [(ngModel)]="skills.apis" name="apis" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Bases de données (MySQL, PostgreSQL, MongoDB...):</label>
+                  <input type="text" [(ngModel)]="skills.databases" name="databases" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Système d'exploitation (Windows, Ubuntu, macOS...):</label>
+                  <input type="text" [(ngModel)]="skills.operatingSystems" name="operatingSystems" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Conception (UML...):</label>
+                  <input type="text" [(ngModel)]="skills.design" name="design" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Méthodologie (Agile...):</label>
+                  <input type="text" [(ngModel)]="skills.methodologies" name="methodologies" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Design pattern (MVC, Principes SOLID...):</label>
+                  <input type="text" [(ngModel)]="skills.designPatterns" name="designPatterns" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Architecture (MVC, Microservices...):</label>
+                  <input type="text" [(ngModel)]="skills.architecture" name="architecture" class="form-control" />
+              </div>
+              <div class="skill-item">
+                  <label>Outils (Git, GitHub, VSCode, Jira...):</label>
+                  <input type="text" [(ngModel)]="skills.tools" name="tools" class="form-control" />
+              </div>
+          </div>
+      </form>
+
+      <!-- Footer du popup -->
+      <div class="modal-footer">
+          <button (click)="closeSkillsPopup()" class="btn-cancel">Annuler</button>
+          <button class="btn-submit">Terminer</button>
+      </div>
+  </div>
+</div>
+        <!-- Langues -->
+<!-- Section des Langues sur la carte principale -->
+<div class="section-header">
+  <h3>Langues</h3>
+  <button (click)="openLanguagePopup()" class="consult-link">Consulter</button>
+</div>
+
+
+<!-- Popup pour les Langues -->
+<div *ngIf="showLanguagePopup" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Langues</h4>
+        <button (click)="closeLanguagePopup()" class="close">×</button>
+      </div>
+      <hr class="divider" />
+      <!-- Formulaire des Langues -->
+      <form [formGroup]="languageForm" (ngSubmit)="saveLanguage()">
+        <div class="form-group">
+          <label for="language">Langue :</label>
+          <select formControlName="language" id="language" class="form-control">
+            <option value="" disabled selected>Choisir une langue</option>
+            <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="level">Niveau :</label>
+          <select formControlName="level" id="level" class="form-control">
+            <option value="" disabled selected>Choisir un niveau</option>
+            <option value="Débutant">Débutant</option>
+            <option value="Intermédiaire">Intermédiaire</option>
+            <option value="Avancé">Avancé</option>
+            <option value="Courant">Courant</option>
+          </select>
+        </div>
+
+        <!-- Footer du popup -->
+        <div class="modal-footer">
+          <button type="button" (click)="closeLanguagePopup()" class="btn-cancel">Annuler</button>
+          <button type="submit" class="btn-submit">Terminer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+  
+        <!-- Carrière Professionnelle -->
+<!-- Section Carrière Professionnelle -->
+<div class="section-header">
+  <h3>Carrière Professionnelle</h3>
+  <button (click)="openProfessionalExperiencePage()" class="consult-link">Consulter</button>
+</div>
+
+
+      </div>
+    </div>
+  </div>
+  <div class="card-container">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="title">Diplôme</h1>
+      </div>
+      <hr />
+      <div class="card-body">
+        <!-- Formation Académique -->
+        <div class="section-item">
+          <span class="section-title">Formation Académique</span>
+          <div class="section-actions">
+            <a href="#" class="consult-link">Consulter</a>
+            <button class="edit-button">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Certificat -->
+        <div class="section-item">
+          <span class="section-title">Certificat1</span>
+          <div class="section-actions">
+            <a href="#" class="consult-link">Consulter</a>
+            <button class="edit-button">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Certificat2 -->
+        <div class="section-item">
+          <span class="section-title">Certificat2</span>
+          <div class="section-actions">
+            <a href="#" class="consult-link">Consulter</a>
+            <button class="edit-button">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+        <!-- Certificat3 -->
+        <div class="section-item">
+          <span class="section-title">Certificat3</span>
+          <div class="section-actions">
+            <a href="#" class="consult-link">Consulter</a>
+            <button class="edit-button">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-container">
+    <div class="card">
+      <div class="card-header">
+        <h1 class="title">Coding Game</h1>
+      </div>
+      <hr />
+      <div class="card-body">
+        <p>
+          <a href="#" class="consult-link">
+            Voir le résultat de test CodingGame>
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>  
+
+</div>
+
+<!-- Hidden File Input for Profile Image -->
+<input type="file" id="fileInput" (change)="onFileSelected($event)" style="display: none" />

@@ -1,32 +1,19 @@
-import {  NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
-
+import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-
 import { InfoCardsComponent } from './components/info-cards/info-cards.component';
-
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-
-
-
-
-import { NavbarComponent } from './components/Navbar/Navbar.component';
+import { RouterModule } from '@angular/router';
+import { NavbarComponent } from './components/Navbar/Navbar.component'; 
 import { CompteCreerWithSucessComponent } from './components/Pop-Up-CompteCreerWithSucess/CompteCreerWithSucess.component';
-
 import { SessionLoginComponent } from './pages/session-login/session-login.component';
 import { MotDePasseOublierComponent } from './pages/mot-de-passe-oublier/mot-de-passe-oublier.component';
 import { ReinitialiserMotPasseComponent } from './pages/reinitialiser-mot-passe/reinitialiser-mot-passe.component';
-
 import { QuizComponent } from './components/quiz/quiz.component';
-
-import { HttpClientModule, HttpHeaders, provideHttpClient, withFetch } from '@angular/common/http';
-
-
-
+import { HttpClientModule, provideHttpClient, withFetch } from '@angular/common/http';
 import { RegisterCandidatTunisieComponent } from './pages/register-candidat/register-candidat-tunisie.component';
-
-
 import { CreezCvComponent } from './components/creez-cv/creez-cv.component';
 import { LoginComponent } from './components/login/login.component';
 import { PopupEchecQuizComponent } from './components/popup-echec-quiz/popup-echec-quiz.component';
@@ -40,9 +27,9 @@ import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.compon
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
 import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
 import { ProfilComponent } from './components/profil/profil.component';
-
-
-
+import { AuthService } from './services/auth.service';
+import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
+import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
 
 @NgModule({
   declarations: [
@@ -68,7 +55,8 @@ import { ProfilComponent } from './components/profil/profil.component';
     InformationCvComponent,
     CvManuelleComponent,
     ProfilComponent,
-
+    ProfilPageComponent,
+    CometenceProfessionnelPopupComponent,
   ],
   imports: [
     BrowserModule,
@@ -76,11 +64,16 @@ import { ProfilComponent } from './components/profil/profil.component';
     AppRoutingModule,
     FormsModule,
     HttpClientModule,
-   
+    RouterModule,
+    CommonModule
   ],
-
+  exports: [
+    InformationCvComponent
+  ],
   providers: [
-    provideClientHydration(), provideHttpClient(withFetch()),
+    provideClientHydration(),
+    provideHttpClient(withFetch()),
+    AuthService
   ],
   bootstrap: [AppComponent]
 })

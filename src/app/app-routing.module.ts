@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 import { SessionLoginComponent } from './pages/session-login/session-login.component';
@@ -21,10 +21,14 @@ import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.compon
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
 import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
 import { ProfilComponent } from './components/profil/profil.component';
+import { AuthGuard } from './guards/auth.guard' 
+import { roleGuard } from './guards/role.guard';
+import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
+import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
+
 
 
 const routes: Routes = [
-  { path: '', redirectTo: 'register-france', pathMatch: 'full' }, // Default Route
   { path: 'register-france', component: RegisterCandidatTunisieComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
   { path: 'session-login', component: SessionLoginComponent },
@@ -32,7 +36,7 @@ const routes: Routes = [
   { path: 'reinitialiser-mot-passe', component: ReinitialiserMotPasseComponent },
   { path: 'acceuil-find-me', component: AcceuilFindMeComponent },
   { path:'quiz', component: QuizComponent},
-  { path: 'sidebar-header-pages', component:CvInformationPersonnellesComponent},
+  { path: 'sidebar-header-pages', component:CvInformationPersonnellesComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'login', component:LoginPageComponent},
   { path: 'verif', component: VerificationComponent},
   { path: 'quiz-popup', component: QuizSeulepageComponent},
@@ -41,8 +45,13 @@ const routes: Routes = [
   { path: 'upload-cv', component: UploadCvPdfComponent},
   { path: 'infromation-cv', component: InformationCvComponent},
   { path: 'cv-manuelle', component: CvManuelleComponent},
-  { path: 'candidat-profil', component: ProfilComponent
-  }
+  { path: 'candidat-profil', component: ProfilComponent},
+  { path: 'profil-page', component: ProfilPageComponent},
+  { path: 'popup-carriere-professionnel', component: CometenceProfessionnelPopupComponent},
+  { path: 'upload-cv', component: UploadCvPdfComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'cv-manuelle', component: CvManuelleComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+  { path: '**', redirectTo: '/login', pathMatch: 'full' },
 
 ];
 

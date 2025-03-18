@@ -1,0 +1,75 @@
+<div class="popup-overlay" *ngIf="isOpen" (click)="closePopup()">
+    <div class="popup-content" (click)="$event.stopPropagation()">
+      <div class="experience-form">
+        <div class="header">
+          <h2>Expériences Professionnelles</h2>
+          <div class="close-button-container">
+            <button type="button" class="close-button" (click)="closePopup()">×</button>
+          </div>
+          <span class="add-experience-link" (click)="addExperience()">
+            <i class="fas fa-plus"></i> Ajouter une expérience
+          </span>
+        </div>
+  
+        <form [formGroup]="experienceForm" (ngSubmit)="onSubmit()">
+          <div formArrayName="experiences">
+            <div *ngFor="let experience of getExperienceFormArray().controls; let i = index" [formGroupName]="i" class="experience-section">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="startDate">Date de début</label>
+                  <input formControlName="startDate" type="date">
+                </div>
+                <div class="form-group">
+                  <label for="endDate">Date de fin</label>
+                  <input formControlName="endDate" type="date">
+                </div>
+                <div class="form-group">
+                  <label for="jobTitle">Titre du poste</label>
+                  <input formControlName="jobTitle" type="text">
+                </div>
+                <div class="form-group">
+                  <label for="projectName">Nom du projet</label>
+                  <input formControlName="projectName" type="text">
+                </div>
+                <div class="form-group">
+                  <label for="company">Entreprise</label>
+                  <input formControlName="company" type="text">
+                </div>
+                <div class="form-group">
+                  <label for="client">Client</label>
+                  <input formControlName="client" type="text">
+                </div>
+                <div class="form-group">
+                  <label for="team">Équipe</label>
+                  <textarea formControlName="team"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="workDone">Travail réalisé</label>
+                  <textarea formControlName="workDone"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="environment">Environnement</label>
+                  <textarea formControlName="environment"></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="description">Description</label>
+                  <textarea formControlName="description"></textarea>
+                </div>
+              </div>
+              <div class="actions">
+                <span class="delete-button" (click)="removeExperience(i)">
+                  <i class="fas fa-trash"></i> Supprimer
+                </span>
+              </div>
+            </div>
+          </div>
+  
+          <div class="actions">
+            <button type="button" class="cancel-button" (click)="cancelPopup()">Annuler</button>
+            <button type="submit" class="submit-button">Soumettre</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  

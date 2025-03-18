@@ -1,0 +1,403 @@
+.cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrer les cartes */
+    gap: 30px;
+    padding: 20px;
+  }
+  
+  .card-container {
+    width: 800px; /* Largeur fixe pour les cartes */
+    margin: 0 auto; /* Centrage horizontal */
+  }
+  
+  .card {
+    padding: 20px;
+    background-color: #f7f7f7; /* Background color */
+    border: 1px solid #ddd; /* Border */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Shadow */
+    display: grid;
+    grid-template-columns: 1fr auto; /* Aligner le contenu et le bouton */
+    grid-template-rows: auto 1fr;
+  }
+  
+  .card-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20px; /* Keep padding for spacing */
+    grid-column: 1 / -1; /* S'étend sur toute la largeur */
+  }
+  
+  .profile-picture {
+    position: relative;
+    margin-right: 20px;
+  }
+  
+  .add-picture {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+  }
+  
+  .camera-button {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: #fff;
+    padding: 5px;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+  
+  .title-section {
+    flex-grow: 1;
+    display: grid; /* Utiliser grid pour aligner */
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333; /* Text color */
+  }
+  
+  .edit-title {
+    justify-self: end; /* Aligner à droite */
+    color: #666; /* Icon color */
+    align-self: center; /* Aligner verticalement */
+  }
+  
+  .title-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  .save-button {
+    background-color: #3498db; /* Button color */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  
+  .save-button:hover {
+    background-color: #2ecc71; /* Hover color */
+  }
+  
+  .card-body {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    grid-column: 1 / -1; /* S'étend sur toute la largeur */
+  }
+  
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd; /* Section border */
+  }
+  
+  .edit-button {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #666; /* Icon color */
+    justify-self: end; /* Aligner à droite */
+  }
+  
+  .form-group {
+    margin-top: 20px;
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  .info-group {
+    margin-top: 20px;
+  }
+  
+  .info-label {
+    color: #707377; /* Gray-700 color */
+  }
+  
+  .text-blue-500 {
+    color: #3498db; /* Link color */
+  }
+  
+  .text-blue-500:hover {
+    text-decoration: underline;
+  }
+  
+  .section-spacer {
+    margin-bottom: 40px; /* Add spacing between sections */
+  }
+  
+  /* Style spécifique pour la carte professionnelle */
+  .section-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+  }
+  
+  .section-title {
+    font-size: 16px;
+    font-weight: normal;
+    color: #0c3068; /* Couleur du titre de section en gris foncé */
+  }
+  
+  .section-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .consult-link {
+    color: #007bff; /* Couleur du lien bleu */
+    text-decoration: none;
+    font-size: 14px; /* Taille de la police du lien */
+  }
+  
+  .consult-link:hover {
+    text-decoration: underline;
+  }
+  
+  .edit-button {
+    background-color: transparent; /* Couleur du bouton */
+    color: #666; /* Couleur du texte */
+    padding: 8px 20px; /* Espacement interne */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer; /* Curseur en main */
+    display: flex; /* Pour aligner le texte et l'icône */
+    align-items: center; /* Aligner verticalement */
+    gap: 5px; /* Espacement entre le texte et l'icône */
+  }
+  
+  .card-actions {
+    display: flex;
+    gap: 10px;
+  
+    button {
+      padding: 8px 20px;
+      border-radius: 5px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+  
+      &.view-btn {
+        background: #e9ecef;
+        color: #495057;
+  
+        &:hover {
+          background: #dee2e6;
+        }
+      }
+  
+      &.edit-btn {
+        background: #4a90e2;
+        color: white;
+  
+        &:hover {
+          background: #357abd;
+        }
+      }
+    }
+  }
+  
+  .download-button {
+    margin-left: auto; /* Déplacer à droite */
+    background-color: #165597; /* Couleur du bouton */
+    color: white; /* Couleur du texte */
+    padding: 10px 20px; /* Espacement interne */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer; /* Curseur en main */
+    display: flex; /* Pour aligner le texte et l'icône */
+    align-items: center; /* Aligner verticalement */
+    gap: 5px; /* Espacement entre le texte et l'icône */
+  }
+  
+  .download-button:hover {
+    background-color: #0056b3; /* Couleur au survol */
+  }
+  
+  /* Adaptation responsive */
+  @media (max-width: 768px) {
+    .card-container {
+      width: 100%; /* Largeur à 100% sur mobile */
+    }
+  }
+
+  /* Styles pour le popup des compétences techniques */
+.skills-form {
+    padding: 20px;
+}
+
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+
+    label {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 5px;
+    }
+
+    input[type="text"] {
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+    }
+}
+  
+/* Styles pour le popup */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+  }
+  
+  .modal-content {
+    max-height: calc(100vh - 80px); /* Limite la hauteur à l'écran moins un padding */
+    background-color: #fffffffa;  /* Très léger bleu */
+    overflow-y: auto; /* Permet le défilement vertical */
+    padding: 40px; /* Ajoute un padding autour du contenu */
+        border-radius: 10px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .modal-title {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .btn-add {
+    background-color: transparent;
+    color: #230f96;  /* Bleu */
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  
+  .btn-add i {
+    margin-right: 5px;
+  }
+  
+  .divider {
+    border-top: 1px solid #ddd;
+  }
+  
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    label {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+  }
+  
+  .form-control {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+  
+  .academic-section {
+    margin-bottom: 10px;
+    position: relative;
+  }
+  
+  .btn-remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #070a31; /* Rouge */
+    font-size: 1.2em; /* Ajuster la taille de l'icône */
+  }
+  
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end; /* Aligner les boutons à droite */
+    margin-top: 20px;
+  }
+  
+  .btn-cancel,
+  .btn-submit {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 10px; /* Espacement entre les boutons */
+  }
+  
+  .btn-cancel {
+    background-color: #6c757d; /* Gris */
+    color: white;
+  }
+  
+  .btn-submit {
+    background-color: #007bff; /* Bleu */
+    color: white;
+  }
+  
+  /* Styles supplémentaires pour le formulaire */
+  .academic-form {
+    margin-top: 20px;
+  }
+
+  
+  
+  
