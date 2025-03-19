@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
 import { SessionLoginComponent } from './pages/session-login/session-login.component';
@@ -20,8 +20,11 @@ import { PopupEchecQuizComponent } from './components/popup-echec-quiz/popup-ech
 import { UploadCvPdfComponent } from './pages/upload-cv-pdf/upload-cv-pdf.component';
 import { InformationCvComponent } from './components/information-cv/information-cv.component';
 import { CvManuelleComponent } from './pages/cv-manuelle/cv-manuelle.component';
+import { ProfilComponent } from './components/profil/profil.component';
 import { AuthGuard } from './guards/auth.guard' 
 import { roleGuard } from './guards/role.guard';
+import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
+import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
 
 
 
@@ -39,13 +42,17 @@ const routes: Routes = [
   { path: 'quiz-popup', component: QuizSeulepageComponent},
   { path: 'pop-up-success-quiz', component: PopupSuccessQuizComponent},
   { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
+  { path: 'upload-cv', component: UploadCvPdfComponent},
+  { path: 'infromation-cv', component: InformationCvComponent},
+  { path: 'cv-manuelle', component: CvManuelleComponent},
+  { path: 'candidat-profil', component: ProfilComponent},
+  { path: 'profil-page', component: ProfilPageComponent},
+  { path: 'popup-carriere-professionnel', component: CometenceProfessionnelPopupComponent},
   { path: 'upload-cv', component: UploadCvPdfComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'cv-manuelle', component: CvManuelleComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+  { path: '**', redirectTo: '/login', pathMatch: 'full' },
 
-  { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},
-  },
-  { path: 'cv-manuelle', component: CvManuelleComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}
-  },
-  { path: '**', redirectTo: '/login', pathMatch: 'full' }
 ];
 
 @NgModule({
