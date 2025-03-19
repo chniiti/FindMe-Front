@@ -7,7 +7,7 @@ import { Cv } from '../_model/Cv';
   providedIn: 'root'
 })
 export class CvService {
-  private apiUrl = 'http://localhost:9158/api/v1'; 
+  private apiUrl = 'https://find-me.2.1-cv.dpc.com.tn/api/v1'; 
 
   constructor(private http: HttpClient) {}
 
