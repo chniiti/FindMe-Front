@@ -16,5 +16,5 @@ RUN echo "https://dl-cdn.alpinelinux.org/alpine/edge/main" >> /etc/apk/repositor
     apk update && apk upgrade && \
     apk add --no-cache curl libexpat
 
-COPY --from=builder /app/dist/find-me-frontend\browser /usr/share/nginx/html
+COPY --from=builder /app/dist/find-me-frontend/browser /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
