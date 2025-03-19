@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ApiRoutingServiceTwilio {
-  private apiUrl = 'http://localhost:9159';
+  private apiUrl = 'https://find-me.2.1-twilio.dpc.com.tn';
 
   constructor(private http: HttpClient) { }
 
