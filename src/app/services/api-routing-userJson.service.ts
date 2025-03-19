@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ApiRoutingServiceUserAuth {
-  private apiUrl = 'http://localhost:9068';
+  private apiUrl = 'https://find-me.2.1-user.dpc.com.tn';
 
   constructor(private http: HttpClient) { }
 
