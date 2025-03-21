@@ -140,6 +140,7 @@ export class RegisterCandidatTunisieComponent implements OnInit {
   }
 
   onSubmit() {
+    console.log(this.isToggleChecked)
     if (this.registerFormTunisie.valid && this.otpString && this.isToggleChecked) {
         const formValue = this.registerFormTunisie.value;
         const registrationDTO = {
@@ -278,6 +279,69 @@ export class RegisterCandidatTunisieComponent implements OnInit {
     this.CloseChoixMetier();
   }
 
+
+  
+OpenQuiz() {
+  const TypeMetier = this.metierSelect.nativeElement.value;
+  const params = new HttpParams().set('type', TypeMetier);
+
+  this.apiRoutingServiceQuiz.requestApiGet('/api/v1/quiz/questions', params).subscribe(
+    (response: any) => {
+      try {
+        const allQuestions = JSON.parse(response);
+        
+        // Validate response format
+        if (!Array.isArray(allQuestions)) {
+          throw new Error('Invalid questions format');
+        }
+
+        // Process questions
+        const uniqueQuestions = this.removeDuplicates(allQuestions);
+        const selectedQuestions = this.selectRandomQuestions(uniqueQuestions, 3);
+
+        this.questions = selectedQuestions;
+        this.isQuizVisible = true;
+
+        console.log('Processed questions:', {
+          originalCount: allQuestions.length,
+          uniqueCount: uniqueQuestions.length,
+          selectedCount: selectedQuestions.length,
+          selectedQuestions: this.questions
+        });
+
+      } catch (error) {
+        console.error('Error processing questions:', error);
+      }
+    },
+    (error) => {
+      console.error('Error fetching quiz questions:', error);
+    }
+  );
+}
+
+// Utility functions
+private removeDuplicates(questions: any[]): any[] {
+  const uniqueMap = new Map();
+  questions.forEach(question => {
+    if (question?.id) {  // Assuming questions have unique IDs
+      uniqueMap.set(question.id, question);
+    }
+  });
+  return Array.from(uniqueMap.values());
+}
+
+private selectRandomQuestions(questions: any[], count: number): any[] {
+  if (questions.length <= count) return [...questions];
+  
+  // Fisher-Yates shuffle algorithm
+  const shuffled = [...questions];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, count);
+}
+
   OpenChoixMetier() {
     this.isChoixMetierVisible = true;
   }
@@ -286,22 +350,6 @@ export class RegisterCandidatTunisieComponent implements OnInit {
     this.isChoixMetierVisible = false;
   }
 
-  OpenQuiz() {
-    const TypeMetier = this.metierSelect.nativeElement.value;
-    const params = new HttpParams().set('type', TypeMetier);
-
-    this.apiRoutingServiceQuiz.requestApiGet('/api/v1/quiz/questions', params).subscribe(
-      (response: any) => {
-        this.questions = JSON.parse(response);
-        console.log(typeof (this.questions));
-        console.log("questions: ", this.questions);
-        this.isQuizVisible = true;
-      },
-      (error) => {
-        console.error('Error fetching quiz questions:', error);
-      }
-    );
-  }
 
   toggleSwitchChanged(event: any) {
     this.isToggleChecked = event.target.checked;
@@ -311,6 +359,7 @@ export class RegisterCandidatTunisieComponent implements OnInit {
 }
 
   CloseQuiz() {
+
     const toggleSwitch = document.getElementById('toggleSwitch') as HTMLInputElement;
     toggleSwitch.checked = false;
     this.isQuizVisible = false;
