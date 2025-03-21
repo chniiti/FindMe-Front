@@ -8,7 +8,7 @@ import { Cv } from '../_model/Cv';
 })
 export class CvService {
   private apiUrl = 'https://find-me.2.1-cv.dpc.com.tn/api/v1'; 
-
+  // private apiUrl = 'http://localhost:9158/api/v1';
   constructor(private http: HttpClient) {}
 
     // 🔹 Récupérer un CV par userId
