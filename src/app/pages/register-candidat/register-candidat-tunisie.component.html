@@ -1,329 +1,279 @@
 <div class="mx-auto ">
-    
-    <div class="regiter-container">
+  <div class="regiter-container">
     <div>
-        <div>
-            <div class="text-center">
-                <h1 class="register-title-left-side">Créer un compte sur <span class="text-black">Find Me</span></h1>
-            </div>
-            <div class="mpd-container pl-40">
-              <p class="mdp-text">Vous avez déjà un compte ? <a href="#"
-                      class="text-blue-500 hover:underline">Connectez-vous ici</a></p>
-            </div>
-
+      <div>
+        <div class="text-center">
+          <h1 class="register-title-left-side">Créer un compte sur <span class="text-black">Find Me</span></h1>
         </div>
-       <img src="assets/images/Page_Register/Register_Image.png" alt="Hiring Illustration">
+        <div class="mpd-container pl-40">
+          <p class="mdp-text">Vous avez déjà un compte ? <a href="/login" class="text-blue-500 hover:underline">Connectez-vous
+              ici</a></p>
+        </div>
+      </div>
+      <img src="assets/images/Page_Register/Register_Image.png" alt="Hiring Illustration">
     </div>
     <div class="container-form-register">
       <div class="registerFormTunisie">
-          <h2 class="title">Créer un compte en {{country}}</h2>
-          <form [formGroup]="registerFormTunisie" (ngSubmit)="onSubmit()">
-              <div class="nom-prenom-container">
-                  <div>
-                      <input type="text" formControlName="firstName" placeholder="Nom"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)}">
-                      <div *ngIf="registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)"
-                          class="field-input">Nom est obligatoire.</div>
-                  </div>
-                  <div>
-                      <input type="text" formControlName="lastName" placeholder="Prénom"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)}">
-                      <div *ngIf="registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)"
-                          class="field-input">Prénom est obligatoire.</div>
-                  </div>
-              </div>
-  
-              <div class="mb-4">
-                  <input type="email" formControlName="email" placeholder="email"
-                      class="field"
-                      [ngClass]="{'border-red-500': registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)}">
-                  <div *ngIf="registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)"
-                      class="field-input">Veuillez entrer une adresse e-mail valide.</div>
-              </div>
-  
-              <div class="paye-telephone-container" >
-                  <div>
-                      <input type="text" formControlName="country" readonly
-                          class="paye-input" />
-                  </div>
-                  <div >
-                    <div class="flex items-center">
-                      <span class="telephone-input-1">{{num}}</span>
-                      <input type="tel" formControlName="phoneNumber" placeholder="XXXXXXX"
-                          class="telephone-input-2"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('phoneNumber')?.invalid && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)}">
-                      </div>
-                          <div *ngIf="registerFormTunisie.get('phoneNumber')?.invalid && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)"
-                          class="text-red-500 text-sm mt-1">Numéro de téléphone est obligatoire.</div>
-                  </div>
-              </div>
-              <!-- <div class="france-container" *ngIf="country === 'France'">
-                  <div>
-                    <select formControlName="residenceType"
-                      class="field"
-                      [ngClass]="{'border-red-500': registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)}">
-                      <option value="" disabled selected class="text-[#A7A3FF]">Type de séjour</option>
-                      <option value="type1">Type 1</option>
-                      <option value="type2">Type 2</option>
-                    </select>
-                    <div *ngIf="registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)"
-                      class="field-input">Type de séjour est obligatoire.</div>
-                  </div>
-                  <div>
-                    <input type="text" formControlName="residenceCardNumber" placeholder="Num de la carte séjour"
-                      class="field"
-                      [ngClass]="{'border-red-500': registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)}">
-                    <div *ngIf="registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)"
-                      class="field-input">Numéro de carte de séjour est obligatoire.</div>
-                  </div>
-                </div> -->
-              <div class="password">
-                  <div class="relative">
-                      <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
-                          placeholder="Password"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('password')?.invalid && (registerFormTunisie.get('password')?.dirty || registerFormTunisie.get('password')?.touched)}">
-                      <button type="button" class="bottun-eye-visibility"
-                          (click)="togglePasswordVisibility()">
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                              stroke="currentColor" class="w-6 h-6">
-                              <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          </svg>
-                      </button>
-                  </div>
-                  <div *ngIf="registerFormTunisie.get('password')?.invalid && (registerFormTunisie.get('password')?.dirty || registerFormTunisie.get('password')?.touched)"
-                      class="field-input">Mot de passe est obligatoire.</div>
-               </div>
-               <div class="confirmpassword">
-                  <div class="relative">
-                      <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword"
-                          placeholder="Confirm Password"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('confirmPassword')?.invalid && (registerFormTunisie.get('confirmPassword')?.dirty || registerFormTunisie.get('confirmPassword')?.touched)}">
-                      <button type="button" class="bottun-eye-visibility"
-                          (click)="toggleConfirmPasswordVisibility()">
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                              stroke="currentColor" class="w-6 h-6">
-                              <path stroke-linecap="round" stroke-linejoin="round"
-                                  d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          </svg>
-                      </button>
-                   </div>
-                   <div *ngIf="registerFormTunisie.get('confirmPassword')?.invalid && (registerFormTunisie.get('confirmPassword')?.dirty || registerFormTunisie.get('confirmPassword')?.touched)"
-                      class="field-input">Confirmation du mot de passe est obligatoire.</div>
-               </div>
-               <div class="flex items-center mb-4">
-                <div class="relative inline-block w-8 h-4 rounded-full bg-gray-200 border-2 border-purple-200 mr-[2%]">
-                  <input type="checkbox" class="sr-only peer" id="toggleSwitch" (click)="OpenChoixMetier()">
-                  <label for="toggleSwitch" class="absolute cursor-pointer inset-0 flex items-center rounded-full peer-checked:bg-purple-600 peer-checked:border-purple-600 peer-checked:justify-end transition-all duration-200">
-                    <span class="w-4 h-4 bg-white rounded-full shadow-md transform transition-transform duration-200 peer-checked:translate-x-4"></span>
-                  </label>
-                </div>
-                <label for="toggleSwitch" class="text-sm text-gray-700">Identification de Métier *</label>
-              </div>
-              <button type="submit" (click)="openPopup()" class="bottun-creer-compte"  [disabled]="!registerFormTunisie.valid || !isToggleChecked" >Créer un compte</button>
-          </form>
-          <div class="mpd-container">
-              <p class="mdp-text">Vous avez déjà un compte ? <a href="/login"
-                      class="text-blue-500 hover:underline">Connectez-vous ici</a></p>
-          </div>
-          </div>
-  </div>
-    </div>
-    <!-- Choix métier -->
-    <div *ngIf="isChoixMetierVisible" class="fixed top-0 left-0 w-full h-full bg-gray-500 bg-opacity-50 flex justify-center items-center">
-        <div class="bg-white rounded-lg shadow-xl p-8 w-1/2 h-55% overflow-y-auto flex flex-col items-center">
-          <h2 class="text-2xl font-semibold text-gray-800 mb-12">
-            Confirmation du métier
-          </h2>
-      
-          <div class="mb-4 w-full flex flex-col items-center">
-            <label for="metier" class="block text-gray-700 text-sm font-bold mb-2 text-center">
-              Téchnologie de l'information
-            </label>
-            <div class="relative w-3/4">
-              <select id="metier" #metierSelect class="shadow appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow-outline pr-8 bg-white text-blue-600">
-                <option value="Génie Logiciel">Génie Logiciel</option>
-                <option value="Devops">Devops</option>
-                <option value="Data Science">Data Science</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                </svg>
-              </div>
+        <h2 class="title">Créer un compte en {{country}}</h2>
+        <form [formGroup]="registerFormTunisie" (ngSubmit)="onSubmit()">
+          <div class="nom-prenom-container">
+            <div>
+              <input type="text" formControlName="firstName" placeholder="Nom" class="field"
+                [ngClass]="{'border-red-500': registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)}">
+              <div *ngIf="registerFormTunisie.get('firstName')?.invalid && (registerFormTunisie.get('firstName')?.dirty || registerFormTunisie.get('firstName')?.touched)"
+                class="field-input">Nom est obligatoire.</div>
             </div>
-          </div>
-      
-          <div class="flex justify-center mt-4 mb-8">
-            <button class="bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50" 
-           (click)="OpenQuiz()">          
-            Vérifier Métier
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline-block ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    <!--Quiz-->
-    <div *ngIf="isQuizVisible" class="notification-container">
-        <!-- Main Content -->
-        <div class="container mx-auto flex-grow flex items-center justify-center pt-80">
-            
-          <div class="rounded-lg shadow-xl p-8 w-full max-w-3xl">
-            <button (click)="CloseQuiz()" 
-            class="absolute top-2 right-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-1 px-2 rounded">
-            x
-        </button>
-        <main class="container mx-auto ">
-            <div class="bg-white shadow-md rounded-lg">
-          
-              <!-- Step Navigation -->
-              <div class="flex justify-center items-center mb-6">
-                <button (click)="goToPage(1)"
-                  class="w-8 h-8 mx-2 rounded-full flex items-center justify-center hover:bg-gray-200 focus:outline-none"
-                  [ngClass]="{ 'bg-purple-500 text-white': currentPage === 1, 'bg-gray-300 text-gray-700': currentPage !== 1 }">
-                  1
-                </button>
-                <button (click)="goToPage(2)"
-                  class="w-8 h-8 mx-2 rounded-full flex items-center justify-center hover:bg-gray-200 focus:outline-none"
-                  [ngClass]="{ 'bg-purple-500 text-white': currentPage === 2, 'bg-gray-300 text-gray-700': currentPage !== 2 }">
-                  2
-                </button>
-              </div>
-          
-              <!-- Quiz Content -->
-              <section>
-                <div class="p-4">
-                  <!-- Date and Time -->
-                  <div>
-                    <p class="text-[11px] text-gray-400">
-                      {{ startDate.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) }}
-                      - {{ startTime }}
-                    </p>
-                  </div>
-                  <!-- Title -->
-                  <h1 class="text-2xl font-semibold text-gray-800 mt-2">Test D’évaluation</h1>
-          
-                  <!-- Card -->
-                  <div class="mt-4 p-4 bg-gray-100 rounded-lg ">
-                    <p class="font-bold text-black">Merci d'avoir participé</p>
-                    <p class="text-gray-600 mt-1">
-                      Veuillez répondre à cette question avant de passer à l'étape suivante.
-                    </p>
-                  </div>
-                </div>
-          
-                <!-- Quiz Questions (Dynamically Generated) -->
-               <div *ngIf="currentPage === 1" class="p-9">
-                 <div *ngFor="let question of questions.slice(0, 3); let i = index" class="mb-4">
-                   <h3 class="text-lg font-medium text-gray-700 mb-2">Question {{i + 1}}: {{ question.title }}</h3>
-                 <div class="space-y-2">
-                 <label class="flex items-center" *ngFor="let option of question.options; let j = index">
-                 <input type="radio" name="quiz{{question.id}}" [value]="option" [(ngModel)]="quizResponses[question.id]"
-                 class="form-radio h-5 w-5 text-blue-600" />
-                 <span class="ml-2 text-gray-700">{{ option }}</span>
-                </label>
-                 </div>
-                 </div>
-                 </div>     
-                <div *ngIf="currentPage === 2" class="p-9">
-                  <div *ngFor="let question of questions.slice(3, 6); let i = index" class="mb-4 ">
-                    <h3 class="text-lg font-medium text-gray-700 mb-2">Question {{i + 4}}: {{ question.title }}</h3>
-                    <div class="space-y-2">
-                      <label class="flex items-center" *ngFor="let option of question.options; let j = index">
-                        <input type="radio" name="quiz{{question.id}}" [value]="option" [(ngModel)]="quizResponses[question.id]"
-                          class="form-radio h-5 w-5 text-blue-600" />
-                        <span class="ml-2 text-gray-700">{{ option }}</span>
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              </section>
-              <div class="flex justify-end">
-                <button (click)="showPopupQuiz()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded m-8">
-                  Envoyer
-                </button>
-              </div>
-            </div>
-          </main>
-          <!-- Popup Sucess -->
-          <div id="popup" class="fixed top-0 left-0 w-full h-full bg-gray-500 bg-opacity-50 flex items-center justify-center"
-            [ngClass]="{'hidden': !isPopupVisible}">
-            <div class="bg-white rounded-lg shadow-md p-6 relative" style="width: 400px; height: auto;">          
-              <!-- Message Section -->
-              <div class="flex flex-col justify-center items-center mb-4">
-                <p class="text-lg font-semibold text-green-600 mb-2">Votre quiz a été passé avec succès</p>
-              </div>
-              <!-- Button Section -->
-              <div class="flex justify-end">
-                <button (click)="closePopup()"
-                  class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none">
-                  Continuer
-                </button>
-              </div>
-            </div>
-          </div>
-          <!-- Popup echec -->
-          <div class="fixed top-0 left-0 w-full h-full bg-gray-500 bg-opacity-50 flex justify-center items-center" [ngClass]="{'hidden': !isEchecPopupQuizVisible}">
-            <div class="bg-white rounded-lg shadow-xl p-8 w-1/3 h-40% overflow-y-auto flex flex-col items-center">
-              <h2 class="text-2xl font-semibold text-red-600 mb-8">
-                Votre Quiz est échoué
-              </h2>          
-              <div class="flex justify-end mt-4 w-full">
-                <button  (click)="CloseEchecPopup()"  class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded focus:outline-none focus:shadow-outline">
-                    Réessayer
-                  </button>
-              </div>
+            <div>
+              <input type="text" formControlName="lastName" placeholder="Prénom" class="field"
+                [ngClass]="{'border-red-500': registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)}">
+              <div *ngIf="registerFormTunisie.get('lastName')?.invalid && (registerFormTunisie.get('lastName')?.dirty || registerFormTunisie.get('lastName')?.touched)"
+                class="field-input">Prénom est obligatoire.</div>
             </div>
           </div>
 
+          <div class="mb-4 relative">
+            <input type="email" formControlName="email" placeholder="email" class="field" (mouseenter)="showEmailHint()"
+              (mouseleave)="hideEmailHint()"
+              [ngClass]="{'border-red-500': registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)}">
+            <div *ngIf="registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)"
+              class="field-input">Veuillez entrer une adresse e-mail valide.</div>
+
+            <!-- Email Hint Popup -->
+            <div *ngIf="showHint" class="email-hint-popup">
+              <div class="hint-content">
+                <p class="text-sm font-medium mb-2">Format d'email requis :</p>
+                <ul class="list-disc pl-4 text-xs">
+                  <li>Doit contenir un &#64;</li>
+                  <li>Exemple : contact&#64;entreprise.com</li>
+                </ul>
+              </div>
+              <div class="hint-arrow"></div>
+            </div>
+          </div>
+
+          <div class="paye-telephone-container">
+            <div>
+              <input type="text" formControlName="country" readonly class="paye-input" />
+            </div>
+            <div>
+              <div class="flex items-center">
+                <span class="telephone-input-1">{{num}}</span>
+                <input type="tel" formControlName="phoneNumber" placeholder="XXXXXXXX" class="telephone-input-2"
+                  [ngClass]="{'border-red-500': registerFormTunisie.get('phoneNumber')?.invalid && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)}"
+                  (keypress)="limitInputLength($event)" (input)="onPhoneNumberInput()">
+              </div>
+              <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('required') && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)"
+                class="text-red-500 text-sm mt-1">Numéro de téléphone est obligatoire.</div>
+              <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('pattern') && registerFormTunisie.get('phoneNumber')?.touched && registerFormTunisie.get('phoneNumber')?.value.length < 8"
+                class="text-red-500 text-sm mt-1">Veuillez entrer un numéro de téléphone valide (8 chiffres).</div>
+              <div *ngIf="invalidCharEntered" class="text-red-500 text-sm mt-1">Seuls les chiffres sont autorisés.</div>
+            </div>
+          </div>
+          
+          <!-- <div class="france-container" *ngIf="country === 'France'">
+                      <div>
+                        <select formControlName="residenceType"
+                          class="field"
+                          [ngClass]="{'border-red-500': registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)}">
+                          <option value="" disabled selected class="text-[#A7A3FF]">Type de séjour</option>
+                          <option value="type1">Type 1</option>
+                          <option value="type2">Type 2</option>
+                        </select>
+                        <div *ngIf="registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)"
+                          class="field-input">Type de séjour est obligatoire.</div>
+                      </div>
+                      <div>
+                        <input type="text" formControlName="residenceCardNumber" placeholder="Num de la carte séjour"
+                          class="field"
+                          [ngClass]="{'border-red-500': registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)}">
+                        <div *ngIf="registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)"
+                          class="field-input">Numéro de carte de séjour est obligatoire.</div>
+                      </div>
+                    </div> -->
+                    <div class="password-field-wrapper">
+                      <div class="relative">
+                        <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password" class="field"
+                          (mouseenter)="showPasswordHintPopup()" (mouseleave)="hidePasswordHintPopup()"
+                          [ngClass]="{'border-red-500': registerFormTunisie.get('password')?.invalid && (registerFormTunisie.get('password')?.dirty || registerFormTunisie.get('password')?.touched)}">
+                        <button type="button" class="bottun-eye-visibility" (click)="togglePasswordVisibility()">
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                        </button>
+                      </div>
+                      <div *ngIf="registerFormTunisie.get('password')?.hasError('required') && (registerFormTunisie.get('password')?.dirty || registerFormTunisie.get('password')?.touched)"
+                        class="field-input">Mot de passe est obligatoire.</div>
+                      <div *ngIf="registerFormTunisie.get('password')?.hasError('invalidPasswordFormat') && registerFormTunisie.get('password')?.touched"
+                        class="field-input">Veuillez respecter le format du mot de passe.</div>
+                    
+                      <!-- Password Hint Popup -->
+                      <div *ngIf="showPasswordHint && !registerFormTunisie.get('password')?.valid" class="password-hint-popup">
+                        <div class="hint-content">
+                          <p class="text-sm font-medium mb-2">Format du mot de passe requis :</p>
+                          <ul class="list-disc pl-4 text-xs">
+                            <li>Une majuscule (Z)</li>
+                            <li>Une minuscule (z)</li>
+                            <li>Un chiffre (1, 2, ...)</li>
+                            <li>Minimum 4 caractères</li>
+                          </ul>
+                        </div>
+                        <div class="hint-arrow"></div>
+                      </div>
+                    </div>
+                    
+                    <br>
+                    
+                    
+                    <div class="confirmpassword">
+                      <div class="relative">
+                        <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword"
+                          placeholder="Confirm Password" class="field"
+                          [ngClass]="{'border-red-500': registerFormTunisie.get('confirmPassword')?.invalid && (registerFormTunisie.get('confirmPassword')?.dirty || registerFormTunisie.get('confirmPassword')?.touched)}">
+                        <button type="button" class="bottun-eye-visibility" (click)="toggleConfirmPasswordVisibility()">
+                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                        </button>
+                      </div>
+                      <div *ngIf="registerFormTunisie.get('confirmPassword')?.hasError('required') && (registerFormTunisie.get('confirmPassword')?.dirty || registerFormTunisie.get('confirmPassword')?.touched)"
+                        class="field-input">Confirmation du mot de passe est obligatoire.</div>
+                      <div *ngIf="registerFormTunisie.get('confirmPassword')?.hasError('passwordMismatch') && registerFormTunisie.get('confirmPassword')?.touched"
+                        class="field-input">Les mots de passe ne correspondent pas.</div>
+                    </div>
+                    
+
+<!-- Toggle Switch -->
+<div class="flex items-center mb-4">
+  <div class="relative inline-block w-8 h-4 rounded-full bg-gray-200 border-2 border-purple-200 mr-[2%]">
+      <input type="checkbox" class="sr-only peer" id="toggleSwitch" (click)="toggleSwitchChanged($event)">
+      <label for="toggleSwitch"
+          class="absolute cursor-pointer inset-0 flex items-center rounded-full peer-checked:bg-purple-600 peer-checked:border-purple-600 peer-checked:justify-end transition-all duration-200">
+          <span
+              class="w-4 h-4 bg-white rounded-full shadow-md transform transition-transform duration-200 peer-checked:translate-x-4"></span>
+      </label>
+  </div>
+  <label for="toggleSwitch" class="text-sm text-gray-700">Identification de Métier *</label>
+</div>
+
+<!-- Message d'information -->
+<div *ngIf="!isToggleChecked && registerFormTunisie.valid" class="text-red-500 text-sm mt-1">
+  Pour réussir votre inscription, clicker sur Vérifier Métier et réussir le Quiz.
+</div>
+<br>
+
+<!-- Bouton Créer un compte -->
+<button type="submit" (click)="onSubmit()" [disabled]="!isToggleChecked || !registerFormTunisie.valid" class="bottun-creer-compte">
+  Créer un compte
+</button>
+
+        </form>
+        <div class="mpd-container">
+          <p class="mdp-text">Vous avez déjà un compte ? <a href="/login" class="text-blue-500 hover:underline">Connectez-vous
+              ici</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Choix métier -->
+  <div *ngIf="isChoixMetierVisible"
+    class="fixed top-0 left-0 w-full h-full bg-gray-500 bg-opacity-50 flex justify-center items-center">
+    <div class="bg-white rounded-lg shadow-xl p-8 w-1/2 h-55% overflow-y-auto flex flex-col items-center">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-12">
+        Confirmation du métier
+      </h2>
+
+      <div class="mb-4 w-full flex flex-col items-center">
+        <label for="metier" class="block text-gray-700 text-sm font-bold mb-2 text-center">
+          Téchnologie de l'information
+        </label>
+        <div class="relative w-3/4">
+          <select id="metier" #metierSelect
+            class="shadow appearance-none border rounded w-full py-2 px-3 leading-tight focus:outline-none focus:shadow-outline pr-8 bg-white text-blue-600">
+            <option value="Génie Logiciel">Génie Logiciel</option>
+            <option value="Devops">Devops</option>
+            <option value="Data Science">Data Science</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd"
+                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                clip-rule="evenodd" />
+            </svg>
           </div>
         </div>
-        </div>
-      <!--Vérification Numéro Téléphonique-->
-      <div *ngIf="showPopup" class="notification-container">
-        <div class="notification-form">
-            <div class="absolute top-2 right-2">
-                <button (click)="onClose()" class="fields-notification">
-                    <svg class="h-6 w-6 fill-current" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd"
-                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                            clip-rule="evenodd"></path>
-                    </svg>
-                </button>
-            </div>
-            <div class="text-center">
-                <h2 class="text-xl font-semibold text-gray-800">Vérification par code SMS</h2>
-    
-                <!-- Six Static Input Fields Without ngModel -->
-                <div class="Input-Fields-notification">
-                    <input #input1 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input2)" [(ngModel)]="otp1">
-                    <input #input2 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input3)" [(ngModel)]="otp2">
-                    <input #input3 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input4)" [(ngModel)]="otp3">
-                    <input #input4 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input5)" [(ngModel)]="otp4">
-                    <input #input5 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" (input)="moveToNext($event, input6)" [(ngModel)]="otp5">
-                    <input #input6 type="text" class="input-field" maxlength="1" pattern="[0-9]*" inputmode="numeric" [(ngModel)]="otp6">
-                  </div>
-    
-                <button class="renvoyer-code" (click)="resendOTP()">Renvoyer le code !</button>
-                <button (click)="onSubmit()"
-                class="envoyer-code">
-                Envoyer
-              </button>
-              <app-CompteCreerWithSucess *ngIf="showSuccessPopup" (close)="openSuccessPopup()" [successMessage]="'Compte créé avec succès.'"></app-CompteCreerWithSucess>
-            </div>
-        </div>
-    </div>
-    
-    <div>
-      <app-info-cards ></app-info-cards>
+    <!-- Bouton de fermeture -->
+    <div class="popup-container" *ngIf="showPopup">
+      <div class="popup-header">
+          <button class="close-button" (click)="onClose()">×</button>
+      </div>
     </div>
 </div>
-  
+
+      <div class="flex justify-center mt-4 mb-8">
+        <button
+          class="bg-indigo-600 text-white py-2 px-4 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50"
+          (click)="OpenQuiz()">
+          Vérifier Métier
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline-block ml-2" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!--Quiz-->
+  <div *ngIf="isQuizVisible" class="notification-container">
+    <!-- Main Content -->
+    <div class="container mx-auto flex-grow flex items-center justify-center pt-80">
+
+      <div class="rounded-lg shadow-xl p-8 w-full max-w-3xl">
+        <button (click)="CloseQuiz()"
+          class="absolute top-2 right-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-1 px-2 rounded">
+          x
+        </button>
+        <main class="container mx-auto ">
+          <div class="bg-white shadow-md rounded-lg">
+
+            <!-- Step Navigation -->
+            <div class="flex justify-center items-center mb-6">
+              <button (click)="goToPage(1)"
+                class="w-8 h-8 mx-2 rounded-full flex items-center justify-center hover:bg-gray-200 focus:outline-none"
+                [ngClass]="{ 'bg-purple-500 text-white': currentPage === 1, 'bg-gray-300 text-gray-700': currentPage !== 1 }">
+                1
+              </button>
+              <button (click)="goToPage(2)"
+                class="w-8 h-8 mx-2 rounded-full flex items-center justify-center hover:bg-gray-200 focus:outline-none"
+                [ngClass]="{ 'bg-purple-500 text-white': currentPage === 2, 'bg-gray-300 text-gray-700': currentPage !== 2 }">
+                2
+              </button>
+            </div>
+
+            <!-- Quiz Content -->
+            <section>
+              <div class="p-4">
+                <!-- Date and Time -->
+                <div>
+                  <p class="text-[11px] text-gray-400">
+                    {{ startDate.toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric',
+                    month: 'long', day: 'numeric' }) }}
+                    - {{ startTime }}
+                  </p>
+                </div>
+                <!-- Title -->
+                <h1 class="text-2xl font-semibold text-gray-800 mt-2">Test D’évaluation</h1>
+
+                <!-- Card -->
+                <div class="mt-4 p-4 bg-gray-100 rounded-lg ">
+                  <p class="font-bold text-black">Merci d'avoir participé</p>
+                  <p class="text-gray-600 mt-1">
+                    Veuillez répondre à cette question avant de passer à l'étape suivante.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Quiz Questions (Dynamically Generated) -->
+              <div *ngIf="currentPage === 1" class="p-9">
+                

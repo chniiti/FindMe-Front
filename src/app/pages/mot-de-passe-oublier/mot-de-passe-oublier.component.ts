@@ -2,47 +2,77 @@ import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 
-
 @Component({
   selector: 'app-mot-de-passe-oublier',
   templateUrl: './mot-de-passe-oublier.component.html',
   styleUrls: ['./mot-de-passe-oublier.component.scss']
 })
 export class MotDePasseOublierComponent {
-  showPopup = false
+  showPopup = false;
+  showTempMessage = false;
+  showHint = false;
   forgotPasswordForm = new FormGroup({
     email: new FormControl('', [
       Validators.required,
-      Validators.email
+      Validators.email,
+      this.validateEmailFormat
     ])
   });
 
   successMessage: string | null = null;
   errorMessage: string | null = null;
-  responseMessage: string | null = null; // New property to hold response message
 
   constructor(private apiRoutingService: ApiRoutingServiceUser) { }
+
+  validateEmailFormat(control: FormControl): { [key: string]: boolean } | null {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(control.value)) {
+      return { 'invalidEmailFormat': true };
+    }
+    return null;
+  }
+
+  showEmailHint() {
+    if (!this.forgotPasswordForm.get('email')?.valid) {
+      this.showHint = true;
+    }
+  }
+
+  hideEmailHint() {
+    this.showHint = false;
+  }
 
   onSubmit() {
     if (this.forgotPasswordForm.valid) {
       const email = this.forgotPasswordForm.get('email')!.value;
-      console.log('Sending password reset request for:', email);
+      this.showTempMessage = true;
       this.apiRoutingService.requestApi('/forgot-password', { email }).subscribe(
         response => {
-          console.log('Password reset response:', response);
           this.errorMessage = null;
-          this.openPopup();
+          setTimeout(() => {
+            this.showTempMessage = false;
+            this.openPopup();
+          }, 2000);
         },
         error => {
-          console.error('Error sending password reset request:', error);
-          this.errorMessage = "Votre e-mail n'a pas été trouvé";
-          this.successMessage = null;
+          this.errorMessage = this.getErrorMessage(error.status);
+          this.showTempMessage = false;
         }
       );
-    } else {
-      console.log('Formulaire non valide');
     }
   }
+
+  private getErrorMessage(status: number): string {
+    switch (status) {
+      case 404:
+        return "Aucun compte associé à cet email";
+      case 500:
+        return "Erreur serveur - Veuillez réessayer plus tard";
+      default:
+        return "Une erreur inattendue est survenue";
+    }
+  }
+
   openPopup() {
     this.showPopup = true;
   }
@@ -51,4 +81,3 @@ export class MotDePasseOublierComponent {
     this.showPopup = false;
   }
 }
-

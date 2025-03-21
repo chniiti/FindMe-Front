@@ -1,5 +1,5 @@
-import { Component, ElementRef, ViewChild} from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, ElementRef, ViewChild, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, FormControl } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApiRoutingServiceTwilio } from '../../services/api-routing-twilio.service';
 import { HttpParams } from '@angular/common/http';
@@ -11,19 +11,22 @@ import { ApiRoutingServiceQuiz } from '../../services/api-routing-quiz.service';
   templateUrl: './register-candidat-tunisie.component.html',
   styleUrls: ['./register-candidat-tunisie.component.scss']
 })
-export class RegisterCandidatTunisieComponent {
-  
-  questions: any[] = []; 
-  isSuccess = false; 
+export class RegisterCandidatTunisieComponent implements OnInit {
+  questions: any[] = [];
+  isSuccess = false;
   currentPage = 1;
   startDate = new Date();
   startTime = this.startDate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   isPopupVisible = false;
-  isEchecPopupQuizVisible=false;
+  isEchecPopupQuizVisible = false;
+  showHint = false;
+  showPasswordHint = false;
+  invalidCharEntered = false;
+  isQuizPassed = false;
 
-  // Store quiz responses
+
   quizResponses: { [key: string]: string } = {};
-  isQuizVisible=false;
+  isQuizVisible = false;
   registerFormTunisie: FormGroup;
   showPassword = false;
   showConfirmPassword = false;
@@ -33,41 +36,47 @@ export class RegisterCandidatTunisieComponent {
   showSuccessPopup = false;
   close = false;
   phoneNumber = '';
-  fullPhone = ''; 
-  // OTP Variables
+  fullPhone = '';
+
   otp1: string = '';
   otp2: string = '';
   otp3: string = '';
   otp4: string = '';
   otp5: string = '';
   otp6: string = '';
-  //choisir métier 
-  isChoixMetierVisible=false;
-  isToggleChecked=false;
 
-  constructor(private fb: FormBuilder, private route: ActivatedRoute, private router: Router, private apiRoutingServiceTwilio: ApiRoutingServiceTwilio, private apiRoutingServiceUser: ApiRoutingServiceUser, private apiRoutingServiceQuiz:  ApiRoutingServiceQuiz
+  isChoixMetierVisible = false;
+  isToggleChecked = false;
 
+  @ViewChild('metierSelect') metierSelect!: ElementRef;
+
+  constructor(
+    private fb: FormBuilder,
+    private route: ActivatedRoute,
+    private router: Router,
+    private apiRoutingServiceTwilio: ApiRoutingServiceTwilio,
+    private apiRoutingServiceUser: ApiRoutingServiceUser,
+    private apiRoutingServiceQuiz: ApiRoutingServiceQuiz
   ) {
-    // Initialize form group
     this.registerFormTunisie = this.fb.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       country: [''],
       num: [''],
-      phoneNumber: ['', Validators.required],
-      // residenceType: ['', Validators.required],
-      // residenceCardNumber: ['', Validators.required],
-      password: ['', Validators.required],
+      phoneNumber: ['', [Validators.required, Validators.pattern('^[2459]\\d{7}$')]],
+      password: ['', [
+        Validators.required,
+        Validators.minLength(4),
+        this.validatePasswordComplexity
+      ]],
       confirmPassword: ['', Validators.required],
       jobIdentification: [false]
-    });
+    }, { validators: this.matchPasswordValidator });
   }
 
   ngOnInit(): void {
     const currentUrl = this.router.url;
-
-    // Determine country based on the URL
     if (currentUrl.includes('register-tunisie')) {
       this.country = 'Tunisie';
       this.num = '+216';
@@ -79,9 +88,10 @@ export class RegisterCandidatTunisieComponent {
       country: this.country,
       num: this.num
     });
-    this.startDate = new Date(); // Initialisation de startDate
+    this.startDate = new Date();
     this.startTime = this.startDate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   }
+
   get otpString(): string {
     return `${this.otp1}${this.otp2}${this.otp3}${this.otp4}${this.otp5}${this.otp6}`;
   }
@@ -93,56 +103,95 @@ export class RegisterCandidatTunisieComponent {
     }
   }
 
-  onSubmit() {
-    if (this.registerFormTunisie.valid && this.otpString) {
-      const formValue = this.registerFormTunisie.value;
-      const registrationDTO = {
-        userId: 0,
-        firstName: formValue.firstName,
-        lastName: formValue.lastName,
-        email: formValue.email,
-        phone: this.num + formValue.phoneNumber,
-        password: formValue.password,
-        address: '',
-        dateOfBirth: '',
-        sexe: '',
-        nomSociete: '',
-        linkedinUrl: '',
-        role: 'CANDIDAT' 
-      };
-console.log(registrationDTO);
-console.log(this.otpString);
-      const params = new HttpParams().set('otp', this.otpString);
-
-      this.apiRoutingServiceUser.requestApi('/api/v1/users/register', registrationDTO, params)
-        .subscribe({
-          next: (response) => {
-            console.log('Registration successful:', response);
-            this.openSuccessPopup();
-          },
-          error: (error) => {
-            console.error('Registration failed:', error);
-            alert(`Registration failed: ${error.error}`);
-          }
-        });
-    } else {
-      Object.keys(this.registerFormTunisie.controls).forEach(key => {
-        this.registerFormTunisie.get(key)?.markAsTouched();
-      });
-    }
+  showEmailHint() {
+    this.showHint = true;
   }
+
+  hideEmailHint() {
+    this.showHint = false;
+  }
+
+  showPasswordHintPopup() {
+    this.showPasswordHint = true;
+  }
+
+  hidePasswordHintPopup() {
+    this.showPasswordHint = false;
+  }
+
+  validatePasswordComplexity(control: FormControl): { [key: string]: boolean } | null {
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{4,}$/;
+    if (!passwordRegex.test(control.value)) {
+      return { 'invalidPasswordFormat': true };
+    }
+    return null;
+  }
+
+  matchPasswordValidator(group: FormGroup): Validators | null {
+    const password = group.get('password')?.value;
+    const confirmPassword = group.get('confirmPassword')?.value;
+
+    if (password !== confirmPassword) {
+      group.get('confirmPassword')?.setErrors({ passwordMismatch: true });
+    } else {
+      group.get('confirmPassword')?.setErrors(null);
+    }
+    return null;
+  }
+
+  onSubmit() {
+    if (this.registerFormTunisie.valid && this.otpString && this.isToggleChecked) {
+        const formValue = this.registerFormTunisie.value;
+        const registrationDTO = {
+            userId: 0,
+            firstName: formValue.firstName,
+            lastName: formValue.lastName,
+            email: formValue.email,
+            phone: this.num + formValue.phoneNumber,
+            password: formValue.password,
+            address: '',
+            dateOfBirth: '',
+            sexe: '',
+            nomSociete: '',
+            linkedinUrl: '',
+            role: 'CANDIDAT'
+        };
+        console.log(registrationDTO);
+        console.log(this.otpString);
+        const params = new HttpParams().set('otp', this.otpString);
+
+        this.apiRoutingServiceUser.requestApi('/api/v1/users/register', registrationDTO, params)
+            .subscribe({
+                next: (response) => {
+                    console.log('Registration successful:', response);
+                    this.openSuccessPopup();
+                },
+                error: (error) => {
+                    console.error('Registration failed:', error);
+                    alert(`Registration failed: ${error.error}`);
+                }
+            });
+    } else if (!this.isToggleChecked) {
+        alert('Vous devez d\'abord activer l\'identification de métier pour créer un compte.');
+    } else {
+        Object.keys(this.registerFormTunisie.controls).forEach(key => {
+            this.registerFormTunisie.get(key)?.markAsTouched();
+        });
+    }
+}
+
 
   openPopup() {
-this.phoneNumber = this.registerFormTunisie.get('phoneNumber')?.value;
-this.fullPhone = this.num + this.phoneNumber;
-console.log(this.fullPhone);
-this.sendOTP(this.fullPhone);
-
+    this.phoneNumber = this.registerFormTunisie.get('phoneNumber')?.value;
+    this.fullPhone = this.num + this.phoneNumber;
+    console.log(this.fullPhone);
+    this.sendOTP(this.fullPhone);
     this.showPopup = true;
   }
-  sendOTP(phoneNumber:string){
+
+  sendOTP(phoneNumber: string) {
     const params = new HttpParams().set('phone', phoneNumber);
-    this.apiRoutingServiceTwilio.requestApi('/sendotp',null, params).subscribe({
+    this.apiRoutingServiceTwilio.requestApi('/sendotp', null, params).subscribe({
       next: (response: any) => {
         console.log('OTP sent successfully:', response);
         if (response.status === 200) {
@@ -161,23 +210,22 @@ this.sendOTP(this.fullPhone);
       }
     });
   }
-  resendOTP(){
-    // console.log(this.fullPhone);
-    this.sendOTP(this.fullPhone)
+
+  resendOTP() {
+    this.sendOTP(this.fullPhone);
   }
+
   closePopup() {
     this.closePopupQuiz();
     this.isQuizVisible = false;
 
-    // Get the checkbox element
     const toggleSwitch = document.getElementById('toggleSwitch') as HTMLInputElement;
 
-    // If the checkbox exists, uncheck it
     if (toggleSwitch) {
       toggleSwitch.checked = true;
       toggleSwitch.dispatchEvent(new Event('change'));
     }
-    this.isToggleChecked=true;
+    this.isToggleChecked = true;
   }
 
   togglePasswordVisibility() {
@@ -189,6 +237,7 @@ this.sendOTP(this.fullPhone);
   }
 
   onClose() {
+    console.log('Bouton de fermeture cliqué');
     this.showPopup = false;
   }
 
@@ -205,63 +254,92 @@ this.sendOTP(this.fullPhone);
   }
 
   showPopupQuiz(): void {
-      this.isSuccess = this.checkIfQuizIsSuccess();
-      if(this.isSuccess){
-        this.isPopupVisible = true;
-      }
-      else{
-        this.isEchecPopupQuizVisible = true;
-      }
+    this.isSuccess = this.checkIfQuizIsSuccess();
+    if (this.isSuccess) {
+      this.isPopupVisible = true;
+    } else {
+      this.isEchecPopupQuizVisible = true;
+    }
   }
+
   checkIfQuizIsSuccess(): boolean {
     let isSuccess = true;
     for (const question of this.questions) {
-      // Compare user's response to correct answer
       if (this.quizResponses[question.id] !== question.correctAnswer) {
-        isSuccess = false; // If any answer is incorrect
+        isSuccess = false;
         break;
       }
     }
     return isSuccess;
   }
+
   closePopupQuiz(): void {
     this.isPopupVisible = false;
     this.CloseChoixMetier();
   }
-  OpenChoixMetier(){
-    this.isChoixMetierVisible=true;
-  }
-  CloseChoixMetier(){
-    this.isChoixMetierVisible=false;}
 
-    @ViewChild('metierSelect') metierSelect!: ElementRef;
-    OpenQuiz() {
-      const TypeMetier = this.metierSelect.nativeElement.value; // Get selected job type
-      const params = new HttpParams().set('type', TypeMetier); // Pass job type as a parameter
-  
-      // Call API to get quiz questions
-      this.apiRoutingServiceQuiz.requestApiGet('/api/v1/quiz/questions', params).subscribe(
-        (response: any) => {
-          this.questions = JSON.parse(response); // Store questions
-          console.log(typeof(this.questions))
-          console.log("questions: ",this.questions)
-          this.isQuizVisible = true; // Show quiz section
-        },
-        (error) => {
-          console.error('Error fetching quiz questions:', error);
-          // Handle error appropriately
-        }
-      );
+  OpenChoixMetier() {
+    this.isChoixMetierVisible = true;
+  }
+
+  CloseChoixMetier() {
+    this.isChoixMetierVisible = false;
+  }
+
+  OpenQuiz() {
+    const TypeMetier = this.metierSelect.nativeElement.value;
+    const params = new HttpParams().set('type', TypeMetier);
+
+    this.apiRoutingServiceQuiz.requestApiGet('/api/v1/quiz/questions', params).subscribe(
+      (response: any) => {
+        this.questions = JSON.parse(response);
+        console.log(typeof (this.questions));
+        console.log("questions: ", this.questions);
+        this.isQuizVisible = true;
+      },
+      (error) => {
+        console.error('Error fetching quiz questions:', error);
+      }
+    );
+  }
+
+  toggleSwitchChanged(event: any) {
+    this.isToggleChecked = event.target.checked;
+    if (event.target.checked) {
+        this.OpenChoixMetier();
     }
-  CloseQuiz(){
+}
+
+  CloseQuiz() {
     const toggleSwitch = document.getElementById('toggleSwitch') as HTMLInputElement;
     toggleSwitch.checked = false;
-    this.isQuizVisible=false;
+    this.isQuizVisible = false;
     this.CloseChoixMetier();
   }
-  CloseEchecPopup(){
+
+  CloseEchecPopup() {
     this.isEchecPopupQuizVisible = false;
   }
 
+  limitInputLength(event: KeyboardEvent) {
+    const inputElement = event.target as HTMLInputElement;
+    const allowedKeys = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+
+    if (!/^[0-9]$/.test(event.key) && !allowedKeys.includes(event.key)) {
+        event.preventDefault();
+        this.invalidCharEntered = true;
+    } else {
+        this.invalidCharEntered = false;
+    }
+
+    // Also limit the length
+    if (inputElement.value.length >= 8 && event.key !== 'Backspace' && !allowedKeys.includes(event.key)) {
+        event.preventDefault();
+    }
 }
-  
+  onPhoneNumberInput() {
+    this.registerFormTunisie.get('phoneNumber')?.updateValueAndValidity();
+  }
+
+
+}
