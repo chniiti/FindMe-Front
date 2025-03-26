@@ -30,6 +30,9 @@ import { ProfilComponent } from './components/profil/profil.component';
 import { AuthService } from './services/auth.service';
 import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
 import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
+import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
+import { ModelCv4Component } from './components/model-cv4/model-cv4.component';
+import { ModelCvComponent } from './components/model-cv/model-cv.component';
 
 @NgModule({
   declarations: [
@@ -57,6 +60,9 @@ import { CometenceProfessionnelPopupComponent } from './components/cometence-pro
     ProfilComponent,
     ProfilPageComponent,
     CometenceProfessionnelPopupComponent,
+    CertifDiplomeComponent,
+    ModelCv4Component,
+    ModelCvComponent,
   ],
   imports: [
     BrowserModule,

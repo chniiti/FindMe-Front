@@ -272,15 +272,22 @@
         </div>
       </div>
 
-      <!-- Step 2 - Professional Experiences -->
-      <div *ngIf="activeStep === 2" formArrayName="professionalExperiences">
+      <!-- Step 2 - diplome+certif -->
+      <div *ngIf="activeStep === 2">
+        <app-certif-diplome></app-certif-diplome>
         <!-- Contenu de l'étape 2 si nécessaire -->
       </div>
 
-      <!-- Step 3 - Languages -->
+      <!-- Step 3 - model cv Beehive -->
       <div *ngIf="activeStep === 3" formArrayName="languages">
+        <app-model-cv></app-model-cv>
         <!-- Contenu de l'étape 3 si nécessaire -->
       </div>
+
+      <!-- Step 4 - model cv Beehive -->
+      <div *ngIf="activeStep === 4" formArrayName="languages">
+        <app-model-cv></app-model-cv>
+      </div>      
 
       <!-- Navigation Buttons -->
       <div class="form-actions mt-8 flex justify-between" *ngIf="activeStep !== 1">
