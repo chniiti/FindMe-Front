@@ -359,7 +359,7 @@ private selectRandomQuestions(questions: any[], count: number): any[] {
 }
 
   CloseQuiz() {
-
+    this.isToggleChecked=false; 
     const toggleSwitch = document.getElementById('toggleSwitch') as HTMLInputElement;
     toggleSwitch.checked = false;
     this.isQuizVisible = false;
