@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Cv } from '../../_model/Cv';
 import { CvService } from '../../services/cv.service';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-information-cv',
@@ -23,7 +24,7 @@ export class InformationCvComponent implements OnInit {
     { number: 5, description: 'Passer Coding Game' }
   ];
 
-  constructor(private fb: FormBuilder, private cvService: CvService) {
+  constructor(private fb: FormBuilder, private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object,) {
     this.form = this.fb.group({
       academicFormations: this.fb.array([]),
       professionalExperiences: this.fb.array([]),
@@ -45,22 +46,22 @@ export class InformationCvComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    const storedUserId = localStorage.getItem("userId");
-  
-    if (!storedUserId) {
-      console.error("❌ UserId non trouvé dans localStorage !");
-      return;
-    }
-  
-    this.userId = Number(storedUserId); // 🔹 Convertir en number
-  
-    console.log("✅ UserId récupéré :", this.userId);
-    
-    this.loadCv();
-    
-  }
- 
+   ngOnInit(): void {
+     if (isPlatformBrowser(this.platformId)) {
+       const storedUserId = localStorage.getItem("userId");
+       
+       if (!storedUserId ) {
+         console.error("❌ UserId non trouvé dans localStorage !");
+         return;
+       }
+       
+       this.userId = Number(storedUserId);
+       console.log("✅ UserId récupéré :", this.userId);
+       this.loadCv();
+     } else {
+       console.log("Environnement serveur, localStorage non disponible");
+     }
+   }
   
 
   // 🔹 Charger le CV par userId
