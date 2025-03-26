@@ -1,0 +1,56 @@
+<div class="upload-documents-container">
+  <!-- Upload Diploma Section -->
+  <div class="upload-section">
+    <h2>Importer Diplôme</h2>
+    <div class="upload-box">
+      <div class="upload-content">
+        <i class="fas fa-file-pdf"></i>
+        <div class="file-select-area">
+          <ng-container *ngIf="!diplomaFilesSelected || diplomaFilesSelected.length === 0">
+            <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
+            <p>Glisser-déposer des documents ou <a class="browse-link" (click)="diplomaInput.click()">Parcourir</a></p>
+          </ng-container>
+          <div *ngIf="diplomaFilesSelected && diplomaFilesSelected.length > 0">
+            <div *ngFor="let file of diplomaFilesSelected; let i = index">
+              <p>Fichier {{i + 1}}: {{ file.name }}</p>
+            </div>
+            <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
+          </div>
+          <input type="file" id="diplomaFile" accept=".pdf" multiple style="display: none" (change)="onFileSelected($event, 'diploma')" #diplomaInput>
+        </div>
+        <p>Formats acceptés : PDF.</p>
+      </div>
+      <button class="upload-button" (click)="diplomaInput.click()">ENREGISTRER VOS DOCUMENTS</button>
+    </div>
+  </div>
+
+  <!-- Upload Certification Section -->
+  <div class="upload-section">
+    <h2>Importer Certificat</h2>
+    <div class="upload-box">
+      <div class="upload-content">
+        <i class="fas fa-file-pdf"></i>
+        <div class="file-select-area">
+          <ng-container *ngIf="!certificateFilesSelected || certificateFilesSelected.length === 0">
+            <i class="fas fa-plus fa-3x" (click)="certificateInput.click()"></i>
+            <p>Glisser-déposer des documents ou <a class="browse-link" (click)="certificateInput.click()">Parcourir</a></p>
+          </ng-container>
+          <div *ngIf="certificateFilesSelected && certificateFilesSelected.length > 0">
+            <div *ngFor="let file of certificateFilesSelected; let i = index">
+              <p>Fichier {{i + 1}}: {{ file.name }}</p>
+            </div>
+            <i class="fas fa-plus fa-3x" (click)="certificateInput.click()"></i>
+          </div>
+          <input type="file" id="certificateFile" accept=".pdf" multiple style="display: none" (change)="onFileSelected($event, 'certificate')" #certificateInput>
+        </div>
+        <p>Formats acceptés : PDF.</p>
+      </div>
+      <button class="upload-button" (click)="certificateInput.click()">ENREGISTRER VOS DOCUMENTS</button>
+    </div>
+  </div>
+
+  <!-- Footer Navigation -->
+  <div class="footer-navigation">
+    <a class="browse-link skip-link">Skip ></a>
+  </div>
+</div>

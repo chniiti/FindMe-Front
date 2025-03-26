@@ -5,16 +5,20 @@
     gap: 30px;
     padding: 20px;
   }
+  .cards-wrapper .personnel-information .section-header{
+    border-bottom: 1px solid #bdbcbc;
+  }
+
   
   .card-container {
     width: 800px; /* Largeur fixe pour les cartes */
-    margin: 0 auto; /* Centrage horizontal */
+    margin: 10 auto; /* Centrage horizontal */
   }
   
   .card {
     padding: 20px;
     background-color: #f7f7f7; /* Background color */
-    border: 1px solid #ddd; /* Border */
+    border: 2px solid #ddd; /* Border */
     border-radius: 10px; /* Rounded corners */
     box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Shadow */
     display: grid;
@@ -25,7 +29,7 @@
   .card-header {
     display: flex;
     align-items: center;
-    padding-bottom: 20px; /* Keep padding for spacing */
+    padding-bottom: 10px; /* Keep padding for spacing */
     grid-column: 1 / -1; /* S'étend sur toute la largeur */
   }
   
@@ -101,14 +105,14 @@
     padding-top: 20px;
     padding-bottom: 20px;
     grid-column: 1 / -1; /* S'étend sur toute la largeur */
+    
   }
   
   .section-header {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #ddd; /* Section border */
+    /*border-bottom: 1px solid #ddd; */
   }
   
   .edit-button {
@@ -176,6 +180,8 @@
     color: #007bff; /* Couleur du lien bleu */
     text-decoration: none;
     font-size: 14px; /* Taille de la police du lien */
+    border-bottom: 1px solid #8d8d8d; 
+    margin-right:30px
   }
   
   .consult-link:hover {
@@ -185,7 +191,7 @@
   .edit-button {
     background-color: transparent; /* Couleur du bouton */
     color: #666; /* Couleur du texte */
-    padding: 8px 20px; /* Espacement interne */
+    padding: 8px 10px; /* Espacement interne */
     border: none; /* Pas de bordure */
     border-radius: 5px; /* Coins arrondis */
     cursor: pointer; /* Curseur en main */

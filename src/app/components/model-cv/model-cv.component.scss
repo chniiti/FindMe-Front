@@ -1,0 +1,123 @@
+/* Styles de base */
+.container {
+    max-width: 1200px;
+  }
+  
+  /* Cartes de template */
+  .template-card {
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+  
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+  
+    &.selected {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+  }
+  
+  /* Prévisualisation des templates */
+  .template-preview {
+    width: 100%;
+    height: 100%;
+    background-size: 20px 20px;
+  
+    &.europass {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      font-family: 'Arial', sans-serif;
+    }
+  
+    &.moderne {
+      background-color: #f9fafb;
+      border: 1px dashed #d1d5db;
+    }
+  
+    &.minimaliste {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+    }
+  
+    &.creatif {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+  }
+  
+  /* Styles des formulaires */
+  input, textarea, select {
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
+    width: 100%;
+    transition: all 0.2s ease;
+  
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+  }
+  
+  /* Styles spécifiques aux templates */
+  .europass-template {
+    .header {
+      background-color: #2563eb;
+      color: white;
+    }
+  }
+  
+  .moderne-template {
+    .section-title {
+      border-left: 4px solid #2563eb;
+      padding-left: 1rem;
+    }
+  }
+  
+  .minimaliste-template {
+    .section-title {
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 0.5rem;
+    }
+  }
+  
+  .creatif-template {
+    .section-title {
+      color: #1e40af;
+    }
+    
+    .skill-tag {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+  }
+  
+  /* Boutons */
+  button {
+    transition: all 0.2s ease;
+  
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .preview-step {
+      padding: 1rem;
+    }
+    
+    .creatif-template .header {
+      flex-direction: column;
+      text-align: center;
+      
+      > div {
+        margin-bottom: 1rem;
+        text-align: center !important;
+      }
+    }
+  }
