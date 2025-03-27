@@ -47,7 +47,6 @@ const routes: Routes = [
   { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
   { path: 'upload-cv', component: UploadCvPdfComponent},
   { path: 'infromation-cv', component: InformationCvComponent},
-  { path: 'cv-manuelle', component: CvManuelleComponent},
   { path: 'candidat-profil', component: ProfilComponent},
   { path: 'profil-page', component: ProfilPageComponent},
   {path: 'certif+diplome', component: CertifDiplomeComponent},
