@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { CvService } from '../../services/cv.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
+import { apiRoutingServiceFlusk } from '../../services/api-routing-flusk.services';
 
 @Component({
   selector: 'app-upload-cv',
@@ -21,7 +22,7 @@ export class UploadCvComponent {
   userId: number | null = null;
   idCv: number | null = null;
 
-  constructor(private http: HttpClient,private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private router: Router) {}
+  constructor(private http: HttpClient,private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private router: Router,private apiRoutingServiceFlusk: apiRoutingServiceFlusk) {}
   ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       const storedUserId = localStorage.getItem("userId");
@@ -69,19 +70,22 @@ export class UploadCvComponent {
     
     const formData = new FormData();
     formData.append('file', this.selectedFile);
-
-    this.http.post<any>('http://localhost:8000/parse-cv/', formData).subscribe({
-      next: (response) => {
-        this.parsedData = this.transformResponse(response);
-        this.isLoading = false;
-        console.log(response)
-        this.onSave(response);
-      },
-      error: (err) => {
+    this.apiRoutingServiceFlusk.requestApi('/parse-cv/',formData).subscribe(
+      (response: any) => {
+        try {
+          this.parsedData = this.transformResponse(response);
+          this.isLoading = false;
+          console.log(response)
+          this.onSave(response);
+        } catch (error) {
         this.errorMessage = 'Erreur lors de l\'analyse du CV';
         this.isLoading = false;
+        }
+      },
+      (error) => {
+        console.error('Error fetching CV contenu:', error);
       }
-    });    
+    );   
   }
 onSave(parsedData:any): void {
     if (!this.userId) {
