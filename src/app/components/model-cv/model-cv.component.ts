@@ -1,60 +1,45 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CvService } from '../../services/cv.service';
+import { Cv } from '../../_model/Cv';
+import { User } from '../../_model/User';
+
 
 @Component({
   selector: 'app-model-cv',
   templateUrl: './model-cv.component.html',
   styleUrl: './model-cv.component.scss'
 })
-export class ModelCvComponent {
+export class ModelCvComponent implements OnInit {
 
-  // Données du CV
-  cvData = {
-    prenom: '',
-    nom: '',
-    email: '',
-    telephone: '',
-    adresse: '',
-    ville: '',
-    linkedin: '',
-    
-    resumeProfessionnel: '.',
-    
-    experiences: [{
-      poste: '',
-      entreprise: '',
-      Client: '',
-      dateDebut: '',
-      dateFin: '',
-      Equipe:'',
-      TravailRealise:'',
-      Evironnement:'',
-      NomDuProjet:'',
-      description: [
-        ''
-      ]
-    }],
-    
-    formations: [{
-      diplome: '',
-      etablissement: '',
-      dateDeDebut: '',
-      dateDeFin: '',
+  // Initialize the CV data object
+  cvData: Cv | null = null;
+  users: User []=[];
 
-    }],
-    
-    competences: [
-      'Angular', 'TypeScript'
-    ],
-    
-    langues: [{
-      langue: '',
-      niveau: ''
-    }],
-    
-    certifications: [],
-    centresInteret: []
-  };
+  constructor(private cvService: CvService) { }
 
+  ngOnInit(): void {
+    // Retrieve userId from localStorage (make sure it's stored under the correct key)
+    const userId = localStorage.getItem('userId'); // Adjust the key if necessary
+
+    // Check if userId exists in localStorage
+    if (userId) {
+      // If userId exists, fetch the CV data using the CvService
+      this.cvService.getCvByUserId(Number(userId)).subscribe(
+        (cv) => {
+          this.cvData = cv;
+          console.log(this.cvData); // Log the data to check the structure
+        },
+        (error) => {
+          console.error('Error fetching CV:', error);
+        }
+      );
+    } else {
+      // If userId does not exist in localStorage, you can handle it accordingly.
+      console.error('User ID not found in localStorage.');
+      // Optionally, you could redirect the user to the login page:
+      // this.router.navigate(['/login']);
+    }
+  }
   // Templates disponibles
   templates = [
     {
@@ -95,6 +80,7 @@ export class ModelCvComponent {
     this.templates.forEach(t => t.selected = false);
     template.selected = true;
     this.selectedTemplate = template;
+    this.nextStep();
   }
 
   nextStep(): void {

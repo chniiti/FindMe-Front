@@ -33,6 +33,8 @@ import { CometenceProfessionnelPopupComponent } from './components/cometence-pro
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
 import { ModelCv4Component } from './components/model-cv4/model-cv4.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
+import { CodingGameComponent } from './components/coding-game/coding-game.component';
+import { CodingComponent } from './components/coding/coding.component';
 
 @NgModule({
   declarations: [
@@ -63,6 +65,8 @@ import { ModelCvComponent } from './components/model-cv/model-cv.component';
     CertifDiplomeComponent,
     ModelCv4Component,
     ModelCvComponent,
+    CodingGameComponent,
+    CodingComponent,
   ],
   imports: [
     BrowserModule,
