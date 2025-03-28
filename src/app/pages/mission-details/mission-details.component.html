@@ -1,0 +1,136 @@
+<div class="Container">
+<div class="page-container">
+    <!-- Left Sidebar -->
+    <div class="sidebar">
+      <div class="card">
+        <div class="flex-center">
+          <img src="assets/images/mission_page/logo_entreprise.png" alt="OLX Logo" class="logo-img">
+        </div>
+        <h2 class="text-lg text-gray-800 text-semibold">OLX</h2>
+        <p class="text-sm text-gray-600">OLX Description</p>
+        <h3 class="text-md text-gray-700 text-semibold mb-2">Informations</h3>
+        <p class="text-sm text-gray-600"><span class="card-bold">Date de début:</span> 2024-12-11</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Entreprise:</span> OLX</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Durée de la mission:</span> 5</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Années d'expériences requises:</span> 4</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Salaire:</span> 1254</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Statut:</span> Engagé</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Type Contrat:</span> CDD</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Ville:</span> Bordeaux</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Nombre de recruteurs:</span> 5</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Created At:</span> 2024-12-18T17:06:26.160247</p>
+      </div>
+  
+      <div class="card" id="coordinate">
+        <h3 class="text-md text-gray-700 text-semibold mb-2">Vos coordonnées</h3>
+        <p class="text-sm text-gray-600"><span class="card-bold">Nom:</span> ben smida aziz</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Email:</span> azizbensmida0gmail.com</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Statut:</span> célibataire</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Age:</span> 24</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Adresse:</span> 07rue alibelhouene</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">Num de téléphone:</span> 20834585</p>
+        <p class="text-sm text-gray-600"><span class="card-bold">LinkedIn:</span></p>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+      <div class="card card-blue">
+        <div class="flex-between">
+          <div>
+            <h2 class="text-lg text-semibold">Description De La Mission</h2>
+            <p class="text-sm">OLX</p>
+          </div>
+          <button class="btn btn-primary" (click)="showPostulerCard = true">
+            Postuler Mission
+          </button>
+        </div>
+      </div>
+      <div class="mission-description">
+      <div class="content-section">
+        <h3 class="text-md text-gray-700 text-semibold mb-2">OLAX</h3>
+        <p class="text-sm text-gray-600">OLX</p>
+      </div>
+  
+      <div class="content-section">
+        <h3 class="text-md text-gray-700 text-semibold mb-2">Avantages De La Mission</h3>
+        <p class="text-sm text-gray-600">OLX</p>
+      </div>
+  
+      <div class="content-section">
+        <h3 class="text-md text-gray-700 text-semibold mb-2">Futures Taches</h3>
+        <p class="text-sm text-gray-600">OLX</p>
+      </div>
+  
+      <div class="content-section">
+        <h3 class="text-md text-gray-700 text-semibold mb-2">Exigences</h3>
+        <p class="text-sm text-gray-600">OLX</p>
+      </div>
+  
+      <div class="content-section">
+        <h3 class="text-md text-gray-700 text-semibold mb-2">Langues</h3>
+        <ul class="list-disc text-sm text-gray-600">
+          <li>Anglais</li>
+          <li>Espagnol</li>
+          <li>Français</li>
+        </ul>
+      </div>
+    </div>
+    </div>
+  
+    <!-- Postuler Card -->
+    <div *ngIf="showPostulerCard" class="postuler-card">
+      <h2 class="text-lg text-gray-800 text-semibold mb-4">Postulez à cette mission</h2>
+  
+      <p class="text-sm text-gray-700 mb-2">
+        Ajoutez votre lettre de motivation si votre CV est déjà rempli. Sinon, vous pouvez le compléter en cliquant sur le bouton
+        ci-dessous.
+      </p>
+  
+      <button class="btn btn-primary mb-4">
+        Consulter Mon CV
+      </button>
+  
+      <p class="text-sm text-gray-700 mb-2">Déposez votre lettre de motivation:</p>
+  
+      <!-- File Drop Area -->
+      <div 
+        class="file-drop-area"
+        [class.dragging]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+        (click)="fileInput.click()"
+      >
+        Déplacer le fichier ici
+      </div>
+      
+      <!-- Hidden File Input -->
+      <input 
+        type="file" 
+        #fileInput 
+        accept=".pdf" 
+        class="hidden" 
+        (change)="onFileSelected($event)"
+      />
+      
+      <!-- File Info -->
+      <div *ngIf="uploadedFile" class="flex items-center text-gray-600 text-sm mb-4">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4z" />
+          <path fill-rule="evenodd" d="M18 6a1 1 0 00-1-1H3a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1V6zM6 7a1 1 0 00-1 1v4a1 1 0 001 1h8a1 1 0 001-1V8a1 1 0 00-1-1H6z" clip-rule="evenodd" />
+        </svg>
+        {{ uploadedFile.name }}
+      </div>
+      
+      <div class="flex-end">
+        <button class="btn btn-secondary mr-2" (click)="DesactiverCard()">
+          Annuler
+        </button>
+        <button class="btn btn-primary" (click)="AciverCard()">
+          Postuler Mission
+        </button>
+      </div>
+    </div>
+</div>
+</div>
