@@ -1,38 +1,106 @@
 <!-- upload-cv-card.component.html -->
-<div class="bg-white rounded-lg shadow-xl p-6 w-3/4 max-w-4xl shadow-lg relative mt-16 ml-32 border border-gray-300 border-2">    <h2 class="text-lg font-semibold mb-2">Commencer à partir du CV PDF</h2>
-    <p class="text-gray-700 mb-4 text-sm">Si vous avez déjà un CV PDF, vous pouvez utiliser l'une de ces applications pour le charger et créer votre profil Find Me.</p>
-  
-    <!-- Upload Area -->
-    <div class="border-2 border-dashed border-gray-400 rounded-md p-4 flex flex-col items-center justify-center">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-6 w-6 text-gray-500 mb-2">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-      </svg>
-      <button (click)="triggerFileInput()" class="px-4 py-2 bg-white border border-gray-400 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-        Sélectionner un fichier
-      </button>
-      <span class="text-gray-500 text-xs mt-2">Déplacer le fichier ici</span>
-    </div>
-    <input type="file" class="hidden" (change)="onFileSelected($event)" accept=".pdf" #fileInput>
-  
-    <p class="text-gray-500 text-xs mt-2">Formats acceptés: PDF Taille maximale: 20 Mo.</p>
-  
-    <!-- Selected File -->
-    <div *ngIf="selectedFileName" class="mt-4 flex items-center">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-gray-500 mr-2">
-        <path fill-rule="evenodd" d="M15.657 5.757a4.5 4.5 0 116.364 6.364l-.794.795a.75.75 0 01-1.061 0l-.794-.795a4.5 4.5 0 01-6.364-6.364l.794-.795a.75.75 0 011.061 0l.794.795zm-3 1.5a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V7.5a.75.75 0 01.75-.75z" clip-rule="evenodd" />
-      </svg>
-  
-      <span>{{ selectedFileName }}</span>
-    </div>
-  
-    <!-- Action Buttons -->
-    <div class="mt-6 flex justify-end space-x-4">
-      <button type="button" class="px-4 py-2 text-gray-700 bg-gray-300 hover:bg-gray-200 rounded-md focus:outline-none text-sm">
-        Annuler
-      </button>
-      <button type="button" class="px-4 py-2 bg-[#5A3FC9] text-white rounded-md hover:bg-blue-700 focus:outline-none text-sm">
-        Sauvegarder
-      </button>
-    </div>
+<div class="bg-white rounded-lg shadow-xl p-6 w-3/4 max-w-4xl shadow-lg relative mt-16 ml-32 border border-gray-300 border-2">
+  <h2 class="text-lg font-semibold mb-2">Commencer à partir du CV PDF</h2>
+  <p class="text-gray-700 mb-4 text-sm">Si vous avez déjà un CV PDF, vous pouvez utiliser l'une de ces applications pour le charger et créer votre profil Find Me.</p>
+
+  <!-- Upload Area -->
+  <div class="border-2 border-dashed border-gray-400 rounded-md p-4 flex flex-col items-center justify-center">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="h-6 w-6 text-gray-500 mb-2">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+    </svg>
+    <button (click)="triggerFileInput()" class="px-4 py-2 bg-white border border-gray-400 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+      Sélectionner un fichier
+    </button>
+    <span class="text-gray-500 text-xs mt-2">Déplacer le fichier ici</span>
   </div>
-  
+  <input type="file" class="hidden" (change)="onFileSelected($event)" accept=".pdf" #fileInput>
+
+  <p class="text-gray-500 text-xs mt-2">Formats acceptés: PDF Taille maximale: 20 Mo.</p>
+
+  <!-- Selected File -->
+  <div *ngIf="selectedFile" class="mt-4 flex items-center">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-gray-500 mr-2">
+      <path fill-rule="evenodd" d="M15.657 5.757a4.5 4.5 0 116.364 6.364l-.794.795a.75.75 0 01-1.061 0l-.794-.795a4.5 4.5 0 01-6.364-6.364l.794-.795a.75.75 0 011.061 0l.794.795zm-3 1.5a.75.75 0 01.75.75v5.25a.75.75 0 01-1.5 0V7.5a.75.75 0 01.75-.75z" clip-rule="evenodd" />
+    </svg>
+    <span>{{ selectedFile.name }}</span>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="mt-4 p-4 bg-gray-100 rounded-md">
+    <p class="text-center text-gray-600">Analyse du CV en cours...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="mt-4 p-4 bg-red-100 text-red-700 rounded-md">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Parsed Data Display -->
+  <!-- <div *ngIf="parsedData" class="mt-6 space-y-6">
+ 
+    <div>
+      <h3 class="font-semibold mb-2">Formation</h3>
+      <div *ngFor="let edu of parsedData.education" class="bg-gray-50 p-4 rounded-md mb-2">
+        <p>{{ edu.diplome }} - {{ edu.etablissement }}</p>
+        <p class="text-sm text-gray-500">{{ edu.anneeDebut }} - {{ edu.anneeFin }}</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-semibold mb-2">Compétences Techniques</h3>
+      <div class="grid grid-cols-2 gap-4">
+        <div *ngFor="let category of ['langagesProgrammation', 'frameworks', 'basesDeDonnees', 'systemesExploitation', 'outils']">
+          <h4 class="font-medium capitalize">{{ category }}</h4>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <span *ngFor="let skill of parsedData.competencesTechniques[category]" 
+                  class="px-2 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">
+              {{ skill }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div>
+      <h3 class="font-semibold mb-2">Langues</h3>
+      <div class="flex flex-wrap gap-4">
+        <div *ngFor="let langue of parsedData.langues" class="bg-gray-50 p-3 rounded-md">
+          <span class="font-medium">{{ langue.langue }}:</span>
+          <span class="ml-2 text-gray-600">{{ langue.niveau }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="font-semibold mb-2">Projets</h3>
+      <div *ngFor="let projet of parsedData.projets" class="bg-gray-50 p-4 rounded-md mb-4">
+        <h4 class="font-medium">{{ projet.titre }}</h4>
+        <p class="text-sm text-gray-500">Client: {{ projet.client }}</p>
+        <p class="text-sm text-gray-500">Équipe: {{ projet.compositionEquipe }}</p>
+        <p class="text-sm text-gray-500 mt-2">{{ projet.anneeDebut }} - {{ projet.anneeFin }}</p>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Action Buttons -->
+  <div class="mt-6 flex justify-end space-x-4">
+    <button 
+      type="button" 
+      class="px-4 py-2 text-gray-700 bg-gray-300 hover:bg-gray-200 rounded-md focus:outline-none text-sm">
+      Annuler
+    </button>
+    <button 
+      [disabled]="!selectedFile || isLoading"
+      type="button" 
+      class="px-4 py-2 bg-[#5A3FC9] text-white rounded-md hover:bg-blue-700 focus:outline-none text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+      (click)="saveModal()">
+      Sauvegarder
+    </button>
+  </div>
+
+  <!-- Spinner -->
+  <div *ngIf="isLoading" class="inline-flex items-center">
+    Traitement...
+  </div>
+</div>

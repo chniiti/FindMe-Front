@@ -8,6 +8,8 @@ import { Observable } from 'rxjs';
 export class ApiRoutingServiceUser {
   private apiUrl = 'http://localhost:9068//api/v1/users';
 
+  //private apiUrl = 'https://find-me.2.1-user.dpc.com.tn';
+  //private apiUrl = 'http://localhost:9068';
   constructor(private http: HttpClient) { }
 
   requestApi(urlPath: string, body: any, params?: HttpParams): Observable<string> {
