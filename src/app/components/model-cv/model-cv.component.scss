@@ -1,130 +1,339 @@
-.container {
-  max-width: 1200px;
+.cv-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
 }
 
-/* Template Selection Styles */
-.template-selection {
-  .template-card {
-    @apply bg-white rounded-xl shadow-md overflow-hidden cursor-pointer;
-    transition: all 0.3s ease;
-    border: 2px solid transparent;
+/* Selection View */
+.selection-view {
+  text-align: center;
+  
+  h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+}
 
+.templates-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.template-card {
+  width: 300px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+  }
+  
+  &.selected {
+    border: 2px solid #3b82f6;
+  }
+}
+
+.template-preview {
+  height: 200px;
+  background: #f5f5f5;
+  padding: 15px;
+  
+  .preview-header {
+    background: #3b82f6;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    
+    h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+    
+    p {
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+  
+  .preview-skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    
+    span {
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+    }
+  }
+  
+  .devops-preview {
+    .preview-header {
+      background: #4b5563;
+    }
+    
+    .preview-skills span {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+  }
+}
+
+.template-info {
+  padding: 15px;
+  
+  h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  
+  p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+}
+
+.template-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  span {
+    font-size: 12px;
+    color: #999;
+  }
+  
+  button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+}
+
+/* Preview View */
+.preview-view {
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    
+    h2 {
+      font-size: 24px;
+      color: #333;
+    }
+    
+    .back-button {
+      background: none;
+      border: none;
+      color: #3b82f6;
+      cursor: pointer;
+      font-size: 16px;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.cv-preview {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.cv-header {
+  margin-bottom: 30px;
+  
+  h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  
+  h2 {
+    font-size: 22px;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  
+  p {
+    font-size: 18px;
+    color: #666;
+  }
+}
+
+.cv-section {
+  margin-bottom: 30px;
+  
+  h3 {
+    font-size: 20px;
+    color: #333;
+    border-bottom: 2px solid #3b82f6;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+  }
+  
+  .section-content {
+    h4 {
+      font-size: 16px;
+      margin: 15px 0 5px 0;
+      color: #333;
+    }
+    
+    p {
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+  }
+}
+
+.experience {
+  margin-bottom: 20px;
+  
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    
+    h4 {
+      font-size: 18px;
+      color: #333;
+    }
+    
+    span {
+      color: #666;
+    }
+  }
+  
+  .company {
+    color: #666;
+    margin-bottom: 5px;
+  }
+  
+  .project {
+    margin-top: 15px;
+    padding-left: 15px;
+    border-left: 2px solid #ddd;
+    
+    h5 {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    
+    .tech {
+      color: #666;
+      font-size: 14px;
+    }
+  }
+}
+
+.education {
+  margin-bottom: 15px;
+  
+  .year {
+    font-weight: bold;
+    margin-bottom: 3px;
+  }
+  
+  .diploma {
+    margin-bottom: 3px;
+  }
+  
+  .institution {
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+.language {
+  margin-bottom: 5px;
+}
+
+/* DevOps Template Specific */
+.devops-template {
+  .cv-section h3 {
+    border-bottom-color: #4b5563;
+  }
+}
+
+.preview-actions {
+  display: flex;
+  justify-content: space-between;
+  
+  button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .back-button {
+    background: white;
+    border: 1px solid #ddd;
+    color: #333;
+    
     &:hover {
-      @apply shadow-lg;
-      transform: translateY(-2px);
+      background: #f5f5f5;
     }
-
-    &.selected {
-      border-color: #3b82f6;
-      box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1), 0 2px 4px -1px rgba(59, 130, 246, 0.06);
-    }
-
-    .template-preview-container {
-      @apply h-64 bg-gray-50 flex items-center justify-center p-4;
-      
-      .template-preview {
-        @apply w-full h-full;
-        
-        .preview-header {
-          @apply bg-blue-600 text-white p-3 mb-3;
-          
-          &.moderne {
-            @apply border-l-4 border-blue-500 pl-3 mb-3;
-            background: transparent;
-            color: inherit;
-          }
-          
-          &.creatif {
-            @apply bg-blue-50 rounded-lg p-3 text-blue-800;
-          }
-        }
-        
-        .preview-grid {
-          @apply grid grid-cols-1 md:grid-cols-3 gap-2 text-xs;
-          
-          .preview-cell {
-            @apply bg-gray-100 p-2;
-          }
-        }
-        
-        .preview-bars {
-          @apply space-y-1 text-xs;
-          
-          .preview-bar {
-            @apply h-2 bg-gray-200 rounded;
-          }
-        }
-        
-        .preview-footer {
-          @apply mt-2 border-t border-gray-200 pt-2 text-xs;
-        }
-        
-        .preview-tags {
-          @apply flex space-x-2 mt-1;
-          
-          .preview-tag {
-            @apply bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded;
-          }
-        }
-      }
-    }
-
-    .template-info {
-      @apply p-4 border-t border-gray-100;
-      
-      .template-name {
-        @apply font-bold text-lg text-gray-800;
-      }
-      
-      .template-description {
-        @apply text-gray-600 text-sm mt-1;
-      }
-      
-      .template-footer {
-        @apply mt-3 flex justify-between items-center;
-        
-        .template-id {
-          @apply text-xs text-gray-500;
-        }
-        
-        .selection-badge {
-          @apply px-3 py-1 rounded text-sm font-medium;
-          
-          &:not(.selected) {
-            @apply bg-gray-200 text-gray-700;
-          }
-          
-          &.selected {
-            @apply bg-blue-500 text-white;
-          }
-        }
-      }
+  }
+  
+  .generate-button {
+    background: #8274a5;
+    border: none;
+    color: white;
+    display: block; /* Assure que l'élément est en display block */
+    width: 200px; /* Définissez une largeur */
+    margin-left: auto;
+    margin-right: auto;
+    
+    &:hover {
+      background: grey;
     }
   }
 }
 
-/* Form Step Styles */
-.form-step {
-  .back-button {
-    @apply flex items-center text-blue-500 hover:text-blue-700;
+/* Responsive */
+@media (max-width: 768px) {
+  .templates-grid {
+    flex-direction: column;
+    align-items: center;
   }
   
-  .primary-button {
-    @apply px-6 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600;
-  }
-}
-
-/* Preview Step Styles */
-.preview-step {
-  .back-button {
-    @apply flex items-center text-blue-500 hover:text-blue-700;
+  .template-card {
+    width: 100%;
+    max-width: 350px;
   }
   
-  .secondary-button {
-    @apply px-6 py-2 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50;
-  }
-  
-  .primary-button {
-    @apply px-6 py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600;
+  .cv-preview {
+    padding: 20px;
   }
 }

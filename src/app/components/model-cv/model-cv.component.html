@@ -1,307 +1,65 @@
-<div class="container mx-auto px-4 py-8">
-    <!-- Étape 1: Sélection du template -->
-    <div *ngIf="currentStep === 'selection'" class="template-selection">
-      <h1 class="text-3xl font-bold text-center mb-8 text-gray-800">Choisissez votre modèle de CV</h1>
-      <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-        Sélectionnez un modèle qui correspond à votre profil professionnel. Vos informations seront automatiquement intégrées.
-      </p>
-    
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div *ngFor="let template of templates" 
-             (click)="selectTemplate(template); nextStep()" 
-             [class.selected]="template.selected"
-             class="template-card bg-white rounded-xl shadow-md overflow-hidden cursor-pointer">
-    
-          <div class="h-64 bg-gray-50 flex items-center justify-center p-4">
-            <div [class]="'template-preview w-full h-full ' + template.thumbnail">
-              <div class="h-full flex flex-col p-4" [ngSwitch]="template.thumbnail">
-    
-                <!-- Template Europass -->
-                <div *ngSwitchCase="'europass'" class="europass-preview">
-                  <div class="bg-blue-600 text-white p-3 mb-3">
-                    <h3 class="font-bold text-lg">{{cvData}} {{cvData}}</h3>
-                  </div>
-                  <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
-                    <div class="bg-gray-100 p-2">Exp</div>
-                    <div class="bg-gray-100 p-2">Form</div>
-                    <div class="bg-gray-100 p-2">Comp</div>
-                  </div>
-                </div>
-    
-                <!-- Template Moderne -->
-                <div *ngSwitchCase="'moderne'" class="moderne-preview">
-                  <div class="border-l-4 border-blue-500 pl-3 mb-3">
-                    <!-- <h3 class="font-bold text-lg">{{cvData.prenom}} {{cvData.nom}}</h3> -->
-                  </div>
-                  <div class="space-y-1 text-xs">
-                    <div class="h-2 bg-gray-200 rounded"></div>
-                    <div class="h-2 bg-gray-200 rounded w-3/4"></div>
-                    <div class="h-2 bg-gray-200 rounded w-1/2"></div>
-                  </div>
-                </div>
-    
-                <!-- Template Minimaliste -->
-                <div *ngSwitchCase="'minimaliste'" class="minimaliste-preview">
-                  <div class="text-center">
-                    <!-- <h3 class="font-bold">{{cvData.prenom}} {{cvData.nom}}</h3> -->
-                  </div>
-                  <div class="mt-2 border-t border-gray-200 pt-2 text-xs">
-                    <p>Exp • Form • Comp</p>
-                  </div>
-                </div>
-    
-                <!-- Template Créatif -->
-                <div *ngSwitchCase="'creatif'" class="creatif-preview">
-                  <div class="bg-blue-50 rounded-lg p-3">
-                    <!-- <h3 class="font-bold text-blue-800">{{cvData.prenom}} {{cvData.nom}}</h3> -->
-                    <div class="flex space-x-2 mt-1">
-                      <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">CV</span>
-                      <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Pro</span>
-                    </div>
-                  </div>
-                </div>
-    
-              </div>
-            </div>
-          </div>
-    
-          <div class="p-4 border-t border-gray-100">
-            <h3 class="font-bold text-lg text-gray-800">{{template.name}}</h3>
-            <p class="text-gray-600 text-sm mt-1">{{template.description}}</p>
-            <div class="mt-3 flex justify-between items-center">
-              <span class="text-xs text-gray-500">Modèle #{{template.id}}</span>
-              <button [class]="template.selected ? 
-                             'bg-blue-500 text-white px-3 py-1 rounded text-sm font-medium' : 
-                             'bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-medium'">
-                {{template.selected ? 'Sélectionné' : 'Sélectionner'}}
-              </button>
-            </div>
-          </div>
-    
-        </div>
-      </div>
-    </div>
-    
-  
-    <!-- <div class="mt-12 text-center">
-      <button type="button" (click)="nextStep()" class="px-6 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600">
-        Suivant
-      </button>
-    </div> -->
-    <!-- Étape 2: Formulaire avec aperçu -->
+<div class="cv-container">
+  <!-- Étape 1: Sélection du template -->
+  <div *ngIf="currentStep === 'selection'" class="selection-view">
+    <h1>Choisissez votre modèle de CV</h1>
+    <p>Sélectionnez un modèle qui correspond à votre profil professionnel.</p>
 
-      
-            <!-- <div class="mt-8 flex justify-between">
-              <button type="button" (click)="nextStep()" class="px-6 py-2 bg-blue-500 text-white rounded-lg font-medium hover:bg-blue-600">
-                Prévisualiser
-              </button>
-            </div> -->
-
-  
-    <!-- Étape 3: Prévisualisation -->
-    <div *ngIf="currentStep === 'preview'" class="preview-step max-w-4xl mx-auto">
-      <div class="flex justify-between items-center mb-8">
-        <h2 class="text-2xl font-bold text-gray-800">Prévisualisation de votre CV</h2>
-        <button (click)="prevStep()" class="flex items-center text-blue-500 hover:text-blue-700">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
-          </svg>
-          Modifier les informations
-        </button>
-      </div>
-  
-      <div class="bg-white shadow-lg rounded-lg overflow-hidden">
-        <!-- Aperçu dynamique selon le template sélectionné -->
-        <div [ngSwitch]="selectedTemplate.thumbnail" class="p-8">
-          <!-- Template Europass -->
-          <div *ngSwitchCase="'europass'" class="europass-template">
-            <div class="header bg-blue-600 text-white p-6 mb-6">
-              <!-- <h1 class="text-3xl font-bold">{{cvData.prenom}} {{cvData.nom}}</h1> -->
+    <div class="templates-grid">
+      <div *ngFor="let template of templates" 
+           class="template-card" 
+           [class.selected]="template.selected"
+           (click)="selectTemplate(template)">
+        <div class="template-preview">
+          <div *ngIf="template.thumbnail === 'developpeur'" class="dev-preview">
+            <div class="preview-header">
+              <h3>Développeur Full Stack</h3>
+              <p>{{getFullName()}}</p>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div class="md:col-span-2">
-                <h2 class="text-xl font-bold border-b border-gray-300 pb-2 mb-4">Expérience professionnelle</h2>
-                <div *ngFor="let exp of cvData?.experiences" class="mb-6">
-                  <h3 class="font-bold text-lg">{{exp.poste}}</h3>
-                  <p class="text-gray-600">{{exp.entreprise}}, {{exp.client}} | {{exp.dateDebut}} - {{exp.dateFin}}</p>
-                  <ul class="list-disc pl-5 mt-2">
-                    <li *ngFor="let desc of exp.description">{{desc}}</li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div>
-                <h2 class="text-xl font-bold border-b border-gray-300 pb-2 mb-4">Informations personnelles</h2>
-                <!-- <p><span class="font-bold">Email:</span> {{cvData.email}}</p> -->
-                <!-- <p><span class="font-bold">Téléphone:</span> {{cvData.telephone}}</p> -->
-                <!-- <p><span class="font-bold">Adresse:</span> {{cvData.adresse}}</p> -->
-                
-                <h2 class="text-xl font-bold border-b border-gray-300 pb-2 mt-6 mb-4">Compétences</h2>
-                <div class="flex flex-wrap gap-2">
-                  <span *ngFor="let comp of cvData?.competences" class="bg-gray-100 px-3 py-1 rounded-full text-sm">{{comp}}</span>
-                </div>
-              </div>
+            <div class="preview-skills">
+              <span *ngFor="let skill of cvDataDev.competences.developpement.slice(0, 4)">{{skill}}</span>
             </div>
           </div>
           
-          <!-- Template Moderne -->
-          <div *ngSwitchCase="'moderne'" class="moderne-template">
-            <div class="flex justify-between items-start mb-8">
-              <div>
-                <!-- <h1 class="text-3xl font-bold">{{cvData.prenom}} <span class="text-blue-600">{{cvData.nom}}</span></h1> -->
-              </div>
-              <div class="text-right">
-                <!-- <p>{{cvData.email}}</p>
-                <p>{{cvData.telephone}}</p>
-                <p>{{cvData.linkedin}}</p> -->
-              </div>
+          <div *ngIf="template.thumbnail === 'devops'" class="devops-preview">
+            <div class="preview-header">
+              <h3>Admin DevOps</h3>
+              <p>{{getFullName()}}</p>
             </div>
-            
-            <div class="mb-8">
-              <h2 class="section-title text-xl font-bold border-l-4 border-blue-600 pl-3 mb-4">Profil professionnel</h2>
-              <!-- <p>{{cvData.resumeProfessionnel}}</p> -->
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h2 class="section-title text-xl font-bold border-l-4 border-blue-600 pl-3 mb-4">Expérience</h2>
-                <div *ngFor="let exp of cvData?.experiences" class="mb-6">
-                  <h3 class="font-bold">{{exp.poste}}</h3>
-                  <p class="text-gray-600">{{exp.entreprise}} | {{exp.dateDebut}} - {{exp.dateFin}}</p>
-                  <ul class="list-disc pl-5 mt-2">
-                    <li *ngFor="let desc of exp.description">{{desc}}</li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div>
-                <h2 class="section-title text-xl font-bold border-l-4 border-blue-600 pl-3 mb-4">Formation</h2>
-                <div *ngFor="let formation of cvData?.educations" class="mb-6">
-                  <h3 class="font-bold">{{formation.diplome}}</h3>
-                  <p class="text-gray-600">{{formation.university}} | {{formation.dateDebut}}</p>
-                </div>
-                
-                <h2 class="section-title text-xl font-bold border-l-4 border-blue-600 pl-3 mb-4">Compétences</h2>
-                <ul class="list-disc pl-5">
-                  <li *ngFor="let comp of cvData?.competences">{{comp}}</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Template Minimaliste -->
-          <div *ngSwitchCase="'minimaliste'" class="minimaliste-template">
-            <div class="text-center mb-8">
-              <!-- <h1 class="text-3xl font-bold">{{cvData.prenom}} {{cvData.nom}}</h1> -->
-              <div class="flex justify-center space-x-4 mt-2 text-sm">
-                <!-- <span>{{cvData.email}}</span>
-                <span>•</span>
-                <span>{{cvData.telephone}}</span>
-                <span>•</span>
-                <span>{{cvData.linkedin}}</span> -->
-              </div>
-            </div>
-            
-            <div class="mb-8">
-              <h2 class="section-title text-xl font-bold border-b border-gray-300 pb-2 mb-4">Profil</h2>
-              <!-- <p>{{cvData.resumeProfessionnel}}</p> -->
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h2 class="section-title text-xl font-bold border-b border-gray-300 pb-2 mb-4">Expérience</h2>
-                <div *ngFor="let exp of cvData?.experiences" class="mb-6">
-                  <h3 class="font-bold">{{exp.poste}}</h3>
-                  <p class="text-gray-600 text-sm">{{exp.entreprise}}, {{exp.client}} | {{exp.dateDebut}} - {{exp.dateFin}}</p>
-                  <ul class="list-disc pl-5 mt-2 text-sm">
-                    <li *ngFor="let desc of exp.description">{{desc}}</li>
-                  </ul>
-                </div>
-              </div>
-              
-              <div>
-                <h2 class="section-title text-xl font-bold border-b border-gray-300 pb-2 mb-4">Formation</h2>
-                <div *ngFor="let formation of cvData?.educations" class="mb-6">
-                  <h3 class="font-bold">{{formation.diplome}}</h3>
-                  <p class="text-gray-600 text-sm">{{formation.university}} | {{formation.dateDebut}}</p>
-                </div>
-                
-                <h2 class="section-title text-xl font-bold border-b border-gray-300 pb-2 mb-4">Compétences</h2>
-                <div class="flex flex-wrap gap-2">
-                  <span *ngFor="let comp of cvData?.competences" class="bg-gray-100 px-3 py-1 rounded text-sm">{{comp}}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Template Créatif -->
-          <div *ngSwitchCase="'creatif'" class="creatif-template">
-            <div class="bg-blue-50 rounded-xl p-6 mb-8">
-              <div class="flex justify-between items-center">
-                <div>
-                  <!-- <h1 class="text-3xl font-bold text-blue-800">{{cvData.prenom}} {{cvData.nom}}</h1> -->
-                </div>
-                <div class="text-right">
-                  <!-- <p>{{cvData.email}}</p>
-                  <p>{{cvData.telephone}}</p>
-                  <p>{{cvData.linkedin}}</p> -->
-                </div>
-              </div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div class="md:col-span-2">
-                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
-                  <h2 class="section-title text-xl font-bold text-blue-700 mb-4">Expérience Professionnelle</h2>
-                  <div *ngFor="let exp of cvData?.experiences" class="mb-6">
-                    <h3 class="font-bold">{{exp.poste}}</h3>
-                    <p class="text-blue-600">{{exp.entreprise}} • {{exp.dateDebut}} - {{exp.dateFin}}</p>
-                    <ul class="list-disc pl-5 mt-2">
-                      <li *ngFor="let desc of exp.description">{{desc}}</li>
-                    </ul>
-                  </div>
-                </div>
-                
-                <div class="bg-white rounded-lg shadow-sm p-6">
-                  <h2 class="section-title text-xl font-bold text-blue-700 mb-4">Formation</h2>
-                  <div *ngFor="let formation of cvData?.educations" class="mb-6">
-                    <h3 class="font-bold">{{formation.diplome}}</h3>
-                    <p class="text-blue-600">{{formation.university}} • {{formation.dateDebut}}</p>
-                  </div>
-                </div>
-              </div>
-              
-              <div>
-                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
-                  <h2 class="section-title text-xl font-bold text-blue-700 mb-4">Profil</h2>
-                  <!-- <p>{{cvData.resumeProfessionnel}}</p> -->
-                </div>
-                
-                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
-                  <h2 class="section-title text-xl font-bold text-blue-700 mb-4">Compétences</h2>
-                  <div class="flex flex-wrap gap-2">
-                    <span *ngFor="let comp of cvData?.competences" class="skill-tag bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">{{comp}}</span>
-                  </div>
-                </div>
-                
-                <div class="bg-white rounded-lg shadow-sm p-6">
-                  <h2 class="section-title text-xl font-bold text-blue-700 mb-4">Langues</h2>
-                  <div *ngFor="let langue of cvData?.langues" class="mb-2">
-                    <p class="font-medium">{{langue.name}}</p>
-                    <p class="text-sm text-gray-600">{{langue.niveau}}</p>
-                  </div>
-                </div>
-              </div>
+            <div class="preview-skills">
+              <span *ngFor="let tool of cvDataDevOps.competences.devops.slice(0, 4)">{{tool}}</span>
             </div>
           </div>
         </div>
-      </div>
-  
-      <div class="mt-8 flex justify-between">
-        <button type="button" (click)="generateCV()" class="px-6 py-2 bg-green-500 text-white rounded-lg font-medium hover:bg-green-600">
-          Générer le CV
-        </button>
+        
+        <div class="template-info">
+          <h3>{{template.name}}</h3>
+          <p>{{template.description}}</p>
+          <div class="template-footer">
+            <span>Modèle #{{template.id}}</span>
+            <button>Voir le modèle</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Étape 2: Prévisualisation -->
+  <div *ngIf="currentStep === 'preview'" class="preview-view">
+    <div class="preview-header">
+      <h2></h2>
+      <button class="back-button" (click)="prevStep()">
+        < Retour aux modèles
+      </button>
+    </div>
+
+
+    <div class="flex justify-center">
+      <app-visualisation-cv [selectedTemplate]="selectedTemplate"></app-visualisation-cv>
+    </div>
+    <br>
+    <div class="preview-actions">
+      <button class="generate-button" (click)="generateCV()">Générer le CV</button>
+    </div>
+
+  </div>
+</div>

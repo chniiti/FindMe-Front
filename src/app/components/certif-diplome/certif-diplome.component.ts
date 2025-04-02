@@ -1,6 +1,9 @@
 import { Component } from '@angular/core';
 import { FileService } from '../../services/file.service';
 import { FileData } from '../../_model/FileData';
+import { AuthService } from '../../services/auth.service';
+import { UserProfileDTO } from '../../_model/UserProfileDTO';
+import { User } from '../../_model/User';
 
 @Component({
   selector: 'app-certif-diplome',
@@ -8,11 +11,12 @@ import { FileData } from '../../_model/FileData';
   styleUrl: './certif-diplome.component.scss'
 })
 export class CertifDiplomeComponent {
-
+  profilePictureSelected: File | null = null;
   diplomaFilesSelected: File[] = [];
   certificateFilesSelected: File[] = [];
 
-  constructor(private fileService: FileService){}
+  constructor(private fileService: FileService, private authService: AuthService){}
+
   onFileSelected(event: any, type: string): void {
     const files: FileList = event.target.files;
     const fileArray: File[] = [];
@@ -41,47 +45,33 @@ export class CertifDiplomeComponent {
     return file.type === 'application/pdf';
   }
   onUploadDocuments(): void {
-    // Upload diploma files
-    if (this.diplomaFilesSelected.length > 0) {
-      this.diplomaFilesSelected.forEach(file => {
-        const fileData: FileData = {
-          id: 0, // or generate an id if needed
-          name: file.name,
-          type: file.type,
-          fichierData: file  // the actual File object is a Blob
-        };
-        
-        this.fileService.uploadFile(fileData).subscribe(
-          response => {
-            console.log('Diploma file uploaded successfully:', response);
-            alert('Diploma file uploaded successfully!');
-          },
-        );
-      });
+    const userId = this.authService.getUserId(); // Assurez-vous que cette méthode existe dans AuthService
+  
+    if (!userId) {
+      alert("Utilisateur non identifié !");
+      return;
     }
   
-    // Upload certificate files
-    if (this.certificateFilesSelected.length > 0) {
-      this.certificateFilesSelected.forEach(file => {
-        const fileData: FileData = {
-          id: 0, // or generate an id if needed
-          name: file.name,
-          type: file.type,
-          fichierData: file
-        };
+    const profilePicture = this.profilePictureSelected ?? null;
+    const documents = this.diplomaFilesSelected.concat(this.certificateFilesSelected);
   
-        this.fileService.uploadFile(fileData).subscribe(
-          response => {
-            console.log('Certificate file uploaded successfully:', response);
-            alert('Certificate file uploaded successfully!');
-          },
-          error => {
-            console.error('Error uploading certificate file:', error);
-            alert('Error uploading certificate file.');
-          }
-        );
-      });
+    if (!profilePicture && documents.length === 0) {
+      alert("Aucun fichier sélectionné !");
+      return;
     }
+  
+    this.fileService.uploadUserFile(userId, profilePicture, documents).subscribe({
+      next: (response) => {
+        console.log("Fichiers téléchargés avec succès :", response);
+        alert("Fichiers téléchargés avec succès !");
+      },
+      error: (error) => {
+        console.error("Erreur lors de l'upload :", error);
+        alert("Erreur lors du téléchargement des fichiers.");
+      }
+    });
   }
+  
+  
   
 }

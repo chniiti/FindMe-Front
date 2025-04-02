@@ -1,111 +1,175 @@
-import { Component, OnInit } from '@angular/core';
-import { CvService } from '../../services/cv.service';
-import { Cv } from '../../_model/Cv';
-import { User } from '../../_model/User';
+import { Component } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+import { TemplateService } from '../../services/template.service';
+import { Router } from '@angular/router';
 
 
 @Component({
   selector: 'app-model-cv',
   templateUrl: './model-cv.component.html',
-  styleUrl: './model-cv.component.scss'
+  styleUrls: ['./model-cv.component.scss']
 })
-export class ModelCvComponent implements OnInit {
+export class ModelCvComponent {
+  showConfirmation = false;
 
-  // Initialize the CV data object
-  cvData: Cv | null = null;
-  users: User []=[];
+  constructor(private templateService: TemplateService, private router: Router){}
 
-  constructor(private cvService: CvService) { }
-
-  ngOnInit(): void {
-    // Retrieve userId from localStorage (make sure it's stored under the correct key)
-    const userId = localStorage.getItem('userId'); // Adjust the key if necessary
-
-    // Check if userId exists in localStorage
-    if (userId) {
-      // If userId exists, fetch the CV data using the CvService
-      this.cvService.getCvByUserId(Number(userId)).subscribe(
-        (cv) => {
-          this.cvData = cv;
-          console.log(this.cvData); // Log the data to check the structure
-        },
-        (error) => {
-          console.error('Error fetching CV:', error);
-        }
-      );
-    } else {
-      // If userId does not exist in localStorage, you can handle it accordingly.
-      console.error('User ID not found in localStorage.');
-      // Optionally, you could redirect the user to the login page:
-      // this.router.navigate(['/login']);
-    }
-  }
-  // Templates disponibles
   templates = [
     {
       id: 1,
-      name: 'Europass Classique',
-      description: 'Format standard européen ',
-      thumbnail: 'europass',
-      selected: false
+      name: 'Développeur Full Stack',
+      description: 'Modèle pour développeurs Java/JEE',
+      thumbnail: 'developpeur',
+      selected: false,
+      headerImage: 'assets/images/Modele-cv/DPC-1-BLEU.PNG'
+
     },
     {
       id: 2,
-      name: 'Moderne Pro Resume',
-      description: 'Design contemporain avec sections claires',
-      thumbnail: 'moderne',
-      selected: false
-    },
-    {
-      id: 3,
-      name: 'Minimaliste Élégant',
-      description: 'Style épuré pour une lecture facile',
-      thumbnail: 'minimaliste',
-      selected: false
-    },
-    {
-      id: 4,
-      name: 'Créatif Professionnel',
-      description: 'Original tout en restant professionnel',
-      thumbnail: 'creatif',
-      selected: false
+      name: 'Administrateur DevOps',
+      description: 'Modèle pour profils systèmes et DevOps',
+      thumbnail: 'devops',
+      selected: false,
+      headerImage: 'assets/images/Modele-cv/DPC-2-GOLD.PNG'
+
     }
   ];
 
-  selectedTemplate: any = null;
-  currentStep: 'selection' | 'form' | 'preview' = 'selection';
+    // RxJS Subject to emit selected template
+    private selectedTemplateSubject = new BehaviorSubject<any>(null);
+    selectedTemplate$ = this.selectedTemplateSubject.asObservable();
 
-  // Méthodes
+  selectedTemplate: any = null;
+  currentStep: 'selection' | 'preview' = 'selection';
+  headerImageUrl = 'assets/images/Modele-cv/DPC-1-BLEU.PNG';
+
+
+  // Données du CV Développeur
+  cvDataDev = {
+    user: {
+      firstname: 'H',
+      lastname: 'B'
+    },
+    title: 'Développeur Java, JEE',
+    experienceYears: 3,
+    competences: {
+      developpement: ['Java', 'JEE', 'HTML', 'CSS', 'Typescript', 'Spring boot', 'Spring Security', 'API REST', 'SOAP'],
+      bdd: ['MySQL', 'PostgreSQL'],
+      integration: ['GIT', 'GITLAB', 'GITHUB'],
+      methodes: ['Agile', 'Scrum'],
+      outils: ['VS Code', 'Postman', 'Eclipse', 'IntelliJ', 'Swagger']
+    },
+    projets: [
+      {
+        name: 'CVThèque',
+        description: 'Développement d\'une plateforme en ligne permettant aux candidats de déposer facilement leur CV'
+      },
+      {
+        name: 'SMARTSCHOOL',
+        description: 'Application web pour gérer des établissements primaires pédagogiques et administratifs'
+      }
+    ],
+    experiences: [
+      {
+        position: 'Ingénieur Full Stack',
+        company: 'Digital Power Consulting',
+        period: 'Déc. 2021 - présent',
+        description: 'Développement d\'applications web full stack',
+        projects: [
+          {
+            name: 'CVThèque',
+            description: 'Plateforme de gestion de CV en ligne',
+            technologies: 'Angular, Spring Boot, MySQL'
+          }
+        ]
+      }
+    ],
+    educations: [
+      {
+        diploma: 'Diplôme d\'ingénieur en Informatique',
+        institution: 'Ecole Supérieure d\'Ingénierie et de Technologies Tunis',
+        year: 'Depuis 2022'
+      },
+      {
+        diploma: 'Licence Fondamentale en science de L\'informatique',
+        institution: 'ISTIC',
+        year: '2022'
+      },
+      {
+        diploma: 'Etude préparatoires à l\'ingénierie en mathématique et en physique',
+        institution: 'IPEIN',
+        year: '2019'
+      }
+    ],
+    languages: [
+      { name: 'Anglais', level: 'Intermédiaire' },
+      { name: 'Français', level: 'Courant' }
+    ]
+  };
+
+  // Données du CV DevOps
+  cvDataDevOps = {
+    user: {
+      firstname: 'I',
+      lastname: 'K'
+    },
+    title: 'Administrateur système linux et intégrateur Devops',
+    experienceYears: 3,
+    competences: {
+      systemes: ['Debian (10,11,12)', 'Ubuntu (20.04 LTS, 22.04 LTS, 24.04 LTS)', 'RedHat(7,8,9)', 'CentOS(7,8,9)', 'Manjaro'],
+      reseau: ['SSL/TLS', 'Fail2ban', 'ufw', 'SELinux', 'DNS', 'DHCP', 'SSH', 'FTP', 'Cert-Manager'],
+      administration: ['Gestion des utilisateurs et groupes', 'Gestion des permissions', 'Gestion des process', 'Gestion des disques', 'Gestion des paquets', 'Gestion des réseaux', 'Configuration des Firewalls', 'Load Balancing (Ha proxy, Nginx)'],
+      bdd: ['MySQL', 'MariaDB', 'PostgreSQL', 'MongoDB'],
+      virtualisation: ['Docker', 'Vagrant', 'KVM', 'VirtualBox', 'VMWare', 'Proxmox', 'VM-Manager'],
+      services: ['Nginx', 'Apache', 'MySQL', 'MariaDB', 'Postfix', 'OpenSSH', 'Haproxy', 'Tomcat-Apache'],
+      devops: ['Ansible', 'Terraform', 'Vagrant', 'Git', 'AWS', 'Jenkins', 'Docker', 'Gitlab', 'Maven', 'Nexus', 'SonarQube', 'Kubernetes', 'Prometheus', 'Grafana', 'Gitlab CI/CD', 'Argo CD', 'elasticsearch'],
+      scripting: ['Bash', 'Shell'],
+      monitoring: ['Prometheus', 'Grafana', 'Nagios', 'elasticsearch']
+    },
+    educations: [
+      {
+        diploma: 'Certificat en réparation et installation de matériel Informatique',
+        year: '2023'
+      },
+      {
+        diploma: 'Certification en DevOps Tools',
+        year: '2022'
+      },
+      {
+        diploma: 'Certification en Kubernetes',
+        year: '2022'
+      }
+    ],
+    languages: [
+      { name: 'Anglais', level: 'Professionnel' }
+    ]
+  };
+
   selectTemplate(template: any): void {
     this.templates.forEach(t => t.selected = false);
     template.selected = true;
     this.selectedTemplate = template;
-    this.nextStep();
-  }
+    this.currentStep = 'preview';
+    this.templateService.setSelectedTemplate(template); // Update the selected template
 
-  nextStep(): void {
-    if (this.currentStep === 'selection' && this.selectedTemplate) {
-      this.currentStep = 'form';
-    } else if (this.currentStep === 'form') {
-      this.currentStep = 'preview';
-    }
   }
 
   prevStep(): void {
-    if (this.currentStep === 'form') {
-      this.currentStep = 'selection';
-    } else if (this.currentStep === 'preview') {
-      this.currentStep = 'form';
-    }
+    this.currentStep = 'selection';
   }
-
-
 
   generateCV(): void {
-    console.log('CV généré:', {
-      template: this.selectedTemplate,
-      data: this.cvData
-    });
-    // Logique pour générer le PDF ou sauvegarder
+      this.router.navigateByUrl('/cv');
   }
+
+  getFullName(): string {
+    const data = this.selectedTemplate?.thumbnail === 'developpeur' ? this.cvDataDev : this.cvDataDevOps;
+    return `${data.user?.firstname}.${data.user?.lastname}`;
+  }
+
+  getCurrentData(): any {
+    return this.selectedTemplate?.thumbnail === 'developpeur' ? this.cvDataDev : this.cvDataDevOps;
+  }
+
+  
 }
