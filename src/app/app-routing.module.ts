@@ -51,7 +51,7 @@ const routes: Routes = [
   { path: 'infromation-cv', component: InformationCvComponent},
   { path: 'candidat-profil', component: ProfilComponent},
   { path: 'profil-page', component: ProfilPageComponent},
-  {path: 'certif+diplome', component: CertifDiplomeComponent},
+  {path: 'certif-diplome', component: CertifDiplomeComponent},
   {path: 'model-cv4', component: ModelCv4Component},
   {path: 'model-cv', component: ModelCvComponent},
   { path: 'popup-carriere-professionnel', component: CometenceProfessionnelPopupComponent},

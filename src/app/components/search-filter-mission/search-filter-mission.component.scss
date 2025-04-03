@@ -2,9 +2,6 @@
   width: 100%;
   max-width: 1200px;
   margin-bottom: 20px;
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
   .search-bar {
     input[type="text"] {
@@ -17,8 +14,18 @@
       background-color: #7e57c2;
     }
   }
+.search-bar{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
 
+}
   .filters {
+    width: 100% !important;
+    margin: 2%;
+    background-color: white;
+    box-shadow: #9aa0a6;
+    border: 1px solid #000000;
     select {
       appearance: none; /* Remove default arrow */
       background-color: #fff;
