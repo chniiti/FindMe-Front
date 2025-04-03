@@ -28,11 +28,12 @@ import { CometenceProfessionnelPopupComponent } from './components/cometence-pro
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
 import { ModelCv4Component } from './components/model-cv4/model-cv4.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
-import { CodingGameComponent } from './components/coding-game/coding-game.component';
 import { CodingComponent } from './components/coding/coding.component';
-import { ListDocumentComponent } from './components/list-document/list-document.component';
 import { CarteProfilCandiatComponent } from './components/carte-profil-candiat/carte-profil-candiat.component';
+import { ListDocumentComponent } from './components/list-document/list-document.component';
 import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
+import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
+import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
 
 
 
@@ -65,8 +66,9 @@ const routes: Routes = [
   { path: 'upload-cv', component: UploadCvPdfComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'cv-manuelle', component: CvManuelleComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+  { path: 'MissionDetails/:jobId', component: MissionDetailsComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+  { path: 'Missions', component: MissionsPageComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
   { path: '**', redirectTo: '/login', pathMatch: 'full' },
-
 ];
 
 @NgModule({

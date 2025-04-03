@@ -40,6 +40,11 @@ import { CarteProfilCandiatComponent } from './components/carte-profil-candiat/c
 import { VisualisationCvComponent } from './components/visualisation-cv/visualisation-cv.component';
 import { SauvegardeCvComponent } from './components/sauvegarde-cv/sauvegarde-cv.component';
 import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
+import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
+import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
+import { SearchFilterMissionComponent } from './components/search-filter-mission/search-filter-mission.component';
+import { MissionCarteComponent } from './components/mission-carte/mission-carte.component';
+import { MissionDescriptionComponent } from './components/mission-description/mission-description.component';
 
 @NgModule({
   declarations: [
@@ -77,6 +82,9 @@ import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
     VisualisationCvComponent,
     SauvegardeCvComponent,
     PopupCvComponent,
+    MissionDetailsComponent,
+    MissionsPageComponent,
+    SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent
   ],
   imports: [
     BrowserModule,

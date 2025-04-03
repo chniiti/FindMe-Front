@@ -18,8 +18,7 @@ export class apiRoutingServiceFlusk {
         params: params,
         responseType: 'json'
       }
-    );
-    
+    );  
   }
   requestApiGet(urlPath: string, params?: HttpParams): Observable<string> {
     return this.http.get<string>(
@@ -29,6 +28,5 @@ export class apiRoutingServiceFlusk {
         responseType: 'text' as 'json' // Specify the response type
       }
     );
-  }
-  
+  } 
 }

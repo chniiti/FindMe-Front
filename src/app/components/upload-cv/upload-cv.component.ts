@@ -74,7 +74,6 @@ export class UploadCvComponent {
       (response: any) => {
         try {
           this.parsedData = this.transformResponse(response);
-          this.isLoading = false;
           console.log(response)
           this.onSave(response);
         } catch (error) {
@@ -108,6 +107,7 @@ onSave(parsedData:any): void {
     this.cvService.saveCv(this.userId, cvData).subscribe(
         (response: Cv) => {
             console.log('✅ CV enregistré avec succès:', response);
+            this.isLoading = false;
             alert('Votre CV a été enregistré avec succès !');
             this.router.navigate(['/cv-manuelle']);
         },
