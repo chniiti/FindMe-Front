@@ -33,6 +33,13 @@ import { CometenceProfessionnelPopupComponent } from './components/cometence-pro
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
 import { ModelCv4Component } from './components/model-cv4/model-cv4.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
+import { CodingGameComponent } from './components/coding-game/coding-game.component';
+import { CodingComponent } from './components/coding/coding.component';
+import { ListDocumentComponent } from './components/list-document/list-document.component';
+import { CarteProfilCandiatComponent } from './components/carte-profil-candiat/carte-profil-candiat.component';
+import { VisualisationCvComponent } from './components/visualisation-cv/visualisation-cv.component';
+import { SauvegardeCvComponent } from './components/sauvegarde-cv/sauvegarde-cv.component';
+import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
 import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
 import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
 import { SearchFilterMissionComponent } from './components/search-filter-mission/search-filter-mission.component';
@@ -68,6 +75,13 @@ import { MissionDescriptionComponent } from './components/mission-description/mi
     CertifDiplomeComponent,
     ModelCv4Component,
     ModelCvComponent,
+    CodingGameComponent,
+    CodingComponent,
+    ListDocumentComponent,
+    CarteProfilCandiatComponent,
+    VisualisationCvComponent,
+    SauvegardeCvComponent,
+    PopupCvComponent,
     MissionDetailsComponent,
     MissionsPageComponent,
     SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent

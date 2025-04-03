@@ -20,4 +20,24 @@ export class AuthService {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
   }
+
+  getUserId(): number | null {
+    const token = this.getToken();
+    if (token) {
+      const decodedToken = this.jwtHelper.decodeToken(token);
+      return decodedToken?.userId || null; // Assurez-vous que `userId` est bien défini dans le token
+    }
+    return null;
+  }
+
+    getEmailFromToken(): string {
+      const token = this.getToken();
+      if (token) {
+        const decodedToken = this.jwtHelper.decodeToken(token);
+        return decodedToken?.email || '';
+      }
+      return '';
+    }
+  
+
 }

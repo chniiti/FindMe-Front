@@ -285,9 +285,12 @@
       </div>
 
       <!-- Step 4 - model cv Beehive -->
-      <div *ngIf="activeStep === 4" formArrayName="languages">
-        <app-model-cv></app-model-cv>
-      </div>      
+      <div *ngIf="activeStep === 4" class="step-4-container">      
+        <div class="cv-preview">
+          <app-sauvegarde-cv></app-sauvegarde-cv>
+        </div>
+      </div>
+      
 
       <!-- Navigation Buttons -->
       <div class="form-actions mt-8 flex justify-between" *ngIf="activeStep !== 1">

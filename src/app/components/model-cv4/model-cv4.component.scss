@@ -1,40 +1,486 @@
+/* Styles généraux */
+.cv-container {
+  font-family: Arial, sans-serif;
+  max-width: 100%;
+  padding: 20px;
+}
+
+/* Vue de sélection */
+.selection-view {
+  text-align: center;
+  
+  h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+}
+
+.templates-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
 .template-card {
-    border: 2px solid transparent;
-    transition: all 0.3s ease;
+  width: 300px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
   
+  &:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transform: translateY(-5px);
+  }
+  
+  &.selected {
+    border: 2px solid #1e40af;
+  }
+}
+
+.template-preview {
+  height: 200px;
+  background: #f5f5f5;
+  padding: 15px;
+  
+  .preview-header {
+    background: #1e40af;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    
+    h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+    
+    p {
+      font-size: 14px;
+      margin: 0;
+    }
+  }
+  
+  .preview-skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    
+    span {
+      background: #e0e7ff;
+      color: #1e40af;
+      padding: 5px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+    }
+  }
+  
+  .devops-preview {
+    .preview-header {
+      background: #c4c8ce;
+    }
+    
+    .preview-skills span {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+    
+  }
+}
+
+.template-info {
+  padding: 15px;
+  
+  h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  
+  p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 15px;
+  }
+}
+
+.template-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  span {
+    font-size: 12px;
+    color: #999;
+  }
+  
+  button {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+}
+
+/* Vue de prévisualisation */
+.preview-view {
+  .preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    
+    h2 {
+      font-size: 24px;
+      color: #333;
+    }
+    
+    .back-button {
+      background: none;
+      border: none;
+      color: #3b82f6;
+      cursor: pointer;
+      font-size: 16px;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* Format A4 */
+.a4-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  position: relative;
+  padding-bottom: 20px;
+  page-break-after: always;
+  
+  &:last-child {
+    page-break-after: auto;
+  }
+}
+
+/* En-tête de page */
+.page-header {
+  width: 100%;
+  margin-bottom: 20px;
+  padding-top: 50px;
+
+  .header-image {
+    width: auto; /* Ajuste automatiquement la largeur */
+    max-width: 95%; /* Limite la largeur à 90% de la page */
+    height: auto; /* Conserve les proportions */
+    display: block;
+    margin: 0 auto; /* Centre l'image horizontalement */
+  }
+}
+
+/* Contenu du CV */
+.cv-content {
+  padding: 0 20px;
+}
+
+.cv-header {
+  text-align: center;
+  margin-bottom: 20px;
+
+
+  h1 {
+    font-size: 22px;
+    font-weight: bold;
+    color: gray;
+    background-color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: 22px;
+    color: #333;
+    margin-top: 10px;
+  }
+
+  p {
+    font-size: 16px;
+    color: #666;
+    margin-top: 5px;
+  }
+}
+
+.cv-section {
+  margin-bottom: 30px;
+
+
+  h3 {
+    font-size: 20px;
+    color: #ffffff; /* Couleur blanche */
+    background-color: #074e9b; /* Couleur bleue */
+    padding: 10px;
+    border-radius: 5px;
+    text-transform: uppercase; /* Texte en majuscules */
+    margin-bottom: 20px; /* Espacement entre le titre et le contenu */
+    max-width: 85%;
+    margin-left: auto; /* Ajoute un espace de 20px sur le côté gauche */
+    margin-right: auto;
+  }
+
+  .section-content {
+
+    .section-content {
+      .experience {
+        padding: 30px;
+  
+        .exp-header {
+          display: flex; /* Utilise Flexbox pour aligner les éléments */
+          justify-content: space-between; /* Place le poste à gauche et la date à droite */
+          align-items: center; /* Centre verticalement les éléments */
+          margin-bottom: 10px;
+  
+          .position {
+            font-size: 16px;
+            color: #333; /* Couleur du texte */
+            font-weight: bold; /* Texte en gras */
+          }
+  
+          .period {
+            font-size: 16px;
+            color: #666; /* Couleur du texte */
+            font-weight: normal; /* Texte normal pour la date */
+          }
+        }
+  
+        .project-details,
+        .description,
+        .environment {
+          font-size: 14px;
+          color: #2c2c2c; /* Couleur du texte */
+          margin-bottom: 10px;
+  
+          strong {
+            color: #2c2c2c; /* Texte en gras pour les labels */
+            font-weight: bold;
+          }
+        }
+      }
+    }
+    
+
+    
+    .education {
+      margin-bottom: 15px;
+  
+      .diploma-row {
+        display: flex; /* Utilise Flexbox pour aligner les éléments */
+        justify-content: space-between; /* Place les éléments aux extrémités */
+        align-items: center; /* Centre verticalement les éléments */
+        margin-left: 0; /* Ajoute un espace à gauche */
+        margin-right: 80px; /* Ajoute un espace à droite */
+
+      }
+  
+      .diploma {
+        font-size: 16px;
+        color: #333; /* Couleur du texte */
+        font-weight: bold; /* Texte en gras */
+      }
+  
+      .year {
+        font-size: 16px;
+        color: #666; /* Couleur du texte */
+        font-weight: normal; /* Texte normal pour la date */
+      }
+  
+      .institution {
+        color: #666; /* Couleur du texte */
+        line-height: 1.5; /* Hauteur de ligne pour améliorer la lisibilité */
+        margin-left: 100px; /* Espacement à gauche */
+        margin-right: 50px; /* Espacement à droite */
+      }
+    }
+  
+    h4 {
+      font-size: 16px;
+      margin-top: 10px;
+      color: #333; /* Couleur du texte */
+      font-weight: bold; /* Texte en gras */
+      margin-left: 70px;
+    }
+  
+    h4::before {
+      content: "• "; /* Ajoute un point avant */
+      color: #333; /* Même couleur que le texte */
+      font-weight: bold;
+    }
+  
+    ul {
+      list-style-type: disc; /* Style des listes */
+      padding-left: 20px; /* Indentation des listes */
+      
+      li {
+        margin-bottom: 5px; /* Espacement entre les éléments de la liste */
+        color: #666; /* Couleur du texte */
+      }
+    }
+  
+    p {
+      color: #666; /* Couleur du texte */
+      line-height: 1.5; /* Hauteur de ligne pour améliorer la lisibilité */
+      margin-bottom: 10px; /* Espacement entre les paragraphes */
+      margin-left: 100px;
+      margin-right: 50px;
+    }
+  }
+  
+}
+
+/* Éducation */
+.education {
+  margin-bottom: 15px;
+  
+  .year {
+    font-weight: bold;
+    margin-bottom: 3px;
+  }
+  
+  .diploma {
+    margin-bottom: 3px;
+  }
+  
+  .institution {
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+/* Projets */
+.project {
+  margin-bottom: 15px;
+  
+  h4 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+  }
+}
+
+/* Langues */
+.language {
+  margin-bottom: 5px;
+}
+
+/* Actions de prévisualisation */
+.preview-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  
+  button {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .back-button {
+    background: white;
+    border: 1px solid #ddd;
+    color: #333;
+    
     &:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    }
-  
-    &.selected {
-      border-color: #3b82f6; // blue-500
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+      background: #f5f5f5;
     }
   }
   
-  .template-preview {
-    background-size: 20px 20px;
+  .generate-button {
+    background: #10b981;
+    border: none;
+    color: white;
+    
+    &:hover {
+      background: #0d9f6e;
+    }
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .templates-grid {
+    flex-direction: column;
+    align-items: center;
+  }
   
-    &.professional-template {
-      background: linear-gradient(135deg, #f3f4f6 25%, #e5e7eb 25%, #e5e7eb 50%, #f3f4f6 50%, #f3f4f6 75%, #e5e7eb 75%, #e5e7eb 100%);
+  .template-card {
+    width: 100%;
+    max-width: 350px;
+  }
+  
+  .a4-page {
+    width: 100%;
+    min-height: auto;
+    box-shadow: none;
+  }
+  
+  .cv-header {
+    h1 {
+      font-size: 20px;
     }
     
-    &.modern-template {
-      background: linear-gradient(135deg, #f0f9ff 25%, #e0f2fe 25%, #e0f2fe 50%, #f0f9ff 50%, #f0f9ff 75%, #e0f2fe 75%, #e0f2fe 100%);
+    h2 {
+      font-size: 18px;
     }
     
-    &.creative-template {
-      background: linear-gradient(135deg, #f5f3ff 25%, #ede9fe 25%, #ede9fe 50%, #f5f3ff 50%, #f5f3ff 75%, #ede9fe 75%, #ede9fe 100%);
-    }
-    
-    &.minimalist-template {
-      background: linear-gradient(135deg, #f8fafc 25%, #f1f5f9 25%, #f1f5f9 50%, #f8fafc 50%, #f8fafc 75%, #f1f5f9 75%, #f1f5f9 100%);
+    p {
+      font-size: 14px;
     }
   }
   
-  input:focus, textarea:focus {
-    outline: none;
-    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
-    transition: box-shadow 0.2s ease;
+  .cv-section h3 {
+    font-size: 16px;
   }
+}
+
+/* Impression */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  .cv-container, .cv-container * {
+    visibility: visible;
+  }
+  
+  .cv-container {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+
+  .preview-actions {
+    display: none;
+  }
+
+  .preview-header {
+    display: none;
+  }
+}

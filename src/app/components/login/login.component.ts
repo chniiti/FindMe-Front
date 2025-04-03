@@ -57,6 +57,7 @@ export class LoginComponent {
   
             localStorage.setItem("role", role);
             localStorage.setItem("userId", userId.toString());
+            this.router.navigate(['/cv-manuelle']);
   
             console.log(`Login réussi: userId=${userId}, rôle=${role}`);
   
