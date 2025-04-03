@@ -1,0 +1,208 @@
+// mission-page.component.scss
+
+// Layout Classes
+.page-container {
+    display: flex;
+    justify-content: center;
+  }
+  .Container {
+    width: 100%;
+    padding-top: 1.5rem;
+    background-color: #f7fafc ;
+  } 
+  .sidebar {
+    width: 25%;
+    padding: 0 1rem;
+  }
+  
+  .main-content {
+    width: 50%;
+    padding: 1rem;
+    
+  }
+  
+  // Card Styles
+  .card {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 1rem;
+  
+    &-header {
+      color: #2d3748;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+  
+    &-text {
+      color: #4a5568;
+      font-size: 0.875rem;
+    }
+  
+    &-bold {
+      font-weight: 700;
+    }
+  
+    &-blue {
+      background-color: #331b96;
+      color: white;
+      height: 102px;
+    }
+  }
+  
+  // Content Sections
+  .content-section {
+    background-color: #f4f7fe;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  // Button Styles
+  .btn {
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease;
+  
+    &-primary {
+      background-color: #5f44ca;
+      color: white;
+  
+      &:hover {
+        background-color: #7b63d8;
+      }
+    }
+  
+    &-secondary {
+      background-color: #5f44ca;
+      color: white;
+  
+      &:hover {
+        background-color: #7b63d8;
+      }
+    }
+  }
+  
+  // Flex Utilities
+  .flex-center {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .flex-end {
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  // Text Styles
+  .text {
+    &-sm {
+      font-size: 0.875rem;
+    }
+    
+    &-md {
+      font-size: 1rem;
+    }
+    
+    &-lg {
+      font-size: 1.125rem;
+    }
+    
+    &-semibold {
+      font-weight: 600;
+    }
+    
+    &-gray {
+      &-600 {
+        color: #4a5568;
+      }
+      
+      &-700 {
+        color: #4a5568;
+      }
+      
+      &-800 {
+        color: #2d3748;
+      }
+    }
+  }
+  
+  // Postuler Card
+  .postuler-card {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    background-color: white;
+    border-radius: 0.375rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    padding: 1rem;
+    width: 33.333333%;
+    z-index: 50;
+  
+    .file-drop-area {
+      border: 2px dashed #cbd5e0;
+      border-radius: 0.375rem;
+      padding: 2rem;
+      text-align: center;
+      color: #4a5568;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      
+      &.dragging {
+        border-color: #d8dfff;
+      }
+    }
+  }
+  
+  // List Styles
+  .list-disc {
+    list-style-type: disc;
+    list-style-position: inside;
+  }
+  
+  // Image Styles
+  .logo-img {
+    height: 5.25rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  // Hidden Utility
+  .hidden {
+    display: none;
+  }
+  
+  // Margin Utilities
+  .mb {
+    &-2 {
+      margin-bottom: 0.5rem;
+    }
+    
+    &-4 {
+      margin-bottom: 1rem;
+    }
+  }
+  
+  .mr {
+    &-2 {
+      margin-right: 0.5rem;
+    }
+  }
+  .mission-description {
+    background-color: white;
+    padding: 2%;
+    border-radius: 10px; /* Adjust the value to control the roundness */
+  }
+  #coordinate{
+    margin-top: 4%;
+  }

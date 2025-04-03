@@ -33,6 +33,11 @@ import { CometenceProfessionnelPopupComponent } from './components/cometence-pro
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
 import { ModelCv4Component } from './components/model-cv4/model-cv4.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
+import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
+import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
+import { SearchFilterMissionComponent } from './components/search-filter-mission/search-filter-mission.component';
+import { MissionCarteComponent } from './components/mission-carte/mission-carte.component';
+import { MissionDescriptionComponent } from './components/mission-description/mission-description.component';
 
 @NgModule({
   declarations: [
@@ -63,6 +68,9 @@ import { ModelCvComponent } from './components/model-cv/model-cv.component';
     CertifDiplomeComponent,
     ModelCv4Component,
     ModelCvComponent,
+    MissionDetailsComponent,
+    MissionsPageComponent,
+    SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent
   ],
   imports: [
     BrowserModule,
