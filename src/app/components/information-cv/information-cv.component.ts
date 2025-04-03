@@ -3,6 +3,9 @@ import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { Cv } from '../../_model/Cv';
 import { CvService } from '../../services/cv.service';
 import { isPlatformBrowser } from '@angular/common';
+import { jsPDF } from 'jspdf';
+
+
 
 @Component({
   selector: 'app-information-cv',
@@ -240,6 +243,34 @@ export class InformationCvComponent implements OnInit {
     } else {
       this.goToStep(this.activeStep - 1)
     }
+  }
+
+  downloadCV() {
+    // Création du PDF
+    const doc = new jsPDF();
+    
+    // Ajout du contenu du CV (adaptez à votre structure)
+    doc.setFontSize(20);
+    doc.text('CV Professionnel', 105, 20, { align: 'center' });
+    
+    doc.setFontSize(16);
+    doc.text('H.B', 20, 40);
+    doc.text('Développeur Java, JEE', 20, 50);
+    doc.text('3+ ans d\'expérience', 20, 60);
+    
+    // Section Compétences
+    doc.setFontSize(14);
+    doc.text('COMPETENCES TECHNIQUES ET FONCTIONNELLES', 20, 80);
+    doc.text('- Développement: Java, JEE, Spring Boot', 20, 90);
+    // ... ajoutez les autres sections
+
+    // Sauvegarde locale
+    doc.save('mon_cv.pdf');
+  }
+
+  saveToLibrary() {
+    // Implémentez la logique de sauvegarde ici
+    console.log('CV sauvegardé dans la bibliothèque');
   }
 
 }

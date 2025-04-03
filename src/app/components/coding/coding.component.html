@@ -1,0 +1,73 @@
+<div class="quiz-container">
+    <!-- En-tête -->
+    <div class="quiz-header">
+      <div class="progress">
+        Question {{currentQuestion.id}} / {{currentQuestion.total}}
+      </div>
+      <div class="timer" [class.warning]="timer <= 30">
+        ⏱️ {{formatTime(timer)}}
+      </div>
+    </div>
+  
+    <!-- Titre de la catégorie -->
+    <div class="category-title">
+      {{currentQuestion.title}}
+    </div>
+  
+    <!-- Contenu de la question -->
+    <div class="question-content">
+      <pre>{{currentQuestion.content}}</pre>
+    </div>
+  
+    <!-- Énoncé du problème -->
+    <div class="problem-statement">
+      {{currentQuestion.problem}}
+      <div class="hint">Sélectionner toutes les bonnes réponses.</div>
+    </div>
+  
+    <!-- Options de réponse -->
+    <div class="options-container">
+      <div *ngFor="let option of currentQuestion.options; let i = index" 
+           class="option" 
+           [class.selected]="selectedAnswers[i]"
+           [class.disabled]="answerSubmitted"
+           [class.correct-answer]="answerSubmitted && option.correct"
+           [class.wrong-answer]="answerSubmitted && !option.correct && selectedAnswers[i]"
+           (click)="toggleAnswer(i)">
+        <div class="checkbox">
+          <div class="checkmark" *ngIf="selectedAnswers[i]">✓</div>
+        </div>
+        <div class="option-text">{{option.text}}</div>
+        <div *ngIf="answerSubmitted && option.correct" class="correct-icon">✓</div>
+      </div>
+    </div>
+  
+    <!-- Boutons d'action -->
+    <div class="action-buttons">
+      <button *ngIf="currentQuestionIndex > 0" class="nav-btn prev-btn" (click)="prevQuestion()">
+        ← Question précédente
+      </button>
+      
+      <button *ngIf="!answerSubmitted" class="submit-btn" 
+              (click)="submitAnswer()" 
+              [disabled]="isSubmitDisabled()">
+        Valider
+      </button>
+      
+      <button *ngIf="answerSubmitted && !isLastQuestion()" class="nav-btn next-btn" (click)="nextQuestion()">
+        Question suivante →
+      </button>
+      
+      <button *ngIf="answerSubmitted && isLastQuestion()" class="submit-btn final-btn">
+        Voir les résultats
+      </button>
+    </div>
+  
+    <!-- Feedback -->
+    <div *ngIf="showResult" class="feedback" [ngClass]="{'correct': isCorrect, 'incorrect': !isCorrect}">
+      {{isCorrect ? '✓ Correct !' : '✗ Incorrect'}}
+      <div class="explanation" *ngIf="!isCorrect">
+        Les réponses correctes sont marquées en vert.
+      </div>
+    </div>
+  </div>

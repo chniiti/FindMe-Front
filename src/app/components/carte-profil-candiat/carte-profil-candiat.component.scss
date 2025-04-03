@@ -1,0 +1,165 @@
+.cards-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centrer les cartes */
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    height: 100vh; /* Prendre toute la hauteur de la fenêtre */
+    box-sizing: border-box; /* Inclure le padding dans les dimensions */
+  }
+  .cards-wrapper .personnel-information .section-header{
+    border-bottom: 1px solid #bdbcbc;
+  }
+
+  
+  .card-container {
+    width: 800px; /* Largeur fixe pour les cartes */
+    margin: 0 auto; /* Centrage horizontal */
+  }
+  
+  .card {
+    padding: 20px;
+    background-color: #f7f7f7; /* Background color */
+    border: 2px solid #ddd; /* Border */
+    border-radius: 10px; /* Rounded corners */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Shadow */
+    display: grid;
+    grid-template-columns: 1fr auto; /* Aligner le contenu et le bouton */
+    grid-template-rows: auto 1fr;
+  }
+  
+  .card-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 10px; /* Keep padding for spacing */
+    grid-column: 1 / -1; /* S'étend sur toute la largeur */
+  }
+  
+  .profile-picture {
+    position: relative;
+    margin-right: 20px;
+  }
+  
+  .add-picture {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+  }
+  
+  .camera-button {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: #fff;
+    padding: 5px;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+  
+  .title-section {
+    flex-grow: 1;
+    display: grid; /* Utiliser grid pour aligner */
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+  
+  .title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333; /* Text color */
+  }
+  
+  .edit-title {
+    justify-self: end; /* Aligner à droite */
+    color: #666; /* Icon color */
+    align-self: center; /* Aligner verticalement */
+  }
+  
+  .title-input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  .save-button {
+    background-color: #3498db; /* Button color */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  
+  .save-button:hover {
+    background-color: #2ecc71; /* Hover color */
+  }
+  
+  .card-body {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    grid-column: 1 / -1; /* S'étend sur toute la largeur */
+    
+  }
+  
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    /*border-bottom: 1px solid #ddd; */
+  }
+  
+  .edit-button {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #666; /* Icon color */
+    justify-self: end; /* Aligner à droite */
+  }
+  
+  .form-group {
+    margin-top: 20px;
+  }
+  
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  
+  .info-group {
+    margin-top: 20px;
+  }
+  
+  .info-label {
+    color: #707377; /* Gray-700 color */
+  }
+  
+  .text-blue-500 {
+    color: #3498db; /* Link color */
+  }
+  
+  .text-blue-500:hover {
+    text-decoration: underline;
+  }
+  
+  .section-spacer {
+    margin-bottom: 40px; /* Add spacing between sections */
+  }
+  
+
+  
+  
+  

@@ -1,0 +1,362 @@
+/* ============================================= */
+/* STRUCTURE DE BASE */
+/* ============================================= */
+.cv-container {
+    font-family: Arial, sans-serif;
+    max-width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  
+  .a4-page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    position: relative;
+    padding-bottom: 20px;
+    page-break-after: always;
+    
+    &:last-child {
+      page-break-after: auto;
+    }
+  }
+  
+  /* ============================================= */
+  /* EN-TÊTE COMMUN */
+  /* ============================================= */
+  .page-header {
+    width: 100%;
+    padding: 40px 0 20px;
+    text-align: center;
+    
+    .header-image {
+      width: 65%;
+      max-width: 500px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+  }
+  
+  .cv-content {
+    padding: 0 30px;
+  }
+  
+  /* ============================================= */
+  /* TEMPLATE DEVELOPPEUR */
+  /* ============================================= */
+
+.dev-template {
+    .page-header {
+        text-align: center; /* Centre le contenu */
+        display: flex; /* Active flexbox */
+        justify-content: center; /* Centre horizontalement */
+        align-items: center; /* Centre verticalement si nécessaire */
+        flex-direction: column; /* Aligne les éléments en colonne */
+        
+        .header-image {
+          display: block;
+          margin: 0 auto 10px auto; 
+          max-width: 90%; 
+          width: 100%; 
+        }
+      }
+  
+    .cv-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 0 20px;
+  
+      h1 {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #333;
+        background-color: white;
+        padding: 12px;
+        border-radius: 5px;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 10px;
+      }
+  
+      h2 {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #666;
+        margin: 0 0 8px;
+      }
+  
+      p {
+        font-size: 1.1rem;
+        color: #666;
+        margin: 0;
+      }
+    }
+  
+    .cv-section {
+      margin-bottom: 35px;
+  
+      h3 {
+        background-color: #074e9b; /* Gris clair */
+        color: rgb(224, 221, 221);
+        margin-bottom: 10px;
+        margin-top: 40px;
+        font-weight: bold;
+        font-size: larger;
+        padding-left: 15px;
+      }
+  
+      .section-content {
+        .competence-group,
+        .education,
+        .language,
+        .exp-header,
+        .project-details,
+        .description,
+        .environment {
+          display: flex;
+          align-items: center;
+          margin-bottom: 8px;
+  
+          h4 {
+            color: #000000;
+            font-weight: bold;
+            margin: 0;
+            padding-right: 0; /* Ajusté */
+            padding-left: 20px;
+            
+            &::before {
+              content: "• ";
+              color: #000000;
+            }
+          }
+  
+          .colon {
+            padding: 0 5px; /* Ajusté */
+            font-weight: bold;
+          }
+  
+          p {
+            color: #000000;
+            margin: 0;
+          }
+        }
+      
+  
+        .education,
+        .language {
+          padding-left: 0px;
+        }
+  
+        .experience {
+          .exp-header {
+            padding-left: 0px;
+        }
+  
+          .project-details,
+          .description,
+          .environment {
+            margin-left: 10px;
+          }
+        }
+      }
+    }
+  }
+  
+  /* ============================================= */
+  /* TEMPLATE DEVOPS */
+  /* ============================================= */
+  .devops-template {
+    .page-header {
+      text-align: left; 
+      padding-left: 40px; 
+      
+  
+      .header-image {
+        margin: 0 auto 0 0; /* Décale l'image à gauche (top right bottom left) */
+        max-width: 450px;
+        width: 40%; /* Réduit un peu la largeur */
+        margin-bottom: 10px;
+      }
+    }
+  
+    .cv-header {
+      h1 {
+        background-color: #d8d8d8; 
+        color: rgb(189, 142, 23);
+        margin-bottom: 20px;
+        font-weight: bold;
+        font-size: larger;
+        padding-left: 15px;
+      }
+  
+      h2 {
+        color: #000000; /* Bleu marine */
+        text-align: center;
+        font-size: larger;
+        font-weight: bold;
+      }
+  
+      p {
+        color: #000000; /* Bleu marine */
+        text-align: center;
+        font-size: larger;
+        font-weight: bold;
+      }
+    }
+  
+    .cv-section {
+      h3 {
+        background-color: #d8d8d8; /* Gris clair */
+        color: rgb(189, 142, 23);
+        margin-bottom: 10px;
+        margin-top: 40px;
+        font-weight: bold;
+        font-size: larger;
+        padding-left: 15px;
+
+      }
+  
+      .section-content {
+        .education {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+          
+            h4.year {
+              color: rgb(199, 122, 6);
+              font-weight: bold;
+              margin: 0;
+          
+              &::before {
+                color: rgb(189, 142, 23);
+                content: "▹ ";
+                padding-left: 5px;
+              }
+            }
+          
+            .colon {
+              margin: 0 5px;
+            }
+          
+            p.diploma {
+              color: #000000;
+              margin: 0;
+              padding-right: 30px;
+            }
+          }
+
+        .language {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px; // Replaces the p's margin-bottom
+            
+            h4.name {
+              color: rgb(0, 0, 0);
+              font-weight: bold;
+              margin: 0; // Reset margin for flex alignment
+          
+              &::before {
+                color: rgb(0, 0, 0);
+                content: "• ";
+                padding-left: 10px;
+
+              }
+            }
+            
+            .colon {
+              margin: 0 5px; // Space around the colon
+            }
+            
+            p.level {
+              color: #000000;
+              margin: 0; // Reset margin for flex alignment
+              padding-left: 0; // Remove the large padding
+              padding-right: 30px;
+            }
+          }
+
+
+  
+        h4 {
+          color: rgb(199, 122, 6); /* Gris clair */
+          font-weight: bold;
+
+          &::before {
+            color: rgb(189, 142, 23); /* Gris clair */
+            content: "▹ ";
+            padding-left: 5px;
+          }
+        }
+  
+        p {
+          color: #000000; /* Bleu marine */
+          margin-bottom: 10px;
+          padding-left: 40px;
+          padding-right: 30px;
+        }
+      }
+    }
+  }
+  
+  /* ============================================= */
+  /* RESPONSIVE */
+  /* ============================================= */
+  @media (max-width: 768px) {
+    .a4-page {
+      width: 100%;
+      min-height: auto;
+      box-shadow: none;
+    }
+  
+    .page-header .header-image {
+      width: 80%;
+      margin: 10px auto;
+    }
+  
+    .dev-template, .devops-template {
+      .cv-section .section-content {
+        p, .institution, h4 {
+          margin-left: 20px;
+          margin-right: 20px;
+        }
+      }
+    }
+  }
+  
+  /* ============================================= */
+  /* IMPRESSION */
+  /* ============================================= */
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    
+    .cv-container, .cv-container * {
+      visibility: visible;
+    }
+    
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+  
+    .page-header {
+      padding: 30px 0;
+      
+      .header-image {
+        width: 60%;
+        max-height: 100px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+      }
+    }
+  }

@@ -1,215 +1,216 @@
-<div class="container mx-auto px-4 py-8">
-  <!-- Template Selection View -->
-  <div *ngIf="!showTemplateForm" class="template-selection">
-    <h1 class="text-3xl font-bold text-center mb-8 text-gray-800">Choose Your CV Template</h1>
-    <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
-      Select a template that best represents your professional style. You'll be able to customize it with your information.
-    </p>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div 
-        *ngFor="let template of templates" 
-        (click)="selectTemplate(template)"
-        [class.selected]="template.selected"
-        class="template-card border-2 border-transparent rounded-lg overflow-hidden transition-all duration-300 cursor-pointer hover:shadow-lg"
-      >
-        <div class="h-48 bg-gray-100 flex items-center justify-center">
-          <div [class]="'template-preview w-3/4 h-3/4 flex items-center justify-center bg-white shadow-inner rounded ' + template.thumbnail">
-            <span class="text-gray-400 font-medium">{{ template.name }} Preview</span>
+<div class="cv-container">
+    <!-- Étape 1: Sélection du template -->
+    <div *ngIf="currentStep === 'selection'" class="selection-view">
+      <h1>Choisissez votre modèle de CV</h1>
+      <p>Sélectionnez un modèle qui correspond à votre profil professionnel.</p>
+  
+      <div class="templates-grid">
+        <div *ngFor="let template of templates" 
+             class="template-card" 
+             [class.selected]="template.selected"
+             (click)="selectTemplate(template)">
+          <div class="template-preview">
+            <div *ngIf="template.thumbnail === 'developpeur'" class="dev-preview">
+              <div class="preview-header">
+                <h3>Développeur Full Stack</h3>
+                <p>{{getFullName()}}</p>
+              </div>
+              <div class="preview-skills">
+                <span *ngFor="let skill of cvDataDev.competences.developpement.slice(0, 4)">{{skill}}</span>
+              </div>
+            </div>
+            
+            <div *ngIf="template.thumbnail === 'devops'" class="devops-preview">
+              <div class="preview-header">
+                <h3>Admin DevOps</h3>
+                <p>{{getFullName()}}</p>
+              </div>
+              <div class="preview-skills">
+                <span *ngFor="let tool of cvDataDevOps.competences.devops.slice(0, 4)">{{tool}}</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="p-4">
-          <h3 class="font-bold text-lg text-gray-800">{{ template.name }}</h3>
-          <p class="text-gray-600 text-sm mt-1">{{ template.description }}</p>
-          <div class="mt-3 flex justify-between items-center">
-            <span class="text-xs text-gray-500">Template #{{ template.id }}</span>
-            <button 
-              [class.bg-blue-500]="template.selected"
-              [class.text-white]="template.selected"
-              [class.bg-gray-200]="!template.selected"
-              [class.text-gray-700]="!template.selected"
-              class="px-3 py-1 rounded text-sm font-medium"
-            >
-              {{ template.selected ? 'Selected' : 'Select' }}
-            </button>
+          
+          <div class="template-info">
+            <h3>{{template.name}}</h3>
+            <p>{{template.description}}</p>
+            <div class="template-footer">
+              <span>Modèle {{template.id}}</span>
+              <button>Voir le modèle</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
+  
+    <!-- Étape 2: Prévisualisation -->
+    <div *ngIf="currentStep === 'preview'" class="preview-view">
+      <div class="preview-header">
+        <h2>Prévisualisation du CV</h2>
+        <button class="back-button" (click)="prevStep()">
+          < Retour aux modèles
+        </button>
+      </div>
+  
+      <div class="a4-page">
+        <div class="page-header">
+          <img [src]="headerImageUrl" alt="En-tête DPC" class="header-image">
+        </div>
+        
+        <!-- Template Développeur -->
+        <div *ngIf="selectedTemplate?.thumbnail === 'developpeur'" class="dev-template">
+          <div class="cv-content">
+            <div class="cv-header">
+              <h1>{{getFullName()}}</h1>
+              <h2>{{getCurrentData().title}}</h2>
+              <p>{{getCurrentData().experienceYears}}+ ans d'expérience</p>
+            </div>
+  
+            <div class="cv-section">
+              <h3>COMPETENCES TECHNIQUES ET FONCTIONNELLES</h3>
+              <div class="section-content">
+                <h4>Développement :</h4>
+                <p>{{getCurrentData().competences.developpement.join(', ')}}</p>
+                
+                <h4>Programmation DB :</h4>
+                <p>{{getCurrentData().competences.bdd.join(', ')}}</p>
+                
+                <h4>Intégration :</h4>
+                <p>{{getCurrentData().competences.integration.join(', ')}}</p>
+                
+                <h4>Méthodologies :</h4>
+                <p>{{getCurrentData().competences.methodes.join(', ')}}</p>
+                
+                <h4>Outils :</h4>
+                <p>{{getCurrentData().competences.outils.join(', ')}}</p>
+              </div>
+            </div>
+  
+            <div class="cv-section">
+              <h3>FORMATION & CERTIFICATIONS</h3>
+              <div class="section-content">
+                <div *ngFor="let edu of getCurrentData().educations" class="education">
+                  <div class="diploma-row">
+                    <h4 class="diploma">{{edu.diploma}}</h4>
+                    <span class="year">{{edu.year}}</span>
+                  </div>
+                  <p class="institution">{{edu.institution}}</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="cv-section">
+              <h3>LANGUES</h3>
+              <div class="section-content">
+                <div *ngFor="let lang of getCurrentData().languages" class="language">
+                  <h4>{{lang.name}} :</h4>
+                  <p>{{lang.level}}</p>
+                </div>
+              </div>
+            </div>
 
-    <div class="mt-12 text-center">
-      <button 
-        (click)="proceedWithTemplate()"
-        [disabled]="!selectedTemplate"
-        [class.bg-blue-500]="selectedTemplate"
-        [class.cursor-pointer]="selectedTemplate"
-        [class.bg-gray-300]="!selectedTemplate"
-        [class.cursor-not-allowed]="!selectedTemplate"
-        class="px-8 py-3 rounded-lg text-white font-medium text-lg transition-colors duration-300"
-      >
-        Use This Template
-      </button>
+            <div class="cv-section">
+              <h3>CARRIÈRE PROFESSIONNELLE</h3>
+              <div class="section-content">
+                <div class="experience">
+                  <!-- Ligne du poste et de la date -->
+                  <div class="exp-header">
+                    <h4 class="position">{{getCurrentData().experiences[0].position}} | {{getCurrentData().experiences[0].company}}</h4>
+                    <span class="period">{{getCurrentData().experiences[0].period}}</span>
+                  </div>
+            
+                  <!-- Client et projet -->
+                  <div class="project-details">
+                    <p><strong>Client :</strong> {{getCurrentData().experiences[0].company}}</p>
+                    <p><strong>Projet :</strong> CVThèque</p>
+                  </div>
+            
+                  <!-- Description -->
+                  <p class="description">
+                    <strong>Description :</strong> {{getCurrentData().experiences[0].description}}
+                  </p>
+            
+                  <!-- Environnement -->
+                  <p class="environment">
+                    <strong>Environnement :</strong> Angular 13, Spring Boot 2.7, Spring Security, API REST, Spring Cloud,
+                    Micro-Services, Hibernate, Maven, MySQL, Bootstrap 4, GitLab, SCRUM, Swagger, IntelliJ IDEA.
+                  </p>
+                </div>
+              </div>
+            </div>
+            
+            
+            
+  
+          </div>
+        </div>
+  
+        <!-- Template DevOps -->
+        <div *ngIf="selectedTemplate?.thumbnail === 'devops'" class="devops-template">
+          <div class="cv-content">
+            <div class="cv-header">
+              <h1>{{getFullName()}}</h1>
+              <h2>{{getCurrentData().title}}</h2>
+              <p>{{getCurrentData().experienceYears}} ans d'expérience</p>
+            </div>
+  
+            <div class="cv-section">
+              <h3>COMPETENCES TECHNIQUES</h3>
+              <div class="section-content">
+                <h4>Systèmes d'exploitation :</h4>
+                <p>{{getCurrentData().competences.systemes.join(', ')}}</p>
+                
+                <h4>Réseau et sécurité :</h4>
+                <p>{{getCurrentData().competences.reseau.join(', ')}}</p>
+                
+                <h4>Administration systèmes et réseaux :</h4>
+                <p>{{getCurrentData().competences.administration.join(', ')}}</p>
+                
+                <h4>Base de données :</h4>
+                <p>{{getCurrentData().competences.bdd.join(', ')}}</p>
+                
+                <h4>Virtualisation:</h4>
+                <p>{{getCurrentData().competences.virtualisation.join(', ')}}</p>
+                
+                <h4>Services Linux :</h4>
+                <p>{{getCurrentData().competences.services.join(', ')}}</p>
+                
+                <h4>DevOps:</h4>
+                <p>{{getCurrentData().competences.devops.join(', ')}}</p>
+                
+                <h4>Programmation et Scripting :</h4>
+                <p>{{getCurrentData().competences.scripting.join(', ')}}</p>
+                
+                <h4>Outils de surveillance :</h4>
+                <p>{{getCurrentData().competences.monitoring.join(', ')}}</p>
+              </div>
+            </div>
+  
+            <div class="cv-section">
+              <h3>FORMATION ACADEMIQUE & CERTIFICATIONS</h3>
+              <div class="section-content">
+                <div *ngFor="let edu of getCurrentData().educations" class="education">
+                  <p class="year">{{edu.year}} :</p>
+                  <p class="diploma">{{edu.diploma}}</p>
+                </div>
+              </div>
+            </div>
+  
+            <div class="cv-section">
+              <h3>LANGUES</h3>
+              <div class="section-content">
+                <div *ngFor="let lang of getCurrentData().languages" class="language">
+                  <p>{{lang.name}} : {{lang.level}}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="preview-actions">
+        <button class="back-button" (click)="prevStep()">Retour</button>
+        <button class="generate-button" (click)="generateCV()">Générer le CV</button>
+      </div>
     </div>
   </div>
-
-  <!-- Template Form View -->
-  <div *ngIf="showTemplateForm && selectedTemplate" class="template-form">
-    <div class="flex justify-between items-center mb-8">
-      <h2 class="text-2xl font-bold text-gray-800">Fill in Your CV Details</h2>
-      <button 
-        (click)="goBackToSelection()"
-        class="flex items-center text-blue-500 hover:text-blue-700"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-          <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
-        </svg>
-        Back to Templates
-      </button>
-    </div>
-
-    <div class="flex flex-col lg:flex-row gap-8">
-      <!-- Template Preview -->
-      <div class="lg:w-1/3">
-        <div class="sticky top-4">
-          <div class="bg-white shadow-lg rounded-lg overflow-hidden">
-            <div class="h-64 bg-gray-100 flex items-center justify-center">
-              <div [class]="'template-preview w-3/4 h-3/4 flex items-center justify-center bg-white shadow-inner rounded ' + selectedTemplate.thumbnail">
-                <span class="text-gray-400 font-medium">{{ selectedTemplate.name }} Preview</span>
-              </div>
-            </div>
-            <div class="p-4">
-              <h3 class="font-bold text-lg text-gray-800">{{ selectedTemplate.name }} Template</h3>
-              <p class="text-gray-600 text-sm mt-1">{{ selectedTemplate.description }}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Form Fields -->
-      <div class="lg:w-2/3">
-        <form (ngSubmit)="generateCV()">
-          <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <h3 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">Personal Information</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-gray-700 text-sm font-medium mb-1">Full Name</label>
-                <input type="text" [(ngModel)]="formData.personalInfo.fullName" name="fullName" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-              <div>
-                <label class="block text-gray-700 text-sm font-medium mb-1">Profession</label>
-                <input type="text" [(ngModel)]="formData.personalInfo.profession" name="profession" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-              <div>
-                <label class="block text-gray-700 text-sm font-medium mb-1">Email</label>
-                <input type="email" [(ngModel)]="formData.personalInfo.email" name="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-              <div>
-                <label class="block text-gray-700 text-sm font-medium mb-1">Phone</label>
-                <input type="tel" [(ngModel)]="formData.personalInfo.phone" name="phone" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-              <div class="md:col-span-2">
-                <label class="block text-gray-700 text-sm font-medium mb-1">Address</label>
-                <textarea [(ngModel)]="formData.personalInfo.address" name="address" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <h3 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">Professional Summary</h3>
-            <textarea [(ngModel)]="formData.professionalSummary" name="professionalSummary" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 h-32"></textarea>
-          </div>
-
-          <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <div class="flex justify-between items-center mb-4">
-              <h3 class="text-xl font-semibold text-gray-800">Work Experience</h3>
-              <button type="button" (click)="addWorkExperience()" class="text-blue-500 hover:text-blue-700 text-sm font-medium">+ Add Experience</button>
-            </div>
-            <div class="space-y-4">
-              <div *ngFor="let exp of formData.workExperience; let i = index" class="border border-gray-200 rounded-md p-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">Job Title</label>
-                    <input type="text" [(ngModel)]="exp.jobTitle" [name]="'jobTitle'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">Company</label>
-                    <input type="text" [(ngModel)]="exp.company" [name]="'company'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">Start Date</label>
-                    <input type="date" [(ngModel)]="exp.startDate" [name]="'startDate'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">End Date</label>
-                    <input type="date" [(ngModel)]="exp.endDate" [name]="'endDate'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-gray-700 text-sm font-medium mb-1">Description</label>
-                  <textarea [(ngModel)]="exp.description" [name]="'description'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 h-24"></textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <div class="flex justify-between items-center mb-4">
-              <h3 class="text-xl font-semibold text-gray-800">Education</h3>
-              <button type="button" (click)="addEducation()" class="text-blue-500 hover:text-blue-700 text-sm font-medium">+ Add Education</button>
-            </div>
-            <div class="space-y-4">
-              <div *ngFor="let edu of formData.education; let i = index" class="border border-gray-200 rounded-md p-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">Degree</label>
-                    <input type="text" [(ngModel)]="edu.degree" [name]="'degree'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">Institution</label>
-                    <input type="text" [(ngModel)]="edu.institution" [name]="'institution'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">Start Date</label>
-                    <input type="date" [(ngModel)]="edu.startDate" [name]="'eduStartDate'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                  <div>
-                    <label class="block text-gray-700 text-sm font-medium mb-1">End Date</label>
-                    <input type="date" [(ngModel)]="edu.endDate" [name]="'eduEndDate'+i" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-            <h3 class="text-xl font-semibold mb-4 text-gray-800 border-b pb-2">Skills</h3>
-            <div class="flex flex-wrap gap-2 mb-4">
-              <span *ngFor="let skill of formData.skills; let i = index" class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm flex items-center">
-                {{ skill }}
-                <button type="button" (click)="removeSkill(i)" class="ml-1 text-blue-500 hover:text-blue-700">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
-                  </svg>
-                </button>
-              </span>
-            </div>
-            <div class="flex">
-              <input #skillInput type="text" placeholder="Add a skill" class="flex-grow px-3 py-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <button type="button" (click)="addSkill(skillInput.value); skillInput.value = ''" class="bg-blue-500 text-white px-4 py-2 rounded-r-md hover:bg-blue-600">Add</button>
-            </div>
-          </div>
-
-          <div class="mt-8 flex justify-end">
-            <button type="submit" class="bg-blue-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-600 transition-colors duration-300">
-              Generate CV
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
