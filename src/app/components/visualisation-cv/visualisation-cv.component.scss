@@ -51,15 +51,19 @@
 
 .dev-template {
     .page-header {
-      text-align: left;
-      
-      .header-image {
-        margin: 0 auto 0 0;
-        max-width: 450px;
-        width: 80%;
-        margin-bottom: 10px;
+        text-align: center; /* Centre le contenu */
+        display: flex; /* Active flexbox */
+        justify-content: center; /* Centre horizontalement */
+        align-items: center; /* Centre verticalement si nécessaire */
+        flex-direction: column; /* Aligne les éléments en colonne */
+        
+        .header-image {
+          display: block;
+          margin: 0 auto 10px auto; 
+          max-width: 90%; 
+          width: 100%; 
+        }
       }
-    }
   
     .cv-header {
       text-align: center;

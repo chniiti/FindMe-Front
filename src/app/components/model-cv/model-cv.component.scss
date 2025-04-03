@@ -307,16 +307,16 @@
   }
   
   .generate-button {
-    background: #8274a5;
+    background: linear-gradient(to right, #5d4c61, #c2c2c2bd); /* Dégradé de violet à gris */
     border: none;
-    color: white;
+    color: rgb(0, 0, 0);
     display: block; /* Assure que l'élément est en display block */
     width: 200px; /* Définissez une largeur */
     margin-left: auto;
     margin-right: auto;
-    
+  
     &:hover {
-      background: grey;
+      background: linear-gradient(to right, #5c1a8a, rgb(165, 165, 165)); /* Dégradé sur hover */
     }
   }
 }

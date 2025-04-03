@@ -19,7 +19,7 @@ export class VisualisationCvComponent {
       title: 'Développeur Java, JEE',
       experienceYears: 3,
       competences: {
-        developpement: ['Java', 'JEE', 'HTML', 'CSS', 'Typescript', 'Spring boot', 'Spring Security', 'API REST', 'SOAP'],
+        developpement: ['Java', 'JEE', 'HTML', 'CSS', 'Typescript', 'Spring boot', 'Spring Security', 'API REST'],
         bdd: ['MySQL', 'PostgreSQL'],
         integration: ['GIT', 'GITLAB', 'GITHUB'],
         methodes: ['Agile', 'Scrum'],
