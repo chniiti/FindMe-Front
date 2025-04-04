@@ -26,7 +26,6 @@ import { roleGuard } from './guards/role.guard';
 import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
 import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
-import { ModelCv4Component } from './components/model-cv4/model-cv4.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
 import { CodingComponent } from './components/coding/coding.component';
 import { CarteProfilCandiatComponent } from './components/carte-profil-candiat/carte-profil-candiat.component';
@@ -57,11 +56,8 @@ const routes: Routes = [
   { path: 'profil-page', component: ProfilPageComponent},
 
   {path: 'certif-diplome', component: CertifDiplomeComponent},
-  {path: 'model-cv4', component: ModelCv4Component},
-  {path: 'model-cv', component: ModelCvComponent},
   { path: 'certif+diplome', component: CertifDiplomeComponent},
   { path: 'coding', component: CodingComponent},
-  { path: 'model-cv4', component: ModelCv4Component},
   { path: 'model-cv', component: ModelCvComponent},
   { path: 'carte-profil-candidat', component: CarteProfilCandiatComponent},
   { path: 'listDocument', component: ListDocumentComponent},

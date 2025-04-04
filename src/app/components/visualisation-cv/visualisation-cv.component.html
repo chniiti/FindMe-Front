@@ -26,7 +26,6 @@
             <div class="section-content">
               <div class="competence-group">
                 <h4 class="name">Développement :</h4>
-                <span class="colon"></span>
                 <p class="items">{{getCurrentData().competences.developpement.join(', ')}}</p>
               </div>
               
@@ -120,95 +119,136 @@
   
     <!-- Template DevOps -->
     <div *ngIf="selectedTemplate?.thumbnail === 'devops'" class="devops-template">
-        
-        <div class="page-header">
-            <img src="assets/images/Modele-cv/DPC-2-GOLD.PNG" 
-                 alt="En-tête Développeur" 
-                 class="header-image">
-          </div>
-
+      <div class="page-header">
+        <img src="assets/images/Modele-cv/DPC-2-GOLD.PNG" 
+             alt="En-tête DevOps" 
+             class="header-image">
+      </div>
+    
       <div class="cv-content">
-        <!-- En-tête CV -->
+        <!-- Header Section -->
         <div class="cv-header">
           <h1>{{getFullName()}}</h1>
-          <h2>{{getCurrentData().title}}</h2>
-          <p>{{getCurrentData().experienceYears}} ans d'expérience</p>
+          <h2>{{getCurrentData()?.title}}</h2>
+          <div class="contact-info">
+            <p *ngIf="getCurrentData()?.user?.address">{{getCurrentData()?.user?.address}}</p>
+            <p *ngIf="getCurrentData()?.user?.phone">{{getCurrentData()?.user?.phone}}</p>
+            <p *ngIf="getCurrentData()?.user?.email">{{getCurrentData()?.user?.email}}</p>
+          </div>
         </div>
-  
-        <!-- Section Compétences -->
-        <div class="cv-section">
-          <h3>COMPETENCES TECHNIQUES</h3>
+    
+        <!-- Profile Section -->
+        <!-- <div class="cv-section" *ngIf="getCurrentData()?.profil">
+          <h3>PROFIL</h3>
           <div class="section-content">
-            <div class="competence-group">
-              <h4>Systèmes d'exploitation :</h4>
-              <p>{{getCurrentData().competences.systemes.join(', ')}}</p>
+            <p class="profile-text" [innerHTML]="formatTextWithLineBreaks(getCurrentData().profil)"></p>
+          </div>
+        </div> -->
+            <!-- Education Section -->
+            <div class="cv-section" *ngIf="getCurrentData()?.educations?.length > 0">
+              <h3>Formations Académiques</h3>
+              <div class="section-content">
+                <div *ngFor="let edu of getCurrentData().educations" class="education">
+                  <h6 class="diploma"> <span class="year">{{edu.year}}</span></h6>
+                  <p class="institution">{{edu.institution}}{{" "}}{{edu.diploma}}</p>
+                </div>
+              </div>
             </div>
             
-            <div class="competence-group">
-              <h4>Réseau et sécurité :</h4>
-              <p>{{getCurrentData().competences.reseau.join(', ')}}</p>
+        <!-- Technical Skills Section -->
+        <div class="cv-section" *ngIf="getCurrentData()?.competences">
+          <h3>COMPÉTENCES TECHNIQUES</h3>
+          <div class="section-content">
+            <div class="competence-group" *ngIf="getCurrentData().competences.programmation?.length > 0">
+              <h4>Langages de programmation :</h4>
+              <p>{{getCurrentData().competences.programmation?.join(', ')}}</p>
             </div>
             
-            <div class="competence-group">
-              <h4>Administration systèmes et réseaux :</h4>
-              <p>{{getCurrentData().competences.administration.join(', ')}}</p>
+            <div class="competence-group" *ngIf="getCurrentData().competences.frameworks?.length > 0">
+              <h4>Frameworks :</h4>
+              <p>{{getCurrentData().competences.frameworks?.join(', ')}}</p>
             </div>
             
-            <div class="competence-group">
-              <h4>Base de données :</h4>
-              <p>{{getCurrentData().competences.bdd.join(', ')}}</p>
+            <div class="competence-group" *ngIf="getCurrentData().competences.outils?.length > 0">
+              <h4>Outils :</h4>
+              <p>{{getCurrentData().competences.outils?.join(', ')}}</p>
             </div>
             
-            <div class="competence-group">
-              <h4>Virtualisation:</h4>
-              <p>{{getCurrentData().competences.virtualisation.join(', ')}}</p>
+            <div class="competence-group" *ngIf="getCurrentData().competences.base_donnees?.length > 0">
+              <h4>Bases de données :</h4>
+              <p>{{getCurrentData().competences.base_donnees?.join(', ')}}</p>
             </div>
             
-            <div class="competence-group">
-              <h4>Services Linux :</h4>
-              <p>{{getCurrentData().competences.services.join(', ')}}</p>
+            <!-- Add other competence groups here -->
+            <div class="competence-group" *ngIf="getCurrentData().competences.langages_balisage?.length > 0">
+              <h4>Langages de balisage :</h4>
+              <p>{{getCurrentData().competences.langages_balisage?.join(', ')}}</p>
             </div>
             
-            <div class="competence-group">
-              <h4>DevOps:</h4>
-              <p>{{getCurrentData().competences.devops.join(', ')}}</p>
+            <div class="competence-group" *ngIf="getCurrentData().competences.bibliotheques?.length > 0">
+              <h4>Bibliothèques :</h4>
+              <p>{{getCurrentData().competences.bibliotheques?.join(', ')}}</p>
             </div>
             
-            <div class="competence-group">
-              <h4>Programmation et Scripting :</h4>
-              <p>{{getCurrentData().competences.scripting.join(', ')}}</p>
-            </div>
-            
-            <div class="competence-group">
-              <h4>Outils de surveillance :</h4>
-              <p>{{getCurrentData().competences.monitoring.join(', ')}}</p>
+            <div class="competence-group" *ngIf="getCurrentData().competences.api?.length > 0">
+              <h4>APIs :</h4>
+              <p>{{getCurrentData().competences.api?.join(', ')}}</p>
             </div>
           </div>
         </div>
-  
-        <!-- Section Formation -->
-        <div class="cv-section">
-          <h3>FORMATION ACADEMIQUE & CERTIFICATIONS</h3>
+    
+        <!-- Experience Section -->
+        <div class="cv-section" *ngIf="getCurrentData()?.experiences?.length > 0">
+          <h3>EXPÉRIENCE PROFESSIONNELLE</h3>
           <div class="section-content">
-            <div *ngFor="let edu of getCurrentData().educations" class="education">
-              <h4 class="year">{{edu.year}} :</h4>
-              <span class="colon"></span>
-              <p class="diploma">{{edu.diploma}}</p>
+              <div *ngFor="let exp of getCurrentData().experiences" class="experience">
+                  <div class="exp-header">
+                      <span class="period">{{exp.period}}</span>
+                      <h4 class="position">{{exp.position}}</h4>
+                      <h5 class="company">{{exp.company}}</h5>
+                  </div>
+                  <p class="description" [innerHTML]="formatTextWithLineBreaks(exp.description?.join('<br>'))"></p>
+              </div>
+          </div>
+      </div>
+      
+    
+        <!-- Projects Section -->
+        <div class="cv-section" *ngIf="getCurrentData()?.projets?.length > 0">
+          <h3>PROJETS</h3>
+          <div class="section-content">
+            <div *ngFor="let project of getCurrentData().projets" class="project">
+              <h4 class="project-name">{{project.name}}</h4>
+              <p class="project-description" [innerHTML]="formatTextWithLineBreaks(project.description)"></p>
             </div>
           </div>
         </div>
-  
-        <!-- Section Langues -->
-        <div class="cv-section">
+        
+        <!-- Languages Section -->
+        <div class="cv-section" *ngIf="getCurrentData()?.languages?.length > 0">
           <h3>LANGUES</h3>
           <div class="section-content">
             <div *ngFor="let lang of getCurrentData().languages" class="language">
-                <h4 class="name">{{lang.name}}</h4>
-                <span class="colon">:</span>
-                <p class="level">{{lang.level}}</p>
-              </div>
+              <p>{{lang.name}} - {{lang.level}}</p>
+            </div>
           </div>
         </div>
+    
+        <!-- Certifications Section -->
+        <div class="cv-section" *ngIf="getCurrentData()?.certifications?.length > 0">
+          <h3>CERTIFICATIONS</h3>
+          <ul>
+            <li *ngFor="let cert of getCurrentData().certifications">{{cert}}</li>
+          </ul>
+        </div>
+    
+        <!-- Interests Section -->
+        <div class="cv-section" *ngIf="getCurrentData()?.interests?.length > 0">
+          <h3>CENTRES D'INTÉRÊT</h3>
+          <p>{{getCurrentData().interests?.join(', ')}}</p>
+        </div>
+    
       </div>
     </div>
+    
   </div>

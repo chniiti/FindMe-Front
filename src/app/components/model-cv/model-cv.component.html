@@ -13,7 +13,7 @@
           <div *ngIf="template.thumbnail === 'developpeur'" class="dev-preview">
             <div class="preview-header">
               <h3>Développeur Full Stack</h3>
-              <p>{{getFullName()}}</p>
+              <p style="color: white; font-size: small;">{{getFullName()}}</p>
             </div>
             <div class="preview-skills">
               <span *ngFor="let skill of cvDataDev.competences.developpement.slice(0, 4)">{{skill}}</span>
@@ -23,11 +23,11 @@
           <div *ngIf="template.thumbnail === 'devops'" class="devops-preview">
             <div class="preview-header">
               <h3>Admin DevOps</h3>
-              <p>{{getFullName()}}</p>
+              <p style="color: white; font-size: small;">{{getFullName()}}</p>
             </div>
-            <div class="preview-skills">
+            <!-- <div class="preview-skills">
               <span *ngFor="let tool of cvDataDevOps.competences.devops.slice(0, 4)">{{tool}}</span>
-            </div>
+            </div> -->
           </div>
         </div>
         
@@ -54,7 +54,7 @@
 
 
     <div class="flex justify-center">
-      <app-visualisation-cv [selectedTemplate]="selectedTemplate"></app-visualisation-cv>
+      <app-visualisation-cv [selectedTemplate]="selectedTemplate" ></app-visualisation-cv>
     </div>
     <br>
     <div class="preview-actions">

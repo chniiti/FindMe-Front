@@ -1,14 +1,11 @@
 <div class="search-filter-container">
-  <div class="p-4 " style="border: 1px solid #000000;">
-  <div class="search-bar ">
-
+  <div class="search-bar flex items-center p-4 border-b border-gray-200">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 mr-2 text-gray-400">
       <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd" />
     </svg>
+    <input type="text" [(ngModel)]="searchText" placeholder="Intitulé de poste, mots-clés ou entreprise" (input)="onSearchInput()" class="flex-grow p-2 border rounded focus:outline-none focus:ring focus:border-blue-300">
+   </div>
 
-    <input type="text" [(ngModel)]="searchText" placeholder="Intitulé de poste, mots-clés ou entreprise" (input)="onSearchInput()" class="flex-grow p-2 border rounded focus:outline-none focus:ring focus:border-blue-300"> 
-  </div>
-  </div>
   <div class="filters p-4">
     <select [(ngModel)]="selectedExperience" (change)="onFilterChange()" class="filter-select" style="width: 15%;">
       <option value="">Experience</option>

@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ApiRoutingServiceUser {
-  private apiUrl = 'http://localhost:9068//api/v1/users';
+  private apiUrl = 'http://localhost:9068/api/v1/users';
 
   //private apiUrl = 'https://find-me.2.1-user.dpc.com.tn';
   //private apiUrl = 'http://localhost:9068';
@@ -22,4 +22,13 @@ export class ApiRoutingServiceUser {
       }
     );
   }
+  requestGetApi(urlPath: string, params?: HttpParams): Observable<any> {
+    return this.http.get(
+      this.apiUrl + urlPath,
+      {
+        params: params,
+        responseType: 'json'
+      }
+    );
+}
 }

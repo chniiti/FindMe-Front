@@ -257,7 +257,7 @@
             h4.name {
               color: rgb(0, 0, 0);
               font-weight: bold;
-              margin: 0; // Reset margin for flex alignment
+              margin-right: 2px; // Reset margin for flex alignment
           
               &::before {
                 color: rgb(0, 0, 0);
