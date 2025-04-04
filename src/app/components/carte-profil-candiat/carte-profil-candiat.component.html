@@ -1,101 +1,97 @@
 <div class="card-container personnel-information unique-card-style">
     <div class="scrollable-container">
         <div class="card">
-            <div class="card-header">
-                <div class="profile-picture">
-                    <button class="add-picture" (click)="triggerFileInput()">
-                        <i class="fa-light fa-plus"></i>
-                    </button>
-                    <button class="camera-button" (click)="triggerFileInput()">
-                        📷
-                    </button>
-                </div>
-                <div class="title-section">
-                    <h2 class="title">{{ profileTitre }}</h2>
-                    <button class="edit-title" (click)="editInfo('Titre')">
-                        <i class="fas fa-pen"></i>
-                    </button>
-                    <div *ngIf="isEditingTitle">
-                        <input [(ngModel)]="profileTitre" class="title-input" placeholder="Titre" />
-                        <button (click)="saveBlock('Titre')" class="save-button">
-                            Enregistrer
+            <div class="card-content-wrapper">
+                <!-- Partie gauche - Photo de profil -->
+                <div class="profile-section">
+                    <div class="profile-picture">
+                        <img [src]="profilePicture" alt="Photo de profil" class="profile-img" *ngIf="profilePicture" />
+                        <div class="empty-profile" *ngIf="!profilePicture"></div>
+                        <button class="add-picture" (click)="triggerFileInput()">
+                            <i class="fa-light fa-plus"></i>
                         </button>
+                        <button class="camera-button" (click)="triggerFileInput()">
+                            📷
+                        </button>
+                        <input type="file" id="fileInput" style="display: none;" (change)="onFileSelected($event)" />
+                    </div>
+                    <div class="profile-links">
+                        <a  (click)="triggerFileInput()">Changer image de profil</a>
                     </div>
                 </div>
-            </div>
+                
+                  
 
-            <div class="card-body">
-                <!-- Informations Personnelles -->
-                <div class="personnel-information-header">
-                    <h3></h3>
-                    <button (click)="editBlock('personal')" class="edit-button">
-                        <i class="fas fa-pen"></i>
-                    </button>
-                </div>
-                <div *ngIf="isEditingPersonal">
-                    <div class="form-group">
-                        <input [(ngModel)]="profileName" class="form-control" placeholder="Nom et prénom" />
-                        <input [(ngModel)]="profileBirthDate" class="form-control" placeholder="Date de naissance" />
-                        <textarea [(ngModel)]="profileDescription" class="form-control" placeholder="Résumé professionnel"></textarea>
-                    </div>
-                    <button (click)="saveBlock('personal')" class="save-button">
-                        Enregistrer
-                    </button>
-                </div>
-                <div *ngIf="!isEditingPersonal">
-                    <div class="info-group">
-                        <p><strong>Nom:</strong> {{ profileName }}</p>
-                        <p><strong>Date de naissance:</strong> {{ profileBirthDate }}</p>
-                        <p><strong>Description:</strong> {{ profileDescription }}</p>
-                    </div>
-                </div>
-                <div class="section-spacer"></div>
+                <!-- Partie droite - Contenu -->
+                <div class="content-section">
+                    <div class="card-body">
+                        <!-- Informations Personnelles -->
+                        <div class="section-header">
+                            <h3>Informations Professionnelles</h3>
+                            <button (click)="editBlock('personal')" class="edit-button">
+                                <i class="fas fa-pen"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="isEditingPersonal">
+                            <div class="form-group">
+                                <input [(ngModel)]="profileName" class="form-control" placeholder="Nom et prénom" />
+                                <input [(ngModel)]="profileBirthDate" class="form-control" placeholder="Date de naissance" />
+                                <textarea [(ngModel)]="profileDescription" class="form-control" placeholder="Résumé professionnel"></textarea>
+                            </div>
+                            <button (click)="saveBlock('personal')" class="save-button">
+                                Enregistrer
+                            </button>
+                        </div>
+                        <div *ngIf="!isEditingPersonal" class="info-group">
+                            <p><strong>Nom:</strong> {{ profileName }}</p>
+                            <p><strong>Date de naissance:</strong> {{ profileBirthDate }}</p>
+                            <div class="description-text">
+                                <p><strong>Description: </strong>{{ profileDescription }}</p>
+                            </div>                        
+                        </div>
 
-                <!-- Coordonnées -->
-                <div class="section-header">
-                    <h3>Coordonnées</h3>
-                    <button (click)="editBlock('contact')" class="edit-button">
-                        <i class="fas fa-pen"></i>
-                    </button>
-                </div>
-                <div *ngIf="isEditingContact">
-                    <div class="form-group">
-                        <input [(ngModel)]="profileEmail" class="form-control" placeholder="Email" />
-                        <input [(ngModel)]="profilePhone" class="form-control" placeholder="Numéro de téléphone" />
-                        <input [(ngModel)]="profileLinkedIn" class="form-control" placeholder="LinkedIn URL" />
-                    </div>
-                    <button (click)="saveBlock('contact')" class="save-button">
-                        Enregistrer
-                    </button>
-                </div>
-                <div *ngIf="!isEditingContact">
-                    <div class="info-group">
-                        <p> <i class="fas fa-envelope"></i> <a [href]="'mailto:' + profileEmail" class="text-blue-500 hover:underline">
-                                {{ profileEmail }}</a></p>
-                        <p> <i class="fas fa-phone"></i> {{ profilePhone }}</p>
-                        <p> <i class="fas fa-link"></i> <a [href]="profileLinkedIn" target="_blank" class="text-blue-500 hover:underline">
-                                LinkedIn</a></p>
-                    </div>
-                </div>
-                <div class="section-spacer"></div>
+                        <!-- Coordonnées -->                        
+                        <div class="section-header">
+                            <h3>Coordonnées</h3>
+                            <button (click)="editBlock('contact')" class="edit-button">
+                                <i class="fas fa-pen"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="isEditingContact">
+                            <div class="form-group">
+                                <input [(ngModel)]="profileEmail" class="form-control" placeholder="Email" />
+                                <input [(ngModel)]="profilePhone" class="form-control" placeholder="Numéro de téléphone" />
+                                <input [(ngModel)]="profileLinkedIn" class="form-control" placeholder="LinkedIn URL" />
+                            </div>
+                            <button (click)="saveBlock('contact')" class="save-button">
+                                Enregistrer
+                            </button>
+                        </div>
+                        <div *ngIf="!isEditingContact" class="info-group">
+                            <p><i class="fas fa-envelope"></i> <a [href]="'mailto:' + profileEmail" class="text-blue-500 hover:underline">{{ profileEmail }}</a></p>
+                            <p><i class="fas fa-phone"></i> {{ profilePhone }}</p>
+                            <p><i class="fas fa-link"></i> <a [href]="profileLinkedIn" target="_blank" class="text-blue-500 hover:underline">LinkedIn</a></p>
+                        </div>
 
-                <!-- Localisation -->
-                <div class="section-header">
-                    <h3>Localisation</h3>
-                    <button (click)="editBlock('location')" class="edit-button">
-                        <i class="fas fa-pen"></i>
-                    </button>
-                </div>
-                <div *ngIf="isEditingLocation">
-                    <div class="form-group">
-                        <input [(ngModel)]="profileLocation" class="form-control" placeholder="Localisation" />
+                        <!-- Localisation -->                        
+                        <div class="section-header">
+                            <h3>Localisation</h3>
+                            <button (click)="editBlock('location')" class="edit-button">
+                                <i class="fas fa-pen"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="isEditingLocation">
+                            <div class="form-group">
+                                <input [(ngModel)]="profileLocation" class="form-control" placeholder="Localisation" />
+                            </div>
+                            <button (click)="saveBlock('location')" class="save-button">
+                                Enregistrer
+                            </button>
+                        </div>
+                        <div *ngIf="!isEditingLocation" class="info-group">
+                            <p><i class="fas fa-location-dot"></i> {{ profileLocation }}</p>
+                        </div>
                     </div>
-                    <button (click)="saveBlock('location')" class="save-button">
-                        Enregistrer
-                    </button>
-                </div>
-                <div *ngIf="!isEditingLocation">
-                    <p class="info-group"><i class="fas fa-location-dot"></i> {{ profileLocation }}</p>
                 </div>
             </div>
         </div>

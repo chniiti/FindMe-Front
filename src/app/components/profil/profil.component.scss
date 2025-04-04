@@ -33,32 +33,7 @@
     grid-column: 1 / -1; /* S'étend sur toute la largeur */
   }
   
-  .profile-picture {
-    position: relative;
-    margin-right: 20px;
-  }
-  
-  .add-picture {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    border: 2px solid #ddd;
-    background-color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 24px;
-  }
-  
-  .camera-button {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    background-color: #fff;
-    padding: 5px;
-    border-radius: 50%;
-    box-shadow: 0 0 5px rgba(0,0,0,0.1);
-  }
+
   
   .title-section {
     flex-grow: 1;
