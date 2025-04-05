@@ -7,6 +7,8 @@ import { Component } from '@angular/core';
 })
 export class CarteProfilCandiatComponent {
 
+  profilePicture: string=''
+
     // Existing properties...
     profileTitre: string = 'Titre';
     profileName: string = 'Nom et prénom';
@@ -74,18 +76,20 @@ export class CarteProfilCandiatComponent {
   }
 
   // Fonction pour gérer l'upload de l'image
-  onFileSelected(event: any) {
+  onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (file && (file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg')) {
       const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.profilePicture = e.target.result;
+      };
       reader.readAsDataURL(file);
     } else {
       alert('Seules les images JPG, JPEG ou PNG sont autorisées.');
     }
   }
 
-  // Fonction pour déclencher l'upload de l'image
-  triggerFileInput() {
+  triggerFileInput(): void {
     const fileInput = document.getElementById('fileInput') as HTMLInputElement;
     fileInput?.click();
   }

@@ -98,15 +98,56 @@ export class LoginComponent {
 
   private createEmptyCv(userId: number, role: string) {
     const emptyCv: Cv = {
-      id_cv: undefined,  // 🔹 Correction ici
       userId,
-      competences: [],
-      educations: [],
-      experiences: [],
-      langues: []
+      competences: [
+        {
+          langageBallsage: '',
+          languageProgrammation: '',
+          framework: '',
+          bibliotheque: '',
+          api: '',
+          db: '',
+          systemExploitation: '',
+          conception: '',
+          methodologie: '',
+          designPattern: '',
+          architechture: '',
+          outils: ''
+        }
+      ],
+      educations: [
+        {
+          university: '',
+          diplome: '',
+          dateDebut: "",
+          dateFin: ""
+        }
+      ],
+      experiences: [
+        {
+          entreprise: '',
+          dateDebut: "",
+          dateFin: "",
+          poste: '',
+          nomProjet: '',
+          client: '',
+          equipe: '',
+          description: '',
+          travailRealise: '',
+          environnement: ''
+        }
+      ],
+      langues: [
+        {
+          name: '',
+          niveau: ''
+        }
+      ]
     };
+    
   
-    console.log("📤 Envoi du CV vide:", emptyCv);
+    console.log("🟢 CV envoyé JSON:", JSON.stringify(emptyCv));
+
   
     this.cvService.createCv(userId, emptyCv).subscribe(
       (response) => {
@@ -121,7 +162,7 @@ export class LoginComponent {
   
   
   
-            // ✅ Redirection en fonction du rôle
+            // Redirection en fonction du rôle
   private redirectUser(role: string) {
     switch (role) {
       case 'CANDIDAT':

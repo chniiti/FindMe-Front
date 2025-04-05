@@ -60,7 +60,7 @@ const routes: Routes = [
   { path: 'coding', component: CodingComponent},
   { path: 'model-cv', component: ModelCvComponent},
   { path: 'carte-profil-candidat', component: CarteProfilCandiatComponent},
-  { path: 'listDocument', component: ListDocumentComponent},
+  { path: 'listDocuments', component: ListDocumentComponent},
   { path: 'cv', component: PopupCvComponent},
   { path: 'popup-carriere-professionnel', component: CometenceProfessionnelPopupComponent},
   { path: 'upload-cv', component: UploadCvPdfComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
