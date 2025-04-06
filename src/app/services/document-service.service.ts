@@ -31,4 +31,9 @@ export class DocumentServiceService {
           throw new Error('User is not authenticated');
         }
       }
+
+  // Method to get documents by user ID
+  getDocumentsByUser(userId: number): Observable<any> {
+    return this.http.get(`${this.apiUrl}/user/${userId}`);
+  }
 }

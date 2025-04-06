@@ -1,53 +1,60 @@
-import { Component } from '@angular/core';
-
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { DocumentServiceService } from '../../services/document-service.service';
 
 @Component({
   selector: 'app-list-document',
   templateUrl: './list-document.component.html',
   styleUrls: ['./list-document.component.scss']
 })
-export class ListDocumentComponent {
-  email: string = '';
-  showPdf = false; // Flag pour afficher/masquer l'iframe
-  pdfSrc = ''; // Source du PDF brut
-  sanitizedPdfSrc!: SafeResourceUrl; // Source sécurisée pour l'iframe
+export class ListDocumentComponent implements OnInit {
+  showPdf = false; // Flag to show/hide iframe
+  pdfSrc = ''; // Raw PDF source
+  sanitizedPdfSrc!: SafeResourceUrl; // Secure source for iframe
+  userId: number | null = null; 
+  documents: any[] = []; // Array to hold documents
 
   constructor(
-    // private fileService: FileService,
     private authService: AuthService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private documentService: DocumentServiceService
   ) {}
 
-  // ngOnInit(): void {
-  //   this.email = this.authService.getEmailFromToken(); // Récupère l'email du user connecté
-  //   if (this.email) {
-  //     this.getUserProfile();
-  //   } else {
-  //     console.error('Utilisateur non connecté');
-  //   }
-  // }
-
-  // getUserProfile(): void {
-  //   this.fileService.getUserProfile(this.email).subscribe({
-  //     next: (data) => {
-  //       this.userProfile = data;
-  //     },
-  //     error: (err) => {
-  //       console.error('Erreur lors de la récupération du profil :', err);
-  //     }
-  //   });
-  // }
-
-  openPdf(base64Document: string, event: Event): void {
-    event.preventDefault(); // Empêche le téléchargement automatique
-    this.pdfSrc = 'data:application/pdf;base64,' + base64Document;
-    this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
-    this.showPdf = true;
+  ngOnInit(): void {
+    this.userId = this.authService.getUserId();  // Get userId dynamically from the token
+    if (this.userId) {
+      this.loadDocuments(); // Load documents for the user
+    } else {
+      console.error('User is not authenticated');
+    }
   }
 
+  // Method to open PDF in an iframe
+  openPdf(base64Document: string, event: Event): void {
+    event.preventDefault(); // Prevent automatic download
+    this.pdfSrc = 'data:application/pdf;base64,' + base64Document;
+    this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
+    this.showPdf = true; // Show the PDF iframe
+  }
+
+  // Close the PDF iframe
   closePdf(): void {
     this.showPdf = false;
+  }
+
+  // Method to load documents from the backend
+  loadDocuments(): void {
+    if (this.userId) {
+      this.documentService.getDocumentsByUser(this.userId).subscribe(
+        (response) => {
+          this.documents = response; // Store documents in the array
+          console.log('Documents loaded:', this.documents);
+        },
+        (error) => {
+          console.error('Error loading documents:', error);
+        }
+      );
+    }
   }
 }

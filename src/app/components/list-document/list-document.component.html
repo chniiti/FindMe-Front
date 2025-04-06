@@ -1,29 +1,31 @@
-<!-- <div class="card-container" *ngIf="userProfile"> -->
-  <div class="card-container" *ngIf="">
-
-    <div class="card">
-      <div class="card-header">
-        <h1 class="title">Diplôme</h1>
-      </div>
-      <hr />
-      <div class="card-body">
-        <!-- <div class="section-item" *ngFor="let document of userProfile.documents; let i = index"> -->
-          <div class="section-item" ></div>
-          <span class="section-title">Diplôme {{ 1 }}</span>
-          <div class="section-actions">
-            <button class="edit-button">
-              <i class="fas fa-trash"></i>
-            </button>
-            <!-- <a (click)="openPdf(document, $event)" class="consult-link">Consulter</a> -->
-            <a  class="consult-link">Consulter</a>
-
-          </div>
+<div class="card-container" *ngIf="documents.length > 0">
+  <div class="card">
+    <div class="card-header">
+      <h1 class="title">Diplômes</h1>
+    </div>
+    <hr />
+    <div class="card-body">
+      <!-- Loop over documents to display them in one card -->
+      <div class="section-item" *ngFor="let document of documents">
+        <span class="section-title">{{ document.document.fileName }}</span> <!-- Display file name for each document -->
+        <div class="section-actions">
+          <button class="edit-button">
+            <i class="fas fa-trash"></i>
+          </button>
+          <a (click)="openPdf(document.document.base64Content, $event)" class="consult-link">Consulter</a> <!-- Open PDF on click -->
         </div>
       </div>
     </div>
-    <!-- IFrame pour afficher le PDF -->
-    <div *ngIf="showPdf" class="pdf-container">
-      <iframe [src]="sanitizedPdfSrc" frameborder="0" width="100%" height="500"></iframe>
-      <button (click)="closePdf()">Fermer</button>
-    </div>
-  
+  </div>
+</div>
+
+<!-- IFrame to display the PDF -->
+<div *ngIf="showPdf" class="pdf-container">
+  <iframe [src]="sanitizedPdfSrc" frameborder="0" width="100%" height="500"></iframe>
+  <button (click)="closePdf()">Fermer</button>
+</div>
+
+<!-- Show message if no documents -->
+<div *ngIf="documents.length === 0">
+  <p>Aucun document trouvé.</p>
+</div>
