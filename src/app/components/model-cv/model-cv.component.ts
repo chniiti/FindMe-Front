@@ -6,6 +6,7 @@ import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 import { HttpParams } from '@angular/common/http';
 import { CvService } from '../../services/cv.service';
 import { PdfService } from '../../services/pdf.service';
+import { AuthService } from '../../services/auth.service';
 
 
 interface Language {
@@ -45,6 +46,8 @@ export class ModelCvComponent implements OnInit {
   selectedTemplate: any = null;
   currentStep: 'selection' | 'preview' = 'selection';
   headerImageUrl = 'assets/images/Modele-cv/DPC-1-BLEU.PNG';
+  userId: number | null = null;
+  email: any;
 
   templates = [
     // {
@@ -74,23 +77,27 @@ export class ModelCvComponent implements OnInit {
     private apiRoutingServiceUser: ApiRoutingServiceUser,
     private cvService: CvService,
     private pdfService: PdfService
+    , private authService: AuthService,
   ) {}
 
   ngOnInit(): void {
-    const email = localStorage.getItem("email");
-    const userId = Number(localStorage.getItem("userId"));   
-    if (email) {
-      this.loadUser(email);
+    // const email = localStorage.getItem("email");
+    const decoded = this.authService.getDecodedToken();
+    this.userId = decoded?.userId ?? null;
+    this.email = decoded?.email ?? null;    
+    console.error("email",this.email);
+    if (this.email) {
+      this.loadUser(this.email);
     }   
-    if (userId) {
-      this.loadCv(userId);
+    if (this.userId) {
+      this.loadCv(this.userId);
     }
   }
 
   private loadUser(email: string): void {
     this.apiRoutingServiceUser.requestGetApi(
       '/find-user-by-email', 
-      new HttpParams().set('email', email)
+      new HttpParams().set('email', this.email)
     ).subscribe({
       next: (response) => {
         this.userData = response;
@@ -169,7 +176,7 @@ export class ModelCvComponent implements OnInit {
         lastname: this.userData.lastName,
         address: this.cvDataDevOps.user.address, // Keep existing address
         phone: this.userData.phone,     // Keep existing phone
-        email: localStorage.getItem("email")|| this.cvDataDevOps.user.email, // Use API email or fallback
+        email: this.email|| this.cvDataDevOps.user.email, // Use API email or fallback
         linkedin: this.cvDataDevOps.user.linkedin, // Keep existing linkedin
         github: this.cvDataDevOps.user.github    // Keep existing github
       };

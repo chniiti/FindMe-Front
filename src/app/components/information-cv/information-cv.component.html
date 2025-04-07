@@ -231,12 +231,20 @@
                   <!-- Form Fields -->
                   <div>
                     <label>Langue</label>
-                    <input type="text" formControlName="name">
+                    <select formControlName="name">
+                      <option [ngValue]="''" disabled>Choisir une langue</option>
+                      <option *ngFor="let lang of languageList" [value]="lang">{{ lang }}</option>
+                    </select>
                   </div>
+                  
                   <div>
                     <label>Niveau</label>
-                    <input type="text" formControlName="niveau">
+                    <select formControlName="niveau">
+                      <option [ngValue]="''" disabled>Choisir un niveau</option>
+                      <option *ngFor="let level of levels" [value]="level">{{ level }}</option>
+                    </select>
                   </div>
+                  
                   <!-- Repeat for other fields -->
                 </div>
                 <div class="flex justify-end mt-2">

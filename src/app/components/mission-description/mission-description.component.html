@@ -57,9 +57,9 @@
       <p><strong>Exigences:</strong> {{ job.exigences }}</p>
       <p><strong>Années d'expérience:</strong> {{job.experience}}</p>
     </div>
-    
+    <button class="view-button" (click)="viewMission(job.id)">Voir plus</button>
 </div>
-<button class="view-button" (click)="viewMission(job.id)">Voir plus</button>
+
 <div class="no-jobs-message" *ngIf="isEmpty">
   Aucune offre d'emploi trouvée.
 </div>
