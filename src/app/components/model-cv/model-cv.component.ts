@@ -5,12 +5,34 @@ import { Router } from '@angular/router';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 import { HttpParams } from '@angular/common/http';
 import { CvService } from '../../services/cv.service';
+import { PdfService } from '../../services/pdf.service';
+
 
 interface Language {
   name: string;
   level: string;
 }
-
+interface Education {
+  diploma: string;
+  institution: string;
+  year: string;
+  dateDebut: string 
+  dateFin: string ;
+}
+interface Competences {
+  langages_balisage: string[];
+  programmation: string[];
+  frameworks: string[];
+  bibliotheques: string[];
+  api: string[];
+  base_donnees: string[];
+  systeme_exploitation: string[];
+  conception: string[];
+  methodologies: string[];
+  design_patterns: string[];
+  architectures: string[];
+  outils: string[];
+}
 @Component({
   selector: 'app-model-cv',
   templateUrl: './model-cv.component.html',
@@ -19,23 +41,24 @@ interface Language {
 export class ModelCvComponent implements OnInit {
   showConfirmation = false;
   userData: any;
+  cvData: any;
   selectedTemplate: any = null;
   currentStep: 'selection' | 'preview' = 'selection';
   headerImageUrl = 'assets/images/Modele-cv/DPC-1-BLEU.PNG';
 
   templates = [
+    // {
+    //   id: 1,
+    //   name: 'Développeur Full Stack',
+    //   description: 'Modèle pour développeurs Java/JEE',
+    //   thumbnail: 'developpeur',
+    //   selected: false,
+    //   headerImage: 'assets/images/Modele-cv/DPC-1-BLEU.PNG'
+    // },
     {
       id: 1,
       name: 'Développeur Full Stack',
-      description: 'Modèle pour développeurs Java/JEE',
-      thumbnail: 'developpeur',
-      selected: false,
-      headerImage: 'assets/images/Modele-cv/DPC-1-BLEU.PNG'
-    },
-    {
-      id: 2,
-      name: 'Administrateur DevOps',
-      description: 'Modèle pour profils systèmes et DevOps',
+      description: 'Modèle pour développeurs ',
       thumbnail: 'devops',
       selected: false,
       headerImage: 'assets/images/Modele-cv/DPC-2-GOLD.PNG'
@@ -49,7 +72,8 @@ export class ModelCvComponent implements OnInit {
     private templateService: TemplateService,
     private router: Router,
     private apiRoutingServiceUser: ApiRoutingServiceUser,
-    private cvService: CvService
+    private cvService: CvService,
+    private pdfService: PdfService
   ) {}
 
   ngOnInit(): void {
@@ -72,7 +96,8 @@ export class ModelCvComponent implements OnInit {
     ).subscribe({
       next: (response) => {
         this.userData = response;
-        this.updateCvDataWithUserInfo();
+        this.updateCvDataWithUserInfo();   
+        console.log('User loaded:', response);
       },
       error: (error) => {
         console.error('Failed to get user information:', error);
@@ -84,37 +109,132 @@ export class ModelCvComponent implements OnInit {
     this.cvService.getCvByUserId(userId).subscribe({
       next: (response) => {
         console.log('CV loaded:', response);
-        if (response?.langues) {
-          const languages: Language[] = response.langues.map((lang: any) => ({
-            name: lang.name,
-            level: lang.niveau
-          }));
-          
-          // Update languages in both templates
-          this.cvDataDev.languages = [...languages];
-          // this.cvDataDevOps.languages = [...languages];
-        }
+        this.cvData = response;
+        this.updateCvDataWithUserInfo(); 
       },
       error: (error) => console.error('Error loading CV:', error)
     });
   }
 
+  
+
+  
+  private formatEducationYear(dateDebut: string | null, dateFin: string | null): string {
+    if (!dateDebut && !dateFin) return '';
+    const startYear = dateDebut ? new Date(dateDebut).getFullYear() : '';
+    const endYear = dateFin ? new Date(dateFin).getFullYear() : 'Présent';
+    return startYear ? `${startYear} - ${endYear}` : endYear.toString();
+  }
+
+  private splitCompetences(input: string | string[] | undefined): string[] {
+    if (!input) return [];
+    
+    // If it's already an array, return it
+    if (Array.isArray(input)) return input;
+    
+    // Split by comma first, then flatten any splits from spaces
+    return input.split(',')
+      .map(item => item.trim())
+      .filter(item => item.length > 0);
+  }
+  private formatExperiencePeriod(dateDebut: string, dateFin: string): string {
+    if (!dateDebut && !dateFin) return '';
+    
+    const frenchMonths = [
+      'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+      'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'
+    ];
+    
+    const startDate = dateDebut ? new Date(dateDebut) : null;
+    const endDate = dateFin ? new Date(dateFin) : null;
+    
+    const startMonth = startDate ? frenchMonths[startDate.getMonth()] : '';
+    const startYear = startDate ? startDate.getFullYear() : '';
+    const endMonth = endDate ? frenchMonths[endDate.getMonth()] : '';
+    const endYear = endDate ? endDate.getFullYear() : '';
+    
+    const startStr = startDate ? `${startMonth} ${startYear}` : '';
+    const endStr = endDate ? 
+      (dateFin === 'Present' ? 'Présent' : `${endMonth} ${endYear}`) : 
+      'Présent';
+      
+    return startStr ? `${startStr} - ${endStr}` : endStr;
+  }
   private updateCvDataWithUserInfo(): void {
     if (this.userData) {
       this.cvDataDev.user = {
         firstname: this.userData.firstName,
         lastname: this.userData.lastName
-      };
-      
+      };  
       this.cvDataDevOps.user = {
         firstname: this.userData.firstName,
         lastname: this.userData.lastName,
         address: this.cvDataDevOps.user.address, // Keep existing address
-        phone: this.cvDataDevOps.user.phone,     // Keep existing phone
-        email: this.userData.email || this.cvDataDevOps.user.email, // Use API email or fallback
+        phone: this.userData.phone,     // Keep existing phone
+        email: localStorage.getItem("email")|| this.cvDataDevOps.user.email, // Use API email or fallback
         linkedin: this.cvDataDevOps.user.linkedin, // Keep existing linkedin
         github: this.cvDataDevOps.user.github    // Keep existing github
       };
+            
+      if (this.cvData?.educations) {
+        const educations: Education[] = this.cvData.educations.map((edu: any) => ({
+          diploma: edu.diplome,
+          institution: edu.university,
+          year: this.formatEducationYear(edu.dateDebut, edu.dateFin),
+          dateDebut: edu.dateDebut,
+          dateFin: edu.dateFin
+        }));
+        this.cvDataDev.educations = [...educations];
+        this.cvDataDevOps.educations = [...educations];
+      }
+      if (this.cvData?.langues) {
+        const languages: Language[] = this.cvData.langues.map((lang: any) => ({
+          name: lang.name,
+          level: lang.niveau
+        }));
+        this.cvDataDevOps.languages = [...languages];  
+      }
+
+      if (this.cvData?.competences && this.cvData?.competences.length > 0) {
+        const transformedCompetences: Competences = {
+          langages_balisage: this.splitCompetences(this.cvData.competences[0].langageBallsage),
+          programmation: this.splitCompetences(this.cvData.competences[0].languageProgrammation),
+          frameworks: this.splitCompetences(this.cvData.competences[0].framework),
+          bibliotheques: this.splitCompetences(this.cvData.competences[0].bibliotheque),
+          api: this.splitCompetences(this.cvData.competences[0].api),
+          base_donnees: this.splitCompetences(this.cvData.competences[0].db),
+          systeme_exploitation: this.splitCompetences(this.cvData.competences[0].systemExploitation),
+          conception: this.splitCompetences(this.cvData.competences[0].conception),
+          methodologies: this.splitCompetences(this.cvData.competences[0].methodologie),
+          design_patterns: this.splitCompetences(this.cvData.competences[0].designPattern),
+          architectures: this.splitCompetences(this.cvData.competences[0].architechture),
+          outils: this.splitCompetences(this.cvData.competences[0].outils)
+        };
+      
+        this.cvDataDevOps.competences = transformedCompetences;
+      }      
+      if (this.cvData?.experiences) {
+        const experiences = (this.cvData.experiences || []).map((exp: any) => ({
+          position: exp.poste || '',
+          company: exp.entreprise || '',
+          client: exp.client || '',
+          period: this.formatExperiencePeriod(exp.dateDebut, exp.dateFin),
+          projects: [
+            {
+              name: exp.nomProjet || '',
+              description: exp.description || '',
+              workDone: exp.travailRealise || '',
+              environment: exp.environnement || '',
+              technologies: exp.technologies || '' ,
+              equipe:exp.equipe || '',// Add if available in your data
+            }
+          ]
+        }));
+    
+        this.cvDataDev.experiences = [...experiences];
+        this.cvDataDevOps.experiences = [...experiences];
+    
+      }
     }
   }
 
@@ -180,16 +300,16 @@ export class ModelCvComponent implements OnInit {
 
   cvDataDevOps = {
     user: {
-      firstname: 'Sabrine',
-      lastname: 'Chaffai',
-      email: 'sabrine.chaffai@dipower.fr',
-      phone: '01 73 16 72 77',
+      firstname: 'Nom',
+      lastname: 'Prénom',
+      email: 'Champ Email',
+      phone: 'Champ Numéro',
       address: '',
       linkedin: '',
       github: ''
     },
-    title: 'Développeur Full Stack PHP-Laravel-Javascript',
-    profil: `Développeur Full Stack avec plus de 4 ans d'expérience en PHP, Laravel, JavaScript, et divers frameworks. Expertise en migration de plateformes, développement d'APIs, et gestion de bases de données.`,
+    title: '',
+    profil: ``,
     competences: {
       langages_balisage: ['HTML5', 'XML'],
       programmation: ['PHP5', 'PHP7', 'PHP8', 'JavaScript', 'Java', 'Node.js'],
@@ -260,61 +380,13 @@ export class ModelCvComponent implements OnInit {
                - Amélioration de l'expérience utilisateur avec mises à jour dynamiques.
                - Implémentation du rendu virtuel et du chargement progressif.`,
             environment:
-              "Laravel 9, Javascript, Axios, React 18, Tailwind CSS, Docker, GIT, JIRA, PHPStorme, Redux"
+              "Laravel 9, Javascript, Axios, React 18, Tailwind CSS, Docker, GIT, JIRA, PHPStorme, Redux",
+            equipe:""
           },
-          {
-            name:
-              "Sub-file : Conception et développement du module sub-file pour la génération de fichiers PDF",
-            description:
-              `- Identification des fonctionnalités clés et cas d'utilisation.
-               - Conception du modèle de données.
-               - Création d'APIs REST pour gérer les fichiers PDF et Office.
-               - Développement de webservices pour sauvegarder les fichiers PDF (MySQL).
-               - Implémentation de fonctionnalités comme zoom et recherche dans les PDF.`,
-            environment:
-              "Laravel, Javascript, Axios, Webpack, Bootstrap 5, Docker, MySQL, Lambda AWS"
-          },
-          {
-            name:
-              "SharePoint API : Intégration du module SharePoint avec GRAPH et REST APIs",
-            description:
-              `- Définition des objectifs et exigences avec les parties prenantes.
-               - Synchronisation entre Symmetryk et SharePoint (Laravel + REST API).
-               - Développement de notifications en temps réel (WEB/IOS).`,
-            environment:
-              "Laravel, Javascript, Axios, Webpack, Bootstrap 5, Docker, MySQL"
-          }
+         
         ]
-      },
-      {
-        position: "Développeur Web Full Stack Symfony , Zend , Angular",
-        company: "SF Technologie",
-        period: "Décembre 2019 – Octobre 2021",
-        projects: [
-          {
-            name:
-              "Migration de la plateforme SobFlous vers Angular",
-            description:
-              `- Analyse et planification de la migration.
-               - Découpage des interfaces en composants Angular.
-               - Migration des interfaces utilisateurs.`,
-            environment:
-              "Symfony, Javascript, Angular 11 , API REST"
-          },
-          {
-            name:
-              "Ajout d’une solution de paiement par carte bancaire pour SobFlous",
-            description:
-              `- Conception et développement du module de paiement par carte bancaire.
-               - Intégration des mécanismes de sécurité.`,
-            environment:
-              "Symfony , Zend , GIT"
-          }
-          // Add other SF Technologie projects here...
+      }
         ]
-      },
-      // Add other experiences here...
-    ]
   };
   
   selectTemplate(template: any): void {
@@ -334,9 +406,7 @@ export class ModelCvComponent implements OnInit {
     this.currentStep = 'selection';
   }
 
-  generateCV(): void {
-    this.router.navigateByUrl('/cv');
-  }
+
 
   getFullName(): string {
     const data = this.selectedTemplate?.thumbnail === 'developpeur' 
@@ -349,5 +419,29 @@ export class ModelCvComponent implements OnInit {
     return this.selectedTemplate?.thumbnail === 'developpeur' 
       ? this.cvDataDev 
       : this.cvDataDevOps;
+  }
+  isGenerating=false;
+  async generateCV() {
+    if (this.isGenerating) return;
+    this.isGenerating = true;
+  
+    try {
+      const element = document.getElementById('cv-content');
+      if (!element) {
+        throw new Error('CV content element not found');
+      }
+  
+      // Apply PDF-specific styles
+      element.classList.add('pdf-export-mode');
+      
+      await this.pdfService.generateMultiPagePdf(element, 'my-cv');
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      // Show error to user
+    } finally {
+      const element = document.getElementById('cv-content');
+      if (element) element.classList.remove('pdf-export-mode');
+      this.isGenerating = false;
+    }
   }
 }
