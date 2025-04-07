@@ -10,6 +10,19 @@ export class AuthService {
   getToken(): string | null {
     return localStorage.getItem('token');
   }
+  
+
+  getRole(): string | null {
+    return this.getDecodedToken()?.role || null;
+  }
+
+  getEmail(): string | null {
+    return this.getDecodedToken()?.email || null;
+  }
+
+  getCvId(): number | null {
+    return this.getDecodedToken()?.id_cv || null;
+  }
 
   isAuthenticated(): boolean {
     const token = this.getToken();
@@ -17,8 +30,7 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('role');
+    localStorage.removeItem('token'); 
   }
 
   getUserId(): number | null {
@@ -39,5 +51,14 @@ export class AuthService {
       return '';
     }
   
-
+  
+   
+    getDecodedToken(): any {
+      const token = this.getToken();
+      if (!token) return null;
+      return this.jwtHelper.decodeToken(token);
+    }
+    
+    
+    
 }

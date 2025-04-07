@@ -5,6 +5,7 @@ import { CvService } from '../../services/cv.service';
 import { isPlatformBrowser } from '@angular/common';
 import { jsPDF } from 'jspdf';
 import { PdfService } from '../../services/pdf.service';
+import { AuthService } from '../../services/auth.service';
 
 
 
@@ -28,12 +29,14 @@ export class InformationCvComponent implements OnInit {
     { number: 5, description: 'Passer Coding Game' }
   ];
 
-  constructor(private fb: FormBuilder, private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private pdfService: PdfService) {
+  constructor(private fb: FormBuilder, private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private authService: AuthService, private pdfService: PdfService) {
     this.form = this.fb.group({
+     
       academicFormations: this.fb.array([]),
       professionalExperiences: this.fb.array([]),
       languages: this.fb.array([]),
       technicalSkills: this.fb.group({
+        id_competence: [null], 
         langageBallsage: [''],
         languageProgrammation: [''],
         framework: [''],
@@ -51,20 +54,27 @@ export class InformationCvComponent implements OnInit {
   }
 
    ngOnInit(): void {
-     if (isPlatformBrowser(this.platformId)) {
-       const storedUserId = localStorage.getItem("userId");
-       
-       if (!storedUserId ) {
-         console.error("❌ UserId non trouvé dans localStorage !");
-         return;
-       }
-       
-       this.userId = Number(storedUserId);
-       console.log("✅ UserId récupéré :", this.userId);
-       this.loadCv();
-     } else {
-       console.log("Environnement serveur, localStorage non disponible");
-     }
+    const decoded = this.authService.getDecodedToken();
+    this.userId = decoded?.userId ?? null;
+  
+    if (!this.userId) {
+      console.error("❌ userId non trouvé dans le token !");
+      return;
+    }
+  
+    // Appel de getCvByUserId pour récupérer id_cv ici
+    this.cvService.getCvByUserId(this.userId).subscribe(cv => {
+      const idCv = cv?.id_cv;
+      this.idCv = idCv ?? null;
+      console.log("🆔 CV ID:", this.idCv);
+  
+      if (cv) {
+        this.populateForm(cv);
+      } else {
+        console.warn("⚠️ Aucun CV trouvé pour cet utilisateur.");
+      }
+    });
+
    }
   
 
@@ -95,30 +105,29 @@ export class InformationCvComponent implements OnInit {
   
     // 🟢 Vérifie que `competences` est bien défini
     if (cv.competences && cv.competences.length > 0) {
+      const competence = cv.competences[0];
       this.form.patchValue({
-        technicalSkills: cv.competences[0]  // ✅ Copier competences dans technicalSkills
-      });
-    } else {
-      console.warn("⚠️ Aucune compétence reçue, initialisation d'une valeur par défaut...");
-      this.form.patchValue({
-        technicalSkills: {  // 🟢 Initialisation par défaut
-          langageBallsage: '',
-          languageProgrammation: '',
-          framework: '',
-          bibliotheque: '',
-          api: '',
-          db: '',
-          systemExploitation: '',
-          conception: '',
-          methodologie: '',
-          designPattern: '',
-          architechture: '',
-          outils: ''
+      
+
+        technicalSkills: {
+          id_competence: competence.id_competence ?? null,
+    langageBallsage: competence.langageBallsage || '',
+    languageProgrammation: competence.languageProgrammation || '',
+    framework: competence.framework || '',
+    bibliotheque: competence.bibliotheque || '',
+    api: competence.api || '',
+    db: competence.db || '',
+    systemExploitation: competence.systemExploitation || '',
+    conception: competence.conception || '',
+    methodologie: competence.methodologie || '',
+    designPattern: competence.designPattern || '',
+    architechture: competence.architechture || '',
+    outils: competence.outils || ''
         }
       });
     }
-  }
   
+  }
 
   // 🔹 Ajout des Formations Académiques
   get academicFormations(): FormArray {
@@ -186,7 +195,8 @@ export class InformationCvComponent implements OnInit {
     }
 
     // 🔹 Vérification et extraction correcte des valeurs
-    const technicalSkillsData = this.form.value.technicalSkills || {}; // ✅ Vérifier que technicalSkills existe et éviter les erreurs
+    const technicalSkillsData = this.form.value.technicalSkills
+    
 
     const cvData: Cv = {
         id_cv: this.idCv ?? undefined,
@@ -299,4 +309,8 @@ export class InformationCvComponent implements OnInit {
     }
   }
 
+  languageList: string[] = ['Français', 'Anglais', 'Allemand', 'Arabe', 'Italien', 'Espagnol'];
+  levels: string[] = ['Débutant', 'Intermédiaire', 'Avancé', 'Courant', 'Langue Maternelle'];
+  
+  
 }
