@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
-import { Router } from '@angular/router'; // Importer le service Router
+import { Router } from '@angular/router';
+import { CarteProfilCandiatComponent } from "../carte-profil-candiat/carte-profil-candiat.component";
+import { ListDocumentComponent } from "../list-document/list-document.component"; // Importer le service Router
 
 @Component({
   selector: 'app-profil',
   templateUrl: './profil.component.html',
-  styleUrls: ['./profil.component.scss']
+  styleUrls: ['./profil.component.scss'],
 })
 export class ProfilComponent implements OnInit {
   

@@ -7,12 +7,14 @@
   }
   .cards-wrapper .personnel-information .section-header{
     border-bottom: 1px solid #bdbcbc;
+      margin-top: -5px; // Diminue l'espace entre le titre et la ligne
+
   }
 
   
   .card-container {
     width: 800px; /* Largeur fixe pour les cartes */
-    margin: 10 auto; /* Centrage horizontal */
+    margin: 20 auto; /* Centrage horizontal */
   }
   
   .card {
@@ -31,6 +33,9 @@
     align-items: center;
     padding-bottom: 10px; /* Keep padding for spacing */
     grid-column: 1 / -1; /* S'étend sur toute la largeur */
+    justify-content: space-between;
+    margin-bottom: 15px; // Space below header
+
   }
   
 
@@ -46,6 +51,7 @@
     font-size: 24px;
     font-weight: bold;
     color: #333; /* Text color */
+    padding-bottom: 3px; /* Optional: add some space between the text and the line */
   }
   
   .edit-title {
@@ -84,10 +90,12 @@
   }
   
   .section-header {
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    /*border-bottom: 1px solid #ddd; */
+    padding-bottom: 10px; // Space below section header
+    color: #0c3068; /* Couleur du titre de section en gris foncé */
+
   }
   
   .edit-button {

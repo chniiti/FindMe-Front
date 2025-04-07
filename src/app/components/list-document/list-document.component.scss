@@ -226,3 +226,53 @@
       }
     }
   }
+
+  .pdf-viewer-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 80%;
+      max-width: 900px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+  
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+  
+        .close-button {
+          background: none;
+          border: none;
+          font-size: 24px;
+          cursor: pointer;
+        }
+      }
+  
+      .modal-body {
+        flex-grow: 1;
+        overflow: auto;
+      }
+    }
+  }
+  
+  .no-documents {
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    color: #666;
+  }

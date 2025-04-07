@@ -82,7 +82,7 @@ import { MissionDescriptionComponent } from './components/mission-description/mi
     PopupCvComponent,
     MissionDetailsComponent,
     MissionsPageComponent,
-    SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent
+    SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent,
   ],
   imports: [
     BrowserModule,

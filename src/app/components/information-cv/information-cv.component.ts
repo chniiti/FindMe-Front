@@ -4,6 +4,7 @@ import { Cv } from '../../_model/Cv';
 import { CvService } from '../../services/cv.service';
 import { isPlatformBrowser } from '@angular/common';
 import { jsPDF } from 'jspdf';
+import { PdfService } from '../../services/pdf.service';
 import { AuthService } from '../../services/auth.service';
 
 
@@ -28,7 +29,7 @@ export class InformationCvComponent implements OnInit {
     { number: 5, description: 'Passer Coding Game' }
   ];
 
-  constructor(private fb: FormBuilder, private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private authService: AuthService) {
+  constructor(private fb: FormBuilder, private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private authService: AuthService, private pdfService: PdfService) {
     this.form = this.fb.group({
      
       academicFormations: this.fb.array([]),
@@ -282,6 +283,32 @@ export class InformationCvComponent implements OnInit {
     // Implémentez la logique de sauvegarde ici
     console.log('CV sauvegardé dans la bibliothèque');
   }
+
+  isGenerating=false;
+  async generateCV() {
+    if (this.isGenerating) return;
+    this.isGenerating = true;
+  
+    try {
+      const element = document.getElementById('cv-content');
+      if (!element) {
+        throw new Error('CV content element not found');
+      }
+  
+      // Apply PDF-specific styles
+      element.classList.add('pdf-export-mode');
+      
+      await this.pdfService.generateMultiPagePdf(element, 'my-cv');
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      // Show error to user
+    } finally {
+      const element = document.getElementById('cv-content');
+      if (element) element.classList.remove('pdf-export-mode');
+      this.isGenerating = false;
+    }
+  }
+
   languageList: string[] = ['Français', 'Anglais', 'Allemand', 'Arabe', 'Italien', 'Espagnol'];
   levels: string[] = ['Débutant', 'Intermédiaire', 'Avancé', 'Courant', 'Langue Maternelle'];
   
