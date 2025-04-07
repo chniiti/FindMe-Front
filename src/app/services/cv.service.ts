@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Cv } from '../_model/Cv';
 
-@Injectable({
+@Injectable({ 
   providedIn: 'root'
 })
 export class CvService {

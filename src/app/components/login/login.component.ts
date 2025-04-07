@@ -49,6 +49,7 @@ export class LoginComponent {
             
             const role = decodedToken.role;
             const userId = decodedToken.userId;
+            const email = decodedToken.email;
   
             if (!userId) {
               console.error("⚠️ Erreur: userId est indéfini !");
@@ -56,7 +57,9 @@ export class LoginComponent {
             }
   
             localStorage.setItem("role", role);
+            localStorage.setItem("email", email);
             localStorage.setItem("userId", userId.toString());
+
             this.router.navigate(['/cv-manuelle']);
   
             console.log(`Login réussi: userId=${userId}, rôle=${role}`);

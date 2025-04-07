@@ -1,13 +1,28 @@
 /* ============================================= */
 /* STRUCTURE DE BASE */
 /* ============================================= */
+
 .cv-container {
     font-family: Arial, sans-serif;
     max-width: 100%;
-    padding: 20px;
     box-sizing: border-box;
   }
+  .competence-group {
+    display: flex;
+    align-items: flex-start; /* Aligns the text at the top */
+
+  }
   
+  .competence-group h4 {
+    margin: 0; /* Removes default margin */
+    white-space: nowrap; /* Prevents wrapping of h4 */
+  }
+  
+  .competence-group p {
+    margin: 0; /* Removes default margin */
+    flex: 1; /* Allows p to take up available space */
+    word-wrap: break-word; /* Ensures long words break properly */
+  }
   .a4-page {
     width: 210mm;
     min-height: 297mm;
@@ -257,7 +272,7 @@
             h4.name {
               color: rgb(0, 0, 0);
               font-weight: bold;
-              margin: 0; // Reset margin for flex alignment
+              margin-right: 2px; // Reset margin for flex alignment
           
               &::before {
                 color: rgb(0, 0, 0);
@@ -295,7 +310,7 @@
         p {
           color: #000000; /* Bleu marine */
           margin-bottom: 10px;
-          padding-left: 40px;
+          padding-left: 10px;
           padding-right: 30px;
         }
       }
@@ -360,3 +375,144 @@
       }
     }
   }
+  /* Experience Section Styles */
+.cv-section {
+  margin-bottom: 20px;
+  
+  h3 {
+    background-color: #074e9b;
+    color: rgb(224, 221, 221);
+    padding: 8px 15px;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+  
+  .experience {
+    margin-bottom: 25px;
+    
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin-bottom: 8px;
+      
+      .period {
+        font-weight: bold;
+        margin-right: 15px;
+      }
+      
+      .position {
+        font-weight: bold;
+        margin: 0 10px 0 0;
+        font-size: 1.05em;
+      }
+      
+      .company {
+        font-style: italic;
+        margin: 0;
+        font-size: 0.95em;
+      }
+    }
+    
+    .project {
+      margin-left: 20px;
+      
+      .project-name {
+        margin: 8px 0;
+        font-weight: bold;
+        
+        .project-label {
+          font-weight: bold;
+          margin-right: 5px;
+        }
+        
+        .project-value {
+          font-style: italic;
+        }
+      }
+      
+      .project-detail {
+        margin: 5px 0;
+        
+        .detail-label {
+          font-weight: bold;
+          margin-right: 5px;
+        }
+        
+        .detail-value {
+          font-style: italic;
+        }
+      }
+      
+      .work-done {
+        margin: 10px 0;
+        
+        .detail-label {
+          font-weight: bold;
+          margin-bottom: 5px;
+        }
+        
+        .detail-content {
+          margin-left: 15px;
+          
+          p {
+            margin: 5px 0;
+          }
+          
+          ul {
+            margin: 5px 0;
+            padding-left: 20px;
+          }
+        }
+      }
+    }
+  }
+}
+.exp-header {
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .working-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* Reduced gap between period and competence-group */
+  }
+
+  .period {
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  .competence-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    .project-label {
+      margin: 0;
+      font-weight: bold;
+      font-size: 0.95em; /* Slightly smaller font size */
+    }
+
+    .project-value {
+      font-style: italic;
+      font-size: 0.95em; 
+      /* Slightly smaller font size */
+    }
+  }
+
+  .company {
+    margin: 0;
+    font-style: italic;
+    text-align: right;
+    white-space: nowrap;
+    align-self: center; /* Vertically centers company name */
+  }
+}
+.experience span{
+  margin-left: 1% !important;
+}
