@@ -1,54 +1,248 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { TemplateService } from '../../services/template.service';
 import { Router } from '@angular/router';
+import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
+import { HttpParams } from '@angular/common/http';
+import { CvService } from '../../services/cv.service';
+import { PdfService } from '../../services/pdf.service';
 
 
+interface Language {
+  name: string;
+  level: string;
+}
+interface Education {
+  diploma: string;
+  institution: string;
+  year: string;
+  dateDebut: string 
+  dateFin: string ;
+}
+interface Competences {
+  langages_balisage: string[];
+  programmation: string[];
+  frameworks: string[];
+  bibliotheques: string[];
+  api: string[];
+  base_donnees: string[];
+  systeme_exploitation: string[];
+  conception: string[];
+  methodologies: string[];
+  design_patterns: string[];
+  architectures: string[];
+  outils: string[];
+}
 @Component({
   selector: 'app-model-cv',
   templateUrl: './model-cv.component.html',
   styleUrls: ['./model-cv.component.scss']
 })
-export class ModelCvComponent {
+export class ModelCvComponent implements OnInit {
   showConfirmation = false;
-
-  constructor(private templateService: TemplateService, private router: Router){}
-
-  templates = [
-    {
-      id: 1,
-      name: 'Développeur Full Stack',
-      description: 'Modèle pour développeurs Java/JEE',
-      thumbnail: 'developpeur',
-      selected: false,
-      headerImage: 'assets/images/Modele-cv/DPC-1-BLEU.PNG'
-
-    },
-    {
-      id: 2,
-      name: 'Administrateur DevOps',
-      description: 'Modèle pour profils systèmes et DevOps',
-      thumbnail: 'devops',
-      selected: false,
-      headerImage: 'assets/images/Modele-cv/DPC-2-GOLD.PNG'
-
-    }
-  ];
-
-    // RxJS Subject to emit selected template
-    private selectedTemplateSubject = new BehaviorSubject<any>(null);
-    selectedTemplate$ = this.selectedTemplateSubject.asObservable();
-
+  userData: any;
+  cvData: any;
   selectedTemplate: any = null;
   currentStep: 'selection' | 'preview' = 'selection';
   headerImageUrl = 'assets/images/Modele-cv/DPC-1-BLEU.PNG';
 
+  templates = [
+    // {
+    //   id: 1,
+    //   name: 'Développeur Full Stack',
+    //   description: 'Modèle pour développeurs Java/JEE',
+    //   thumbnail: 'developpeur',
+    //   selected: false,
+    //   headerImage: 'assets/images/Modele-cv/DPC-1-BLEU.PNG'
+    // },
+    {
+      id: 1,
+      name: 'Développeur Full Stack',
+      description: 'Modèle pour développeurs ',
+      thumbnail: 'devops',
+      selected: false,
+      headerImage: 'assets/images/Modele-cv/DPC-2-GOLD.PNG'
+    }
+  ];
 
-  // Données du CV Développeur
+  private selectedTemplateSubject = new BehaviorSubject<any>(null);
+  selectedTemplate$ = this.selectedTemplateSubject.asObservable();
+
+  constructor(
+    private templateService: TemplateService,
+    private router: Router,
+    private apiRoutingServiceUser: ApiRoutingServiceUser,
+    private cvService: CvService,
+    private pdfService: PdfService
+  ) {}
+
+  ngOnInit(): void {
+    const email = localStorage.getItem("email");
+    const userId = Number(localStorage.getItem("userId"));
+    
+    if (email) {
+      this.loadUser(email);
+    }
+    
+    if (userId) {
+      this.loadCv(userId);
+    }
+  }
+
+  private loadUser(email: string): void {
+    this.apiRoutingServiceUser.requestGetApi(
+      '/find-user-by-email', 
+      new HttpParams().set('email', email)
+    ).subscribe({
+      next: (response) => {
+        this.userData = response;
+        this.updateCvDataWithUserInfo();   
+        console.log('User loaded:', response);
+      },
+      error: (error) => {
+        console.error('Failed to get user information:', error);
+      }
+    });
+  }
+
+  private loadCv(userId: number): void {
+    this.cvService.getCvByUserId(userId).subscribe({
+      next: (response) => {
+        console.log('CV loaded:', response);
+        this.cvData = response;
+        this.updateCvDataWithUserInfo(); 
+      },
+      error: (error) => console.error('Error loading CV:', error)
+    });
+  }
+
+  
+
+  
+  private formatEducationYear(dateDebut: string | null, dateFin: string | null): string {
+    if (!dateDebut && !dateFin) return '';
+    const startYear = dateDebut ? new Date(dateDebut).getFullYear() : '';
+    const endYear = dateFin ? new Date(dateFin).getFullYear() : 'Présent';
+    return startYear ? `${startYear} - ${endYear}` : endYear.toString();
+  }
+
+  private splitCompetences(input: string | string[] | undefined): string[] {
+    if (!input) return [];
+    
+    // If it's already an array, return it
+    if (Array.isArray(input)) return input;
+    
+    // Split by comma first, then flatten any splits from spaces
+    return input.split(',')
+      .map(item => item.trim())
+      .filter(item => item.length > 0);
+  }
+  private formatExperiencePeriod(dateDebut: string, dateFin: string): string {
+    if (!dateDebut && !dateFin) return '';
+    
+    const frenchMonths = [
+      'janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+      'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'
+    ];
+    
+    const startDate = dateDebut ? new Date(dateDebut) : null;
+    const endDate = dateFin ? new Date(dateFin) : null;
+    
+    const startMonth = startDate ? frenchMonths[startDate.getMonth()] : '';
+    const startYear = startDate ? startDate.getFullYear() : '';
+    const endMonth = endDate ? frenchMonths[endDate.getMonth()] : '';
+    const endYear = endDate ? endDate.getFullYear() : '';
+    
+    const startStr = startDate ? `${startMonth} ${startYear}` : '';
+    const endStr = endDate ? 
+      (dateFin === 'Present' ? 'Présent' : `${endMonth} ${endYear}`) : 
+      'Présent';
+      
+    return startStr ? `${startStr} - ${endStr}` : endStr;
+  }
+  private updateCvDataWithUserInfo(): void {
+    if (this.userData) {
+      this.cvDataDev.user = {
+        firstname: this.userData.firstName,
+        lastname: this.userData.lastName
+      };  
+      this.cvDataDevOps.user = {
+        firstname: this.userData.firstName,
+        lastname: this.userData.lastName,
+        address: this.cvDataDevOps.user.address, // Keep existing address
+        phone: this.userData.phone,     // Keep existing phone
+        email: localStorage.getItem("email")|| this.cvDataDevOps.user.email, // Use API email or fallback
+        linkedin: this.cvDataDevOps.user.linkedin, // Keep existing linkedin
+        github: this.cvDataDevOps.user.github    // Keep existing github
+      };
+            
+      if (this.cvData?.educations) {
+        const educations: Education[] = this.cvData.educations.map((edu: any) => ({
+          diploma: edu.diplome,
+          institution: edu.university,
+          year: this.formatEducationYear(edu.dateDebut, edu.dateFin),
+          dateDebut: edu.dateDebut,
+          dateFin: edu.dateFin
+        }));
+        this.cvDataDev.educations = [...educations];
+        this.cvDataDevOps.educations = [...educations];
+      }
+      if (this.cvData?.langues) {
+        const languages: Language[] = this.cvData.langues.map((lang: any) => ({
+          name: lang.name,
+          level: lang.niveau
+        }));
+        this.cvDataDevOps.languages = [...languages];  
+      }
+
+      if (this.cvData?.competences && this.cvData?.competences.length > 0) {
+        const transformedCompetences: Competences = {
+          langages_balisage: this.splitCompetences(this.cvData.competences[0].langageBallsage),
+          programmation: this.splitCompetences(this.cvData.competences[0].languageProgrammation),
+          frameworks: this.splitCompetences(this.cvData.competences[0].framework),
+          bibliotheques: this.splitCompetences(this.cvData.competences[0].bibliotheque),
+          api: this.splitCompetences(this.cvData.competences[0].api),
+          base_donnees: this.splitCompetences(this.cvData.competences[0].db),
+          systeme_exploitation: this.splitCompetences(this.cvData.competences[0].systemExploitation),
+          conception: this.splitCompetences(this.cvData.competences[0].conception),
+          methodologies: this.splitCompetences(this.cvData.competences[0].methodologie),
+          design_patterns: this.splitCompetences(this.cvData.competences[0].designPattern),
+          architectures: this.splitCompetences(this.cvData.competences[0].architechture),
+          outils: this.splitCompetences(this.cvData.competences[0].outils)
+        };
+      
+        this.cvDataDevOps.competences = transformedCompetences;
+      }      
+      if (this.cvData?.experiences) {
+        const experiences = (this.cvData.experiences || []).map((exp: any) => ({
+          position: exp.poste || '',
+          company: exp.entreprise || '',
+          client: exp.client || '',
+          period: this.formatExperiencePeriod(exp.dateDebut, exp.dateFin),
+          projects: [
+            {
+              name: exp.nomProjet || '',
+              description: exp.description || '',
+              workDone: exp.travailRealise || '',
+              environment: exp.environnement || '',
+              technologies: exp.technologies || '' ,
+              equipe:exp.equipe || '',// Add if available in your data
+            }
+          ]
+        }));
+    
+        this.cvDataDev.experiences = [...experiences];
+        this.cvDataDevOps.experiences = [...experiences];
+    
+      }
+    }
+  }
+
+  // CV Data
   cvDataDev = {
     user: {
-      firstname: 'H',
-      lastname: 'B'
+      firstname: '',
+      lastname: ''
     },
     title: 'Développeur Java, JEE',
     experienceYears: 3,
@@ -101,75 +295,153 @@ export class ModelCvComponent {
         year: '2019'
       }
     ],
-    languages: [
-      { name: 'Anglais', level: 'Intermédiaire' },
-      { name: 'Français', level: 'Courant' }
-    ]
+    languages: [] as Language[] // Initialize as empty array
   };
 
-  // Données du CV DevOps
   cvDataDevOps = {
     user: {
-      firstname: 'I',
-      lastname: 'K'
+      firstname: 'Nom',
+      lastname: 'Prénom',
+      email: 'Champ Email',
+      phone: 'Champ Numéro',
+      address: '',
+      linkedin: '',
+      github: ''
     },
-    title: 'Administrateur système linux et intégrateur Devops',
-    experienceYears: 3,
+    title: '',
+    profil: ``,
     competences: {
-      systemes: ['Debian (10,11,12)', 'Ubuntu (20.04 LTS, 22.04 LTS, 24.04 LTS)', 'RedHat(7,8,9)', 'CentOS(7,8,9)', 'Manjaro'],
-      reseau: ['SSL/TLS', 'Fail2ban', 'ufw', 'SELinux', 'DNS', 'DHCP', 'SSH', 'FTP', 'Cert-Manager'],
-      administration: ['Gestion des utilisateurs et groupes', 'Gestion des permissions', 'Gestion des process', 'Gestion des disques', 'Gestion des paquets', 'Gestion des réseaux', 'Configuration des Firewalls', 'Load Balancing (Ha proxy, Nginx)'],
-      bdd: ['MySQL', 'MariaDB', 'PostgreSQL', 'MongoDB'],
-      virtualisation: ['Docker', 'Vagrant', 'KVM', 'VirtualBox', 'VMWare', 'Proxmox', 'VM-Manager'],
-      services: ['Nginx', 'Apache', 'MySQL', 'MariaDB', 'Postfix', 'OpenSSH', 'Haproxy', 'Tomcat-Apache'],
-      devops: ['Ansible', 'Terraform', 'Vagrant', 'Git', 'AWS', 'Jenkins', 'Docker', 'Gitlab', 'Maven', 'Nexus', 'SonarQube', 'Kubernetes', 'Prometheus', 'Grafana', 'Gitlab CI/CD', 'Argo CD', 'elasticsearch'],
-      scripting: ['Bash', 'Shell'],
-      monitoring: ['Prometheus', 'Grafana', 'Nagios', 'elasticsearch']
+      langages_balisage: ['HTML5', 'XML'],
+      programmation: ['PHP5', 'PHP7', 'PHP8', 'JavaScript', 'Java', 'Node.js'],
+      frameworks: [
+        'Laravel',
+        'PHPUnit',
+        'REST API',
+        'AUTH',
+        'Symfony',
+        'API Platform',
+        'Bootstrap',
+        'CSS3',
+        'Angular',
+        'Zend'
+      ],
+      bibliotheques: ['ReactJs', 'PDFJs', 'Ajax', 'jQuery', 'FullCalendar', 'Axios'],
+      api: [
+        'REST (Google, Facebook, Firebase, Tableau, Payment Gateway, SMS, CloudConvert, Monetico)',
+        'GRAPH (SharePoint API)',
+        'SOAP'
+      ],
+      base_donnees: ['MySQL', 'SQLite', 'PostgreSQL', 'MongoDB', 'Firebase'],
+      systeme_exploitation: ['Windows', 'Ubuntu', 'macOS'],
+      conception: ['UML'],
+      methodologies: ['Agile Scrum'],
+      design_patterns: ['MVC', 'SOLID'],
+      architectures: ['MVC', 'Microservice'],
+      outils: [
+        'Git',
+        'GitHub',
+        'Bitbucket',
+        'SVN',
+        'CodeCommit AWS',
+        'JIRA',
+        'MySQL Workbench',
+        'Composer',
+        'NPM',
+        'VSCode',
+        'PHPStorm',
+        'MAMP',
+        'XAMPP',
+        'FileZilla',
+        'Docker'
+      ]
     },
+    languages: [
+      { name: "Anglais", level: "Technique" }
+    ],
     educations: [
       {
-        diploma: 'Certificat en réparation et installation de matériel Informatique',
-        year: '2023'
-      },
-      {
-        diploma: 'Certification en DevOps Tools',
-        year: '2022'
-      },
-      {
-        diploma: 'Certification en Kubernetes',
-        year: '2022'
+        diploma: "Licence développement des systèmes d'Informations",
+        institution: "Institut Supérieur des études Technologiques",
+        year: "2018"
       }
     ],
-    languages: [
-      { name: 'Anglais', level: 'Professionnel' }
-    ]
+    experiences: [
+      {
+        position: "Développeur Full Stack Javascript, PHP, Laravel, React",
+        company: "Nostatik Media",
+        period: "Décembre 2021 - Présent",
+        projects: [
+          {
+            name: "Migration de la plateforme web Symmetryk de Javascript vers React",
+            description:
+              `- Découpage des interfaces en composants indépendants.
+               - Migration des interfaces utilisateurs (Authentification, Création fichier PDF, …).
+               - Migration du module Digital Assets utilisant Tree-React.
+               - Amélioration de l'expérience utilisateur avec mises à jour dynamiques.
+               - Implémentation du rendu virtuel et du chargement progressif.`,
+            environment:
+              "Laravel 9, Javascript, Axios, React 18, Tailwind CSS, Docker, GIT, JIRA, PHPStorme, Redux",
+            equipe:""
+          },
+         
+        ]
+      }
+        ]
   };
-
+  
   selectTemplate(template: any): void {
     this.templates.forEach(t => t.selected = false);
     template.selected = true;
     this.selectedTemplate = template;
     this.currentStep = 'preview';
-    this.templateService.setSelectedTemplate(template); // Update the selected template
-
+    
+    this.selectedTemplate.cvData = template.thumbnail === 'developpeur' 
+      ? this.cvDataDev 
+      : this.cvDataDevOps;
+      
+    this.templateService.setSelectedTemplate(template);
   }
 
   prevStep(): void {
     this.currentStep = 'selection';
   }
 
-  generateCV(): void {
-      this.router.navigateByUrl('/cv');
-  }
+
 
   getFullName(): string {
-    const data = this.selectedTemplate?.thumbnail === 'developpeur' ? this.cvDataDev : this.cvDataDevOps;
-    return `${data.user?.firstname}.${data.user?.lastname}`;
+    const data = this.selectedTemplate?.thumbnail === 'developpeur' 
+      ? this.cvDataDev 
+      : this.cvDataDevOps;
+    return `${data.user?.firstname} ${data.user?.lastname}`;
   }
 
   getCurrentData(): any {
-    return this.selectedTemplate?.thumbnail === 'developpeur' ? this.cvDataDev : this.cvDataDevOps;
+    return this.selectedTemplate?.thumbnail === 'developpeur' 
+      ? this.cvDataDev 
+      : this.cvDataDevOps;
   }
-
+  isGenerating=false;
+  async generateCV() {
+    if (this.isGenerating) return;
+    this.isGenerating = true;
   
+    try {
+      const element = document.getElementById('cv-content');
+      if (!element) {
+        throw new Error('CV content element not found');
+      }
+  
+      // Apply PDF-specific styles
+      element.classList.add('pdf-export-mode');
+      
+      await this.pdfService.generateMultiPagePdf(element, 'my-cv');
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      // Show error to user
+    } finally {
+      const element = document.getElementById('cv-content');
+      if (element) element.classList.remove('pdf-export-mode');
+      this.isGenerating = false;
+    }
+  }
 }

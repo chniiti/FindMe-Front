@@ -132,12 +132,15 @@
           <app-search-filter (searchCriteria)="onSearchCriteria($event)" style="width: 80%;"></app-search-filter>
           <div class="grid grid-cols-10 gap-4 p-4 h-[80vh]" style="width: -webkit-fill-available">
             <!-- Left Side (Job Listings) -->
+
             <div class="col-span-4  h-full overflow-auto p-1">
               <app-job-card *ngFor="let job of filteredJobs" [job]="job" (jobSelected)="onJobSelected(job)" [isSelected]="selectedJob === job" ></app-job-card>
             </div>    
         
             <!-- Right Side (Job Description) -->
+
             <app-job-description style="position: relative;" class="col-span-6 h-full overflow-auto" *ngIf="selectedJob" [job]="selectedJob" [isEmpty]="!hasJobs"></app-job-description>
+
           </div>
         </div>        
       </div>

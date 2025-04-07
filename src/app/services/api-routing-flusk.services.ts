@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class apiRoutingServiceFlusk {
   // private apiUrl = '';
-  private apiUrl = 'http://localhost:8000';
+  private apiUrl = 'https://find-me-python.dpc.com.tn';
   constructor(private http: HttpClient) { }
 
   requestApi(urlPath: string, body: any, params?: HttpParams): Observable<string> {

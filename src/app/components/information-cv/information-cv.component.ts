@@ -8,7 +8,7 @@ import { jsPDF } from 'jspdf';
 
 
 @Component({
-  selector: 'app-information-cv',
+  selector: 'app-information-cv', 
   templateUrl: './information-cv.component.html',
   styleUrls: ['./information-cv.component.scss']
 })
