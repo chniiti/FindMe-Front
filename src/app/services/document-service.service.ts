@@ -36,4 +36,15 @@ export class DocumentServiceService {
   getDocumentsByUser(userId: number): Observable<any> {
     return this.http.get(`${this.apiUrl}/user/${userId}`);
   }
+
+  deleteFile(fileUrl: string): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/delete?fileUrl=${encodeURIComponent(fileUrl)}`);
+  }
+
+  getDocumentByFileName(fileName: string): Observable<any> {
+    const params = new HttpParams().set('fileName', fileName);
+    return this.http.get(`${this.apiUrl}/by-filename`, { params });
+  }
+  
+  
 }

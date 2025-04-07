@@ -1,7 +1,7 @@
 <div class="card-container" *ngIf="documents.length > 0">
   <div class="card">
     <div class="card-header">
-      <h1 class="title">Diplômes</h1>
+      <h1 class="title">Diplômes & Certificats</h1>
     </div>
     <hr />
     <div class="card-body">
@@ -9,7 +9,7 @@
       <div class="section-item" *ngFor="let document of documents">
         <span class="section-title">{{ document.document.fileName }}</span> <!-- Display file name for each document -->
         <div class="section-actions">
-          <button class="edit-button">
+          <button class="edit-button" (click)="confirmDelete(document.document.filePath)">
             <i class="fas fa-trash"></i>
           </button>
           <a (click)="openPdf(document.document.base64Content, $event)" class="consult-link">Consulter</a> <!-- Open PDF on click -->

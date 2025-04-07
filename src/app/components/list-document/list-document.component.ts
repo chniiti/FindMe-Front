@@ -28,15 +28,30 @@ export class ListDocumentComponent implements OnInit {
     } else {
       console.error('User is not authenticated');
     }
+
+    const sampleBase64 = 'JVBERi0xLjQKJeLjz9MKMyAwIG9iago8PC9UeXBlIC9QYWdl...'; // Short test base64
+    this.pdfSrc = 'data:application/pdf;base64,' + sampleBase64;
+    this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
+    this.showPdf = true;
+
   }
 
   // Method to open PDF in an iframe
-  openPdf(base64Document: string, event: Event): void {
-    event.preventDefault(); // Prevent automatic download
-    this.pdfSrc = 'data:application/pdf;base64,' + base64Document;
-    this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
-    this.showPdf = true; // Show the PDF iframe
+openPdf(base64Document: string, event: Event): void {
+  event.preventDefault();
+
+  if (!base64Document) {
+    console.error('Base64 content is empty');
+    return;
   }
+
+  console.log('Base64 content (start):', base64Document.substring(0, 30)); // Log beginning of string
+
+  this.pdfSrc = 'data:application/pdf;base64,' + base64Document;
+  this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
+  this.showPdf = true;
+}
+
 
   // Close the PDF iframe
   closePdf(): void {
@@ -55,6 +70,25 @@ export class ListDocumentComponent implements OnInit {
           console.error('Error loading documents:', error);
         }
       );
+    }
+  }
+
+  onDeleteFile(fileUrl: string) {
+    this.documentService.deleteFile(fileUrl).subscribe({
+      next: response => {
+        console.log('Success:', response);
+        // Optionally refresh the view or remove item from list
+      },
+      error: error => {
+        console.error('Error deleting file:', error);
+      }
+    });
+  }
+
+  confirmDelete(fileUrl: string): void {
+    const confirmResult = confirm('Are you sure you want to delete this document?');
+    if (confirmResult) {
+      this.onDeleteFile(fileUrl);
     }
   }
 }
