@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Cv } from '../_model/Cv';
+import { AuthService } from './auth.service';
 
 @Injectable({ 
   providedIn: 'root'
@@ -9,16 +10,21 @@ import { Cv } from '../_model/Cv';
 export class CvService {
   // private apiUrl = 'https://find-me.2.1-cv.dpc.com.tn/api/v1'; 
   private apiUrl = 'http://localhost:9158/api/v1';
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient , private authService: AuthService) {}
 
-    //  Récupérer un CV par userId
+   
+  
     getCvByUserId(userId: number): Observable<Cv | null> {
-      return this.http.get<Cv | null>(`${this.apiUrl}/CVs/${userId}`); 
+      return this.http.get<Cv | null>(`${this.apiUrl}/CVs/${userId}`);
     }
     
-    //  Créer un CV
+    
+    
     createCv(userId: number, cvData: Cv): Observable<Cv> {
-      return this.http.post<Cv>(`${this.apiUrl}/create/Cv/${userId}`, cvData); }
+      
+      return this.http.post<Cv>(`${this.apiUrl}/create/Cv/${userId}`, cvData);
+    }
+    
     
 
  // Méthode pour mettre à jour un CV
@@ -30,8 +36,11 @@ export class CvService {
   getAllCvs(): Observable<any[]> {
     return this.http.get<any[]>(`${this.apiUrl}/read`);
   }
-  //  Sauvegarder un CV (créer ou mettre à jour)
-  saveCv(userId: number, cvData: Cv): Observable<Cv> {
+
+
+
+  saveCv(userId: number,cvData: Cv): Observable<Cv> {
     return this.http.post<Cv>(`${this.apiUrl}/save`, cvData);
   }
+  
 }
