@@ -1,53 +1,90 @@
-import { Component } from '@angular/core';
-
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { DocumentServiceService } from '../../services/document-service.service';
 
 @Component({
   selector: 'app-list-document',
   templateUrl: './list-document.component.html',
   styleUrls: ['./list-document.component.scss']
 })
-export class ListDocumentComponent {
-  email: string = '';
-  showPdf = false; // Flag pour afficher/masquer l'iframe
-  pdfSrc = ''; // Source du PDF brut
-  sanitizedPdfSrc!: SafeResourceUrl; // Source sécurisée pour l'iframe
+export class ListDocumentComponent implements OnInit {
+  showPdf = false;
+  sanitizedPdfSrc!: SafeResourceUrl;
+  userId: number | null = null;
+  documents: any[] = [];
+  selectedDocument: any = null;
 
   constructor(
-    // private fileService: FileService,
     private authService: AuthService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private documentService: DocumentServiceService
   ) {}
 
-  // ngOnInit(): void {
-  //   this.email = this.authService.getEmailFromToken(); // Récupère l'email du user connecté
-  //   if (this.email) {
-  //     this.getUserProfile();
-  //   } else {
-  //     console.error('Utilisateur non connecté');
-  //   }
-  // }
+  ngOnInit(): void {
+    this.userId = this.authService.getUserId();
+    if (this.userId) {
+      this.loadDocuments();
+    } else {
+      console.error('User is not authenticated');
+    }
+  }
 
-  // getUserProfile(): void {
-  //   this.fileService.getUserProfile(this.email).subscribe({
-  //     next: (data) => {
-  //       this.userProfile = data;
-  //     },
-  //     error: (err) => {
-  //       console.error('Erreur lors de la récupération du profil :', err);
-  //     }
-  //   });
-  // }
+  loadDocuments(): void {
+    if (this.userId) {
+      this.documentService.getDocumentsByUser(this.userId).subscribe(
+        (response: any[]) => {
+          this.documents = response;
+          console.log('Documents loaded:', this.documents);
+        },
+        (error) => {
+          console.error('Error loading documents:', error);
+        }
+      );
+    }
+  }
 
-  openPdf(base64Document: string, event: Event): void {
-    event.preventDefault(); // Empêche le téléchargement automatique
-    this.pdfSrc = 'data:application/pdf;base64,' + base64Document;
-    this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
-    this.showPdf = true;
+  viewDocument(documentData: any): void {
+    this.selectedDocument = documentData;
+    if (documentData.presignedUrl) {
+      // Sanitize the URL and open it
+      this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(documentData.presignedUrl);
+      this.showPdf = true;
+    } else {
+      console.error('No presigned URL available for this document');
+    }
   }
 
   closePdf(): void {
     this.showPdf = false;
+    this.selectedDocument = null;
   }
+
+
+  confirmDelete(documentId: number, fileName: string): void {
+    const confirmResult = confirm(`Êtes-vous sûr de vouloir supprimer ${fileName}?`);
+    
+    if (confirmResult) {
+      this.deleteDocument(documentId);
+      alert('Document supprimé avec succès');
+    }
+    // No else block needed — nothing happens if user cancels
+  }
+  
+isDeleting = false;
+
+deleteDocument(documentId: number): void {
+    this.isDeleting = true;
+    this.documentService.deleteDocument(documentId).subscribe({
+        next: () => {
+            this.documents = this.documents.filter(
+                doc => doc.document.idDocument !== documentId
+            );
+            this.isDeleting = false;
+        },
+        error: () => {
+            this.isDeleting = false;
+        }
+    });
+}
 }

@@ -174,5 +174,22 @@
     border-radius: 5px;
   }
 
+  .download-button {
+    margin-left: auto; /* Déplacer à droite */
+    background-color: #564cc4; /* Couleur du bouton */
+    color: white; /* Couleur du texte */
+    padding: 10px 20px; /* Espacement interne */
+    border: none; /* Pas de bordure */
+    border-radius: 5px; /* Coins arrondis */
+    cursor: pointer; /* Curseur en main */
+    display: flex; /* Pour aligner le texte et l'icône */
+    align-items: center; /* Aligner verticalement */
+    gap: 5px; /* Espacement entre le texte et l'icône */
+  }
+  
+  .download-button:hover {
+    background-color: #463da8; /* Couleur au survol */
+  }
+
   
   
