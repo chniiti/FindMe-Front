@@ -420,28 +420,4 @@ export class ModelCvComponent implements OnInit {
       ? this.cvDataDev 
       : this.cvDataDevOps;
   }
-  isGenerating=false;
-  async generateCV() {
-    if (this.isGenerating) return;
-    this.isGenerating = true;
-  
-    try {
-      const element = document.getElementById('cv-content');
-      if (!element) {
-        throw new Error('CV content element not found');
-      }
-  
-      // Apply PDF-specific styles
-      element.classList.add('pdf-export-mode');
-      
-      await this.pdfService.generateMultiPagePdf(element, 'my-cv');
-    } catch (error) {
-      console.error('Error generating PDF:', error);
-      // Show error to user
-    } finally {
-      const element = document.getElementById('cv-content');
-      if (element) element.classList.remove('pdf-export-mode');
-      this.isGenerating = false;
-    }
-  }
 }

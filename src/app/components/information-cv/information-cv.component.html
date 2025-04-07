@@ -285,7 +285,7 @@
       </div>
 
       <!-- Step 4 - model cv Beehive -->
-      <div *ngIf="activeStep === 4" class="step-4-container">  
+      <div *ngIf="activeStep === 4" class="step-4-container" (click)="generateCV()">  
         <button class="download-button">
           Télécharger Votre CV
           <i class="fas fa-download"></i>

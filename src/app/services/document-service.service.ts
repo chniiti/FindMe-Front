@@ -1,51 +1,62 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { catchError, Observable, throwError } from 'rxjs';
 import { AuthService } from './auth.service';
-
 
 @Injectable({
   providedIn: 'root'
-})  
+})
 export class DocumentServiceService {
 
-  //private apiUrl='http://localhost:9068/api/document'
-  private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/document';
-  constructor(private http: HttpClient, private authService: AuthService  ) { }
+  private apiUrl = 'http://localhost:9068/api/document';
+  // private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/document';
 
-      // Upload document
-      uploadDocument(file: File, fileName: string): Observable<any> {
-        const formData: FormData = new FormData();
-        formData.append('file', file);
-        formData.append('fileName', fileName);
-    
-        // Récupérer l'ID de l'utilisateur à partir du service d'authentification
-        const userId = this.authService.getUserId();
-    
-        if (userId !== null) {
-          formData.append('idUser', userId.toString()); // Assurez-vous que l'ID utilisateur est une chaîne
-    
-          // Envoi de la requête POST au backend
-          return this.http.post(this.apiUrl, formData);
-        } else {
-          // Si l'ID utilisateur est introuvable, vous pouvez renvoyer une erreur ou gérer le cas
-          throw new Error('User is not authenticated');
-        }
-      }
+  constructor(private http: HttpClient, private authService: AuthService) { }
 
-  // Method to get documents by user ID
+  // Upload document
+  uploadDocument(file: File, fileName: string): Observable<any> {
+    const formData: FormData = new FormData();
+    formData.append('file', file);
+    formData.append('fileName', fileName);
+
+    const userId = this.authService.getUserId();
+
+    if (userId !== null) {
+      formData.append('idUser', userId.toString());
+      return this.http.post(this.apiUrl, formData);
+    } else {
+      throw new Error('User is not authenticated');
+    }
+  }
+
+  // Get documents by user ID
   getDocumentsByUser(userId: number): Observable<any> {
     return this.http.get(`${this.apiUrl}/user/${userId}`);
   }
 
-  deleteFile(fileUrl: string): Observable<any> {
-    return this.http.delete(`${this.apiUrl}/delete?fileUrl=${encodeURIComponent(fileUrl)}`);
-  }
+  // Delete document by file URL
+  deleteDocument(documentId: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${documentId}`).pipe(
+        catchError(this.handleError)
+    );
+}
 
+  // Get document by file name
   getDocumentByFileName(fileName: string): Observable<any> {
     const params = new HttpParams().set('fileName', fileName);
     return this.http.get(`${this.apiUrl}/by-filename`, { params });
   }
-  
-  
+
+  // Get document or presigned URL by document ID
+  getDocument(id: number): Observable<any> {
+    return this.http.get(`${this.apiUrl}/${id}`).pipe(
+      catchError(this.handleError)
+    );
+  }
+
+  // Error handling method
+  private handleError(error: any): Observable<never> {
+    console.error('An error occurred:', error);
+    return throwError(() => new Error('Something went wrong; please try again later.'));
+  }
 }

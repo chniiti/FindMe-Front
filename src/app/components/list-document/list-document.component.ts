@@ -9,11 +9,11 @@ import { DocumentServiceService } from '../../services/document-service.service'
   styleUrls: ['./list-document.component.scss']
 })
 export class ListDocumentComponent implements OnInit {
-  showPdf = false; // Flag to show/hide iframe
-  pdfSrc = ''; // Raw PDF source
-  sanitizedPdfSrc!: SafeResourceUrl; // Secure source for iframe
-  userId: number | null = null; 
-  documents: any[] = []; // Array to hold documents
+  showPdf = false;
+  sanitizedPdfSrc!: SafeResourceUrl;
+  userId: number | null = null;
+  documents: any[] = [];
+  selectedDocument: any = null;
 
   constructor(
     private authService: AuthService,
@@ -22,48 +22,19 @@ export class ListDocumentComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.userId = this.authService.getUserId();  // Get userId dynamically from the token
+    this.userId = this.authService.getUserId();
     if (this.userId) {
-      this.loadDocuments(); // Load documents for the user
+      this.loadDocuments();
     } else {
       console.error('User is not authenticated');
     }
-
-    const sampleBase64 = 'JVBERi0xLjQKJeLjz9MKMyAwIG9iago8PC9UeXBlIC9QYWdl...'; // Short test base64
-    this.pdfSrc = 'data:application/pdf;base64,' + sampleBase64;
-    this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
-    this.showPdf = true;
-
   }
 
-  // Method to open PDF in an iframe
-openPdf(base64Document: string, event: Event): void {
-  event.preventDefault();
-
-  if (!base64Document) {
-    console.error('Base64 content is empty');
-    return;
-  }
-
-  console.log('Base64 content (start):', base64Document.substring(0, 30)); // Log beginning of string
-
-  this.pdfSrc = 'data:application/pdf;base64,' + base64Document;
-  this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(this.pdfSrc);
-  this.showPdf = true;
-}
-
-
-  // Close the PDF iframe
-  closePdf(): void {
-    this.showPdf = false;
-  }
-
-  // Method to load documents from the backend
   loadDocuments(): void {
     if (this.userId) {
       this.documentService.getDocumentsByUser(this.userId).subscribe(
-        (response) => {
-          this.documents = response; // Store documents in the array
+        (response: any[]) => {
+          this.documents = response;
           console.log('Documents loaded:', this.documents);
         },
         (error) => {
@@ -73,22 +44,47 @@ openPdf(base64Document: string, event: Event): void {
     }
   }
 
-  onDeleteFile(fileUrl: string) {
-    this.documentService.deleteFile(fileUrl).subscribe({
-      next: response => {
-        console.log('Success:', response);
-        // Optionally refresh the view or remove item from list
-      },
-      error: error => {
-        console.error('Error deleting file:', error);
-      }
-    });
-  }
-
-  confirmDelete(fileUrl: string): void {
-    const confirmResult = confirm('Are you sure you want to delete this document?');
-    if (confirmResult) {
-      this.onDeleteFile(fileUrl);
+  viewDocument(documentData: any): void {
+    this.selectedDocument = documentData;
+    if (documentData.presignedUrl) {
+      // Sanitize the URL and open it
+      this.sanitizedPdfSrc = this.sanitizer.bypassSecurityTrustResourceUrl(documentData.presignedUrl);
+      this.showPdf = true;
+    } else {
+      console.error('No presigned URL available for this document');
     }
   }
+
+  closePdf(): void {
+    this.showPdf = false;
+    this.selectedDocument = null;
+  }
+
+
+  confirmDelete(documentId: number, fileName: string): void {
+    const confirmResult = confirm(`Êtes-vous sûr de vouloir supprimer ${fileName}?`);
+    
+    if (confirmResult) {
+      this.deleteDocument(documentId);
+      alert('Document supprimé avec succès');
+    }
+    // No else block needed — nothing happens if user cancels
+  }
+  
+isDeleting = false;
+
+deleteDocument(documentId: number): void {
+    this.isDeleting = true;
+    this.documentService.deleteDocument(documentId).subscribe({
+        next: () => {
+            this.documents = this.documents.filter(
+                doc => doc.document.idDocument !== documentId
+            );
+            this.isDeleting = false;
+        },
+        error: () => {
+            this.isDeleting = false;
+        }
+    });
+}
 }
