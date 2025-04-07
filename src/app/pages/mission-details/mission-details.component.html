@@ -6,22 +6,24 @@
         <div class="flex-center">
           <img src="assets/images/mission_page/logo_entreprise.png" alt="OLX Logo" class="logo-img">
         </div>
-        <h2 class="text-lg text-gray-800 text-semibold">OLX</h2>
-        <p class="text-sm text-gray-600">OLX Description</p>
-        <h3 class="text-md text-gray-700 text-semibold mb-2">Informations</h3>
-        <p class="text-sm text-gray-600"><span class="card-bold">Date de début:</span> 2024-12-11</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Entreprise:</span> OLX</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Durée de la mission:</span> 5</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Années d'expériences requises:</span> 4</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Salaire:</span> 1254</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Statut:</span> Engagé</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Type Contrat:</span> CDD</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Ville:</span> Bordeaux</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Nombre de recruteurs:</span> 5</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Created At:</span> 2024-12-18T17:06:26.160247</p>
+
+        <h3 class="text-md text-gray-700 font-semibold mb-2">Informations</h3>
+        
+        <p class="text-sm text-gray-600"><span class="font-bold">Date de début:</span> {{ jobs[0]?.date_debut | date:'yyyy-MM-dd' }}</p>
+        <!-- <p class="text-sm text-gray-600"><span class="font-bold">Entreprise:</span> {{ jobs[0]?.company }}</p> -->
+        <!-- <p class="text-sm text-gray-600"><span class="font-bold">Durée de la mission:</span> 
+          {{ jobs[0]?.date_fin - jobs[0]?.date_debut }}
+        </p> -->
+        <p class="text-sm text-gray-600"><span class="font-bold">Années d'expériences requises:</span> {{ jobs[0]?.experience }}</p>
+        <p class="text-sm text-gray-600"><span class="font-bold">Salaire:</span> {{ jobs[0]?.salary }} TND</p>
+        <p class="text-sm text-gray-600"><span class="font-bold">Statut:</span> {{ jobs[0]?.statut }}</p>
+        <p class="text-sm text-gray-600"><span class="font-bold">Type Contrat:</span> {{ jobs[0]?.type }}</p>
+        <p class="text-sm text-gray-600"><span class="font-bold">Ville:</span> {{ jobs[0]?.location }}</p>
+        <p class="text-sm text-gray-600"><span class="font-bold">Nombre de recruteurs:</span> {{ jobs[0]?.nbre_recruteurs }}</p>
+       
       </div>
   
-      <div class="card" id="coordinate">
+      <!-- <div class="card" id="coordinate">
         <h3 class="text-md text-gray-700 text-semibold mb-2">Vos coordonnées</h3>
         <p class="text-sm text-gray-600"><span class="card-bold">Nom:</span> ben smida aziz</p>
         <p class="text-sm text-gray-600"><span class="card-bold">Email:</span> azizbensmida0gmail.com</p>
@@ -30,53 +32,74 @@
         <p class="text-sm text-gray-600"><span class="card-bold">Adresse:</span> 07rue alibelhouene</p>
         <p class="text-sm text-gray-600"><span class="card-bold">Num de téléphone:</span> 20834585</p>
         <p class="text-sm text-gray-600"><span class="card-bold">LinkedIn:</span></p>
-      </div>
+      </div> -->
     </div>
     
     <!-- Main Content -->
-    <div class="main-content">
+    <div class="main-content" *ngIf="jobs">
       <div class="card card-blue">
         <div class="flex-between">
           <div>
-            <h2 class="text-lg text-semibold">Description De La Mission</h2>
-            <p class="text-sm">OLX</p>
+            <p class="text-sm">{{ jobs[0].title }}</p>
+            <p class="text-sm">{{ jobs[0].company }}</p>
           </div>
           <button class="btn btn-primary" (click)="showPostulerCard = true">
             Postuler Mission
           </button>
         </div>
       </div>
+    
       <div class="mission-description">
-      <div class="content-section">
-        <h3 class="text-md text-gray-700 text-semibold mb-2">OLAX</h3>
-        <p class="text-sm text-gray-600">OLX</p>
-      </div>
-  
-      <div class="content-section">
-        <h3 class="text-md text-gray-700 text-semibold mb-2">Avantages De La Mission</h3>
-        <p class="text-sm text-gray-600">OLX</p>
-      </div>
-  
-      <div class="content-section">
-        <h3 class="text-md text-gray-700 text-semibold mb-2">Futures Taches</h3>
-        <p class="text-sm text-gray-600">OLX</p>
-      </div>
-  
-      <div class="content-section">
-        <h3 class="text-md text-gray-700 text-semibold mb-2">Exigences</h3>
-        <p class="text-sm text-gray-600">OLX</p>
-      </div>
-  
-      <div class="content-section">
-        <h3 class="text-md text-gray-700 text-semibold mb-2">Langues</h3>
-        <ul class="list-disc text-sm text-gray-600">
-          <li>Anglais</li>
-          <li>Espagnol</li>
-          <li>Français</li>
-        </ul>
+    
+        <!-- <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Type de contrat</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].type }}</p>
+        </div>
+    
+        <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Date de début</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].date_debut | date }}</p>
+        </div>
+    
+        <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Date de fin</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].date_fin | date }}</p>
+        </div> -->
+    
+        <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Description de la mission</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].description }}</p>
+        </div>
+    
+        <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Avantages De La Mission</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].avantages }}</p>
+        </div>
+    
+        <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Futures Tâches</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].competences }}</p>
+        </div>
+    
+        <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Exigences</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].exigences }}</p>
+        </div>
+    
+        <!-- <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Expérience requise</h3>
+          <p class="text-sm text-gray-600">{{ jobs[0].experience }}</p>
+        </div> -->
+    
+        <!-- <div class="content-section">
+          <h3 class="text-md text-gray-700 text-semibold mb-2">Langues</h3>
+          <ul class="list-disc text-sm text-gray-600 ml-4">
+            <li *ngFor="let lang of jobs[0].langue">{{ lang }}</li>
+          </ul>
+        </div> -->
       </div>
     </div>
-    </div>
+    
   
     <!-- Postuler Card -->
     <div *ngIf="showPostulerCard" class="postuler-card">

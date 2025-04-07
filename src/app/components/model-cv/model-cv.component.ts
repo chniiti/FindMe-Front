@@ -78,12 +78,10 @@ export class ModelCvComponent implements OnInit {
 
   ngOnInit(): void {
     const email = localStorage.getItem("email");
-    const userId = Number(localStorage.getItem("userId"));
-    
+    const userId = Number(localStorage.getItem("userId"));   
     if (email) {
       this.loadUser(email);
-    }
-    
+    }   
     if (userId) {
       this.loadCv(userId);
     }

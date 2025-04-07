@@ -14,7 +14,20 @@
   border-bottom: 1px solid #e1e8ed;
   margin-bottom: 15px;
 }
+.view-button {margin-left: 80%;
+  background-color: #6941c6; // Purple button background
+  color: #ffffff; // White text
+  border-radius: 8px; // Rounded corners
+  padding: 8px 16px; // Padding inside the button
+  border: none; // Remove default border
+  font-size: 14px; // Button text size
+  cursor: pointer;
 
+  &:hover {
+    background-color: #53389e; // Darker purple on hover
+    transition: background-color 0.3s ease; // Smooth hover effect
+  }
+}
 .header-content {
   flex-grow: 1;
 }
@@ -58,7 +71,7 @@
 }
 
 .apply-button {
-  position: absolute;
+  
   bottom: 20px;
   right: 20px;
   background-color: #388e3c;
