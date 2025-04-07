@@ -1,42 +1,53 @@
-import { Component, OnInit, Inject, PLATFORM_ID, HostListener } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, OnInit } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
+import { jwtDecode } from 'jwt-decode';
+
 @Component({
   selector: 'app-Navbar',
   templateUrl: './Navbar.component.html',
-  styleUrl: './Navbar.component.scss'
+  styleUrls: ['./Navbar.component.scss']
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
   isMenuOpen = false;
-  localStorageRole: string | null = null;
+  roleFromToken: string | null = null;
   showDropdown = false;
-  
-  constructor(@Inject(PLATFORM_ID) private platformId: Object,private router: Router,) {}
 
-  ngOnInit() {
+  constructor(
+    @Inject(PLATFORM_ID) private platformId: Object,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
     if (isPlatformBrowser(this.platformId)) {
-      this.localStorageRole = localStorage.getItem('role');
-      console.log(this.localStorageRole)
+      const token = localStorage.getItem('token');
+      if (token) {
+        try {
+          const decoded: any = jwtDecode(token);
+          this.roleFromToken = decoded?.role || null;
+          console.log("🔑 Rôle extrait du token :", this.roleFromToken);
+        } catch (error) {
+          console.error("❌ Erreur lors du décodage du token :", error);
+          this.roleFromToken = null;
+        }
+      }
     }
   }
+
   logout() {
     if (isPlatformBrowser(this.platformId)) {
       localStorage.removeItem('token');
-      localStorage.removeItem('role');
-      localStorage.removeItem('email');
-      
       this.router.navigate(['/acceuil-find-me']).then(() => {
         window.location.reload();
       });
-      ;
     }
   }
+
   toggleMenu() {
     this.isMenuOpen = !this.isMenuOpen;
   }
+
   toggleDropdown() {
     this.showDropdown = !this.showDropdown;
   }
-
-  
 }

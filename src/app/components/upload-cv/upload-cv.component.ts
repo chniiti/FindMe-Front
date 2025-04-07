@@ -7,6 +7,7 @@ import { CvService } from '../../services/cv.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { apiRoutingServiceFlusk } from '../../services/api-routing-flusk.services';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-upload-cv',
@@ -22,22 +23,18 @@ export class UploadCvComponent {
   userId: number | null = null;
   idCv: number | null = null;
 
-  constructor(private http: HttpClient,private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private router: Router,private apiRoutingServiceFlusk: apiRoutingServiceFlusk) {}
+  constructor(private http: HttpClient,  private authService: AuthService,
+    private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private router: Router,private apiRoutingServiceFlusk: apiRoutingServiceFlusk) {}
   ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      const storedUserId = localStorage.getItem("userId");
-      
-      if (!storedUserId ) {
-        console.error("❌ UserId non trouvé dans localStorage !");
-        return;
-      }
-      
-      this.userId = Number(storedUserId);
-      console.log("✅ UserId récupéré :", this.userId);
-      this.loadCv();
-    } else {
-      console.log("Environnement serveur, localStorage non disponible");
-    }
+    this.userId = this.authService.getUserId();  // ✨ Plus besoin de sessionStorage
+
+  if (!this.userId) {
+    console.error("❌ userId manquant dans le token !");
+    return;
+  }
+
+  console.log("✅ UserId récupéré depuis token :", this.userId);
+  this.loadCv();
   }
   loadCv(): void {
     if (!this.userId) return;
@@ -47,7 +44,7 @@ export class UploadCvComponent {
         console.log("test cv",cv)
         if (cv) {
           this.idCv = cv.id_cv ?? 0;  // 🔹 Utilisation correcte de `id_cv`, avec valeur par défaut
-          localStorage.setItem("id_cv", String(this.idCv));  // 🔹 Correction ici
+          sessionStorage.setItem("id_cv", String(this.idCv));  // 🔹 Correction ici
         }
       },
       (error) => console.error('❌ Erreur lors du chargement du CV:', error)
@@ -104,7 +101,7 @@ onSave(parsedData:any): void {
 
     console.log("📤 Données envoyées au backend :", cvData);
 
-    this.cvService.saveCv(this.userId, cvData).subscribe(
+    this.cvService.saveCv(this.userId,cvData).subscribe(
         (response: Cv) => {
             console.log('✅ CV enregistré avec succès:', response);
             this.isLoading = false;

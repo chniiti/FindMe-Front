@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { CvService } from '../../services/cv.service';
 import { Cv } from '../../_model/Cv';
+import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -15,7 +16,7 @@ export class LoginComponent {
   showPassword = false;
   private jwtHelper = new JwtHelperService();
 
-  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private router: Router,private cvService: CvService,  ) {
+  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private authService: AuthService ,private router: Router,private cvService: CvService,  ) {
 
       this.login = this.fb.group({
 
@@ -33,70 +34,61 @@ export class LoginComponent {
   private decodeToken(token: string): any {
     return this.jwtHelper.decodeToken(token);
   }
-  onSubmit() {
+  onSubmit(): void {
     if (this.login.valid) {
-      const email = this.login.get('email')!.value;
-      const password = this.login.get('password')!.value;
-  
+      const { email, password } = this.login.value;
+
       this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email, password }).subscribe(
         (response: any) => {
-          localStorage.setItem("token", response.token);
-          const token = localStorage.getItem('token');
-  
-          if (token) {
-            const decodedToken = this.decodeToken(token);
-            console.log("🔍 Token décodé:", decodedToken);  // ✅ Vérifier le contenu du token
-            
-            const role = decodedToken.role;
-            const userId = decodedToken.userId;
-            const email = decodedToken.email;
-  
-            if (!userId) {
-              console.error("⚠️ Erreur: userId est indéfini !");
-              return;
-            }
-  
-            localStorage.setItem("role", role);
-            localStorage.setItem("email", email);
-            localStorage.setItem("userId", userId.toString());
-
-            this.router.navigate(['/cv-manuelle']);
-  
-            console.log(`Login réussi: userId=${userId}, rôle=${role}`);
-  
-            // Vérifier si un CV existe avant de le créer
-            this.cvService.getCvByUserId(userId).subscribe(
-              (cv) => {
-                if (!cv) {
-                  console.log("🆕 Aucune CV trouvé, création en cours...");
-                  this.createEmptyCv(userId, role);
-                } else {
-                  console.log("✅ CV déjà existant, aucune création nécessaire.");
-                  this.redirectUser(role);
-                }
-              },
-              (error) => {
-                console.error('❌ Erreur lors de la vérification du CV:', error);
-                this.createEmptyCv(userId, role); // Si erreur, tenter de créer un CV
-              }
-            );
-          } else {
-            console.log('❌ Aucun token trouvé.');
+          const token = response.token;
+          if (!token) {
+            console.error('❌ Token manquant dans la réponse !');
+            return;
           }
+
+          // Stocker uniquement le token
+          localStorage.setItem('token', token);
+          console.log('📦 Token stocké :', token);
+
+          const decodedToken = this.authService.getDecodedToken();
+          const userId = decodedToken?.userId;
+          const role = decodedToken?.role;
+
+          if (!userId || !role) {
+            console.error('❌ Données manquantes dans le token !');
+            return;
+          }
+
+          console.log('✅ Token décodé :', decodedToken);
+
+          // Vérifier si un CV existe
+          this.cvService.getCvByUserId(userId).subscribe(
+            (cv) => {
+              if (!cv) {
+                console.log('🆕 Aucun CV trouvé, création...');
+                this.createEmptyCv(userId);
+              }
+              this.redirectUser(role);
+            },
+            (err) => {
+              console.warn('⚠️ Erreur vérification CV, tentative de création...');
+              this.createEmptyCv(userId);
+              this.redirectUser(role);
+            }
+          );
         },
-        error => {
-          console.error('❌ Erreur lors de l\'authentification:', error);
+        (error) => {
+          console.error('❌ Erreur d\'authentification :', error);
         }
       );
     } else {
-      Object.keys(this.login.controls).forEach(key => {
+      Object.keys(this.login.controls).forEach((key) => {
         this.login.get(key)?.markAsTouched();
       });
     }
   }
-  
 
-  private createEmptyCv(userId: number, role: string) {
+  private createEmptyCv(userId: number): void {
     const emptyCv: Cv = {
       userId,
       competences: [
@@ -119,15 +111,15 @@ export class LoginComponent {
         {
           university: '',
           diplome: '',
-          dateDebut: "",
-          dateFin: ""
+          dateDebut: '',
+          dateFin: ''
         }
       ],
       experiences: [
         {
           entreprise: '',
-          dateDebut: "",
-          dateFin: "",
+          dateDebut: '',
+          dateFin: '',
           poste: '',
           nomProjet: '',
           client: '',
@@ -144,41 +136,29 @@ export class LoginComponent {
         }
       ]
     };
-    
-  
-    console.log("🟢 CV envoyé JSON:", JSON.stringify(emptyCv));
 
-  
     this.cvService.createCv(userId, emptyCv).subscribe(
       (response) => {
         console.log('✅ CV vide créé avec succès:', response);
-        this.redirectUser(role);
       },
       (error) => {
         console.error('❌ Erreur lors de la création du CV:', error);
       }
     );
   }
-  
-  
-  
-            // Redirection en fonction du rôle
-  private redirectUser(role: string) {
+
+  private redirectUser(role: string): void {
+    console.log('🔄 Redirection en cours pour rôle:', role);
+
     switch (role) {
       case 'CANDIDAT':
-        this.router.navigate(['/sidebar-header-pages']).then(() => {
-          window.location.reload();
-        });
+        this.router.navigate(['/sidebar-header-pages']);
         break;
       case 'INGENIEUR_AFFAIRE':
-        this.router.navigate(['/ing']).then(() => {
-          window.location.reload();
-        });;
+        this.router.navigate(['/ing']);
         break;
       case 'SUPERADMIN':
-        this.router.navigate(['/dashboard']).then(() => {
-          window.location.reload();
-        });;
+        this.router.navigate(['/dashboard']);
         break;
       default:
         console.warn('Rôle inconnu. Redirection vers /login.');
@@ -186,18 +166,13 @@ export class LoginComponent {
         break;
     }
   }
-  
 
-
-
-  togglePasswordVisibility() {
-    console.log("test")
+  togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
-  
-  navigate(){
-    this.router.navigate(['/sidebar-header-pages'])
-  }
 
+  navigate(): void {
+    this.router.navigate(['/sidebar-header-pages']);
+  }
 }
 
