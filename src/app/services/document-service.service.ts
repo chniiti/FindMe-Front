@@ -8,8 +8,8 @@ import { AuthService } from './auth.service';
 })
 export class DocumentServiceService {
 
-  private apiUrl = 'http://localhost:9068/api/document';
-  // private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/document';
+  // private apiUrl = 'http://localhost:9068/api/document';
+  private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/document';
 
   constructor(private http: HttpClient, private authService: AuthService) { }
 
