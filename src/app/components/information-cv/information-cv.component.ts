@@ -55,7 +55,7 @@ export class InformationCvComponent implements OnInit {
 
    ngOnInit(): void {
     const decoded = this.authService.getDecodedToken();
-    this.userId = decoded?.userId ?? null;
+    this.userId = decoded?.userId ?? null; 
   
     if (!this.userId) {
       console.error("❌ userId non trouvé dans le token !");

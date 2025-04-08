@@ -1,32 +1,65 @@
-<div class="job-description" style="height: inherit;">
+<div class="job-description">
   <div *ngIf="!(job.company === '') && (!isEmpty)">
   <div class="job-header">
-    <div class="header-content">
-      <h2 class="mission-title">Description de la mission</h2>
-      <p class="mission-subtitle">{{ job.company }}</p>
+    <div class="header-content" style="display: flex; align-items: center; justify-content: space-between;">
+      <!-- Image à gauche -->
+      <div style="flex-shrink: 0;">
+        <img src="assets/images/job-icon.png" alt="Job Icon" style="width: 60px; height: 60px;">
+      </div>
+    
+      <!-- Contenu principal -->
+      <div style="flex-grow: 1; margin-left: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h2 class="mission-title">{{ job.title }}</h2>
+          <!-- Référence à droite -->
+          <span class="job-ref">{{ job.ref }}</span>
+        </div>
+        <p class="mission-subtitle">{{ job.company }}</p>
+      </div>
     </div>
+    
     <div class="job-actions">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="favorite-icon">
         <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd" />
       </svg>
     </div>
   </div>
-  <div class="job-content">
+  <!-- <div class="job-content">
     <p class="job-description-text">{{ job.description }}</p>
   </div>
-  <button class="read-more-button">Lire plus</button>
-
-  <div class="job-header">
+  <button class="read-more-button">Lire plus</button> -->
     <div class="header-content">
       <h2 class="mission-title">Description de la mission</h2>
-      <p class="mission-subtitle">{{ job.company }}</p>
     </div>
-  </div>
-  <div class="job-content">
-    <p class="job-description-text">{{ job.description }}</p>
-  </div>
-  <button class="apply-button">Postuler</button>
+    <div class="job-content">
+      <p><strong>Titre:</strong> {{ job.title }}</p>
+      <p><strong>Poste:</strong> {{ job.company }}</p>
+      <p><strong>Localisation:</strong> {{ job.location }}</p>
+      <p><strong>Salaire:</strong> {{ job.salary }} TND</p>
+      <p><strong>Type de contrat:</strong> {{ job.type }}</p>
+      <p><strong>Date de début:</strong> {{ job.date_debut | date:'longDate' }}</p>
+      <p><strong>Date de fin:</strong> {{ job.date_fin | date:'longDate' }}</p>
+      <p><strong>Langue requise:</strong> {{ job.langue }}</p>
+      <p><strong>Statut du candidat:</strong> {{ job.statut }}</p>
+      <p><strong>Travail à distance:</strong> {{ job.isRemote ? 'Oui' : 'Non' }}</p>
+  <div style="display: flex;flex-direction: row;">
+      <p><strong>Compétences requises:</strong></p>
+        <p *ngFor="let competence of job.competences">{{ competence }},</p>
+      </div>
+      <p><strong>Avantages:</strong> {{ job.avantages }}</p>
+      <p><strong>Exigences supplémentaires:</strong> {{ job.exigences }}</p>
+      <p><strong>Description:</strong> {{ job.description }}</p>
+    </div>
+    <div class="header-content">
+      <h2 class="mission-title">Description de la profile</h2>
+    </div>
+    <div class="job-content">
+      <p><strong>Exigences:</strong> {{ job.exigences }}</p>
+      <p><strong>Années d'expérience:</strong> {{job.experience}}</p>
+    </div>
+    <button class="view-button" (click)="viewMission(job.id)">Voir plus</button>
 </div>
+
 <div class="no-jobs-message" *ngIf="isEmpty">
   Aucune offre d'emploi trouvée.
 </div>

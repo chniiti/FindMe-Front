@@ -9,7 +9,7 @@
   <div class="filters p-4">
     <select [(ngModel)]="selectedExperience" (change)="onFilterChange()" class="filter-select" style="width: 15%;">
       <option value="">Experience</option>
-      <option value="4 ans d'expériences">4 ans d'expériences</option>
+      <option value="2 ans d'expériences">2 ans d'expériences</option>
       <option value="5 ans d'expériences">5 ans d'expériences</option>
       <option value="6 ans d'expériences">6 ans d'expériences</option>
     </select>
@@ -17,12 +17,13 @@
       <option value="">Ville</option>
       <option value="Bordeaux">Bordeaux</option>
       <option value="Paris">Paris</option>
+      <option value="tunis">Tunis</option>
     </select>
-    <select [(ngModel)]="selectedSalary" (change)="onFilterChange()" class="filter-select" style="width: 10%;">
+    <!-- <select [(ngModel)]="selectedSalary" (change)="onFilterChange()" class="filter-select" style="width: 10%;">
       <option value="">Salaires</option>
       <option value="1254">1254</option>
       <option value="2000">2000+</option>
-    </select>
+    </select> -->
     <!-- <select [(ngModel)]="selectedSkills" (change)="onFilterChange()" class="filter-select">
       <option value="">Skills</option>
       <option value="Angular">Angular</option>

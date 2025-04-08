@@ -8,9 +8,11 @@ export class AuthService {
   private jwtHelper = new JwtHelperService();
 
   getToken(): string | null {
-    return localStorage.getItem('token');
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('token');
+    }
+    return null;
   }
-  
 
   getRole(): string | null {
     return this.getDecodedToken()?.role || null;
@@ -30,35 +32,32 @@ export class AuthService {
   }
 
   logout(): void {
-    localStorage.removeItem('token'); 
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('token');
+    }
   }
 
   getUserId(): number | null {
     const token = this.getToken();
     if (token) {
       const decodedToken = this.jwtHelper.decodeToken(token);
-      return decodedToken?.userId || null; // Assurez-vous que `userId` est bien défini dans le token
+      return decodedToken?.userId || null;
     }
     return null;
   }
 
-    getEmailFromToken(): string {
-      const token = this.getToken();
-      if (token) {
-        const decodedToken = this.jwtHelper.decodeToken(token);
-        return decodedToken?.email || '';
-      }
-      return '';
+  getEmailFromToken(): string {
+    const token = this.getToken();
+    if (token) {
+      const decodedToken = this.jwtHelper.decodeToken(token);
+      return decodedToken?.email || '';
     }
-  
-  
-   
-    getDecodedToken(): any {
-      const token = this.getToken();
-      if (!token) return null;
-      return this.jwtHelper.decodeToken(token);
-    }
-    
-    
-    
+    return '';
+  }
+
+  getDecodedToken(): any {
+    const token = this.getToken();
+    if (!token) return null;
+    return this.jwtHelper.decodeToken(token);
+  }
 }
