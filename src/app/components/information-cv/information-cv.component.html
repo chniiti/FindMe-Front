@@ -281,19 +281,26 @@
       </div>
 
       <!-- Step 2 - diplome+certif -->
-      <div *ngIf="activeStep === 2">
+      <div *ngIf="activeStep === 4">
         <app-certif-diplome></app-certif-diplome>
         <!-- Contenu de l'étape 2 si nécessaire -->
       </div>
 
       <!-- Step 3 - model cv Beehive -->
-      <div *ngIf="activeStep === 3" formArrayName="languages">
+      <div *ngIf="activeStep === 2" formArrayName="languages">
         <app-model-cv></app-model-cv>
         <!-- Contenu de l'étape 3 si nécessaire -->
       </div>
 
+            <!-- Step 4 - model cv Beehive -->
+      <div *ngIf="activeStep === 3" class="step-4-container">    
+        <br>
+        <div class="cv-preview">
+        </div>
+      </div>
+
       <!-- Step 4 - model cv Beehive -->
-      <div *ngIf="activeStep === 4" class="step-4-container" (click)="generateCV()">  
+      <!-- <div *ngIf="activeStep === 4" class="step-4-container" (click)="generateCV()">  
         <button class="download-button">
           Télécharger Votre CV
           <i class="fas fa-download"></i>
@@ -302,7 +309,7 @@
         <div class="cv-preview">
           <app-sauvegarde-cv></app-sauvegarde-cv>
         </div>
-      </div>
+      </div> -->
       
 
       <!-- Navigation Buttons -->
