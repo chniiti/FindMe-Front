@@ -22,16 +22,6 @@
     </div>
   </div>
 
-  <div class="mt-10 relative">
-    <select class="border rounded-lg px-4 py-2 w-[341px]" [(ngModel)]="selectedNationality">
-      <option [value]="null">Choisir un pays</option>
-      <option value="francaise">France</option>
-      <option value="tunisienne">Tunisie</option>
-    </select>
-    <div *ngIf="nationalityError" class="text-red-500 text-sm mt-1 absolute left-0">
-      Vous devez choisir une nationnaliter.
-    </div>
-  </div>
 
   <button (click)="register()" class="mt-6 bg-[#5A50D7] text-white px-10 py-2 rounded-lg w-[141px]">S'inscrire</button>
 

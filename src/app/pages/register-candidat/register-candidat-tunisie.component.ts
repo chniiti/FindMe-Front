@@ -5,6 +5,8 @@ import { ApiRoutingServiceTwilio } from '../../services/api-routing-twilio.servi
 import { HttpParams } from '@angular/common/http';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 import { ApiRoutingServiceQuiz } from '../../services/api-routing-quiz.service';
+import { AuthService } from '../../services/auth.service';
+import { DocumentServiceService } from '../../services/document-service.service';
 
 @Component({
   selector: 'app-register-candidat-tunisie',
@@ -23,8 +25,7 @@ export class RegisterCandidatTunisieComponent implements OnInit {
   showPasswordHint = false;
   invalidCharEntered = false;
   isQuizPassed = false;
-
-
+  isCarteSejour =false;
   quizResponses: { [key: string]: string } = {};
   isQuizVisible = false;
   registerFormTunisie: FormGroup;
@@ -32,11 +33,17 @@ export class RegisterCandidatTunisieComponent implements OnInit {
   showConfirmPassword = false;
   showPopup = false;
   country = '';
-  num = '+216';
+  residenceType='';
+  num = '_';
   showSuccessPopup = false;
   close = false;
   phoneNumber = '';
-  fullPhone = '';
+  email = '';
+  ResidenceTypeValid=false;
+  emailErrorMessage: string = '';
+  isLoading: boolean = false;
+  isLoadingVerification: boolean = false;
+
 
   otp1: string = '';
   otp2: string = '';
@@ -56,13 +63,16 @@ export class RegisterCandidatTunisieComponent implements OnInit {
     private router: Router,
     private apiRoutingServiceTwilio: ApiRoutingServiceTwilio,
     private apiRoutingServiceUser: ApiRoutingServiceUser,
-    private apiRoutingServiceQuiz: ApiRoutingServiceQuiz
+    private apiRoutingServiceQuiz: ApiRoutingServiceQuiz,
+    private authService: AuthService, 
+    private documentService: DocumentServiceService
   ) {
     this.registerFormTunisie = this.fb.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       country: [''],
+      residenceType:[''],
       num: [''],
       phoneNumber: ['', [Validators.required, Validators.pattern('^[2459]\\d{7}$')]],
       password: ['', [
@@ -76,18 +86,6 @@ export class RegisterCandidatTunisieComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    const currentUrl = this.router.url;
-    if (currentUrl.includes('register-tunisie')) {
-      this.country = 'Tunisie';
-      this.num = '+216';
-    } else if (currentUrl.includes('register-france')) {
-      this.country = 'France';
-      this.num = '+33';
-    }
-    this.registerFormTunisie.patchValue({
-      country: this.country,
-      num: this.num
-    });
     this.startDate = new Date();
     this.startTime = this.startDate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   }
@@ -140,6 +138,7 @@ export class RegisterCandidatTunisieComponent implements OnInit {
   }
 
   onSubmit() {
+    this.isLoadingVerification=true;
     console.log(this.isToggleChecked)
     if (this.registerFormTunisie.valid && this.otpString && this.isToggleChecked) {
         const formValue = this.registerFormTunisie.value;
@@ -150,6 +149,7 @@ export class RegisterCandidatTunisieComponent implements OnInit {
             email: formValue.email,
             phone: this.num + formValue.phoneNumber,
             password: formValue.password,
+            residenceType:formValue.residenceType,
             address: '',
             dateOfBirth: '',
             sexe: '',
@@ -161,10 +161,11 @@ export class RegisterCandidatTunisieComponent implements OnInit {
         console.log(this.otpString);
         const params = new HttpParams().set('otp', this.otpString);
 
-        this.apiRoutingServiceUser.requestApi('/api/v1/users/register', registrationDTO, params)
+        this.apiRoutingServiceUser.requestApi('/register', registrationDTO, params)
             .subscribe({
                 next: (response) => {
                     console.log('Registration successful:', response);
+                    this.isLoadingVerification=false;
                     this.openSuccessPopup();
                 },
                 error: (error) => {
@@ -172,8 +173,9 @@ export class RegisterCandidatTunisieComponent implements OnInit {
                     alert(`Registration failed: ${error.error}`);
                 }
             });
-    } else if (!this.isToggleChecked) {
-        alert('Vous devez d\'abord activer l\'identification de métier pour créer un compte.');
+            //aziz don't forget to return this part
+    // } else if (!this.isToggleChecked) {
+    //     alert('Vous devez d\'abord activer l\'identification de métier pour créer un compte.');
     } else {
         Object.keys(this.registerFormTunisie.controls).forEach(key => {
             this.registerFormTunisie.get(key)?.markAsTouched();
@@ -183,37 +185,37 @@ export class RegisterCandidatTunisieComponent implements OnInit {
 
 
   openPopup() {
-    this.phoneNumber = this.registerFormTunisie.get('phoneNumber')?.value;
-    this.fullPhone = this.num + this.phoneNumber;
-    console.log(this.fullPhone);
-    this.sendOTP(this.fullPhone);
-    this.showPopup = true;
+    this.email = this.registerFormTunisie.get('email')?.value;
+    console.log(this.email);
+    this.emailErrorMessage='';
+    this.isLoading = true;
+    this.sendOTP(this.email);
   }
 
-  sendOTP(phoneNumber: string) {
-    const params = new HttpParams().set('phone', phoneNumber);
-    this.apiRoutingServiceTwilio.requestApi('/sendotp', null, params).subscribe({
+  sendOTP(email: string) {
+    const params = new HttpParams().set('email', email);
+    console.log(email)
+    this.apiRoutingServiceUser.requestApi('/generate',params).subscribe({
       next: (response: any) => {
         console.log('OTP sent successfully:', response);
-        if (response.status === 200) {
-          this.openPopup();
-        } else {
-          console.warn('OTP sending failed:', response.message);
-        }
+        
+        this.isLoading = false;
+        this.showPopup = true;
       },
       error: (error: any) => {
         console.error('Error sending OTP:', error);
         if (error.status === 400) {
-          alert('Invalid phone number format');
+          this.isLoading=false
+          this.emailErrorMessage = 'Email déjà utilisé';
         } else {
-          alert('Error sending OTP. Please try again.');
+          alert('Error Serveur not working. Please try again.');
         }
       }
     });
   }
 
   resendOTP() {
-    this.sendOTP(this.fullPhone);
+    this.sendOTP(this.email);
   }
 
   closePopup() {
@@ -263,16 +265,17 @@ export class RegisterCandidatTunisieComponent implements OnInit {
     }
   }
 
-  checkIfQuizIsSuccess(): boolean {
-    let isSuccess = true;
+checkIfQuizIsSuccess(): boolean {
+    let correctCount = 0;
     for (const question of this.questions) {
-      if (this.quizResponses[question.id] !== question.correctAnswer) {
-        isSuccess = false;
-        break;
-      }
+        if (this.quizResponses[question.id] === question.correctAnswer) {
+            correctCount++;
+        }
     }
-    return isSuccess;
-  }
+    const successThreshold = Math.ceil(this.questions.length * (2 / 3)); // Calculate 2/3 threshold
+    return correctCount >= successThreshold; // Return true if correct count meets or exceeds the threshold
+}
+
 
   closePopupQuiz(): void {
     this.isPopupVisible = false;
@@ -389,6 +392,35 @@ private selectRandomQuestions(questions: any[], count: number): any[] {
   onPhoneNumberInput() {
     this.registerFormTunisie.get('phoneNumber')?.updateValueAndValidity();
   }
+  onCountryChange(): void {
+    const country = this.registerFormTunisie.get('country')?.value;
+    if (country === 'Tunisie') {
+      this.num = '+216';
+      this.country='Tunisie'
+    } else if (country === 'France') {
+      this.num = '+33';
+      this.country='France'
+    } else {
+      this.num = '';
+    }
+  }
+  //Upload document séjour
+  openPopupCarteSejour(){
+    this.isCarteSejour=true;
+  }
+  closePopupCarteSejour(){
+    this.isCarteSejour=false;
+  }
 
+  isResidenceTypeValid(): void {
+    const residenceType = this.registerFormTunisie.get('residenceType')?.value;
+    console.log(residenceType);
+    
+    if (residenceType === 'type1' || residenceType === 'type2') {
+      this.ResidenceTypeValid = true;
+    } else {
+      this.ResidenceTypeValid = false;
+    }
+  }
 
 }

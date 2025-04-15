@@ -37,7 +37,7 @@ export class LoginComponent {
   onSubmit(): void {
     if (this.login.valid) {
       const { email, password } = this.login.value;
-
+  
       this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email, password }).subscribe(
         (response: any) => {
           const token = response.token;
@@ -45,37 +45,16 @@ export class LoginComponent {
             console.error('❌ Token manquant dans la réponse !');
             return;
           }
-
-          // Stocker uniquement le token
+  
           localStorage.setItem('token', token);
           console.log('📦 Token stocké :', token);
-
-          const decodedToken = this.authService.getDecodedToken();
-          const userId = decodedToken?.userId;
-          const role = decodedToken?.role;
-
-          if (!userId || !role) {
-            console.error('❌ Données manquantes dans le token !');
-            return;
-          }
-
-          console.log('✅ Token décodé :', decodedToken);
-
-          // Vérifier si un CV existe
-          this.cvService.getCvByUserId(userId).subscribe(
-            (cv) => {
-              if (!cv) {
-                console.log('🆕 Aucun CV trouvé, création...');
-                this.createEmptyCv(userId);
-              }
-              this.redirectUser(role);
-            },
-            (err) => {
-              console.warn('⚠️ Erreur vérification CV, tentative de création...');
-              this.createEmptyCv(userId);
-              this.redirectUser(role);
-            }
-          );
+  
+          const role = this.authService.getRole();
+          
+          this.authService.setRole(role); // Update role in service
+          console.log('✅ Rôle mis à jour :', role);
+  
+          this.redirectUser(role||'');
         },
         (error) => {
           console.error('❌ Erreur d\'authentification :', error);
@@ -87,6 +66,7 @@ export class LoginComponent {
       });
     }
   }
+  
 
   private createEmptyCv(userId: number): void {
     const emptyCv: Cv = {
@@ -171,8 +151,6 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 
-  navigate(): void {
-    this.router.navigate(['/sidebar-header-pages']);
-  }
+
 }
 

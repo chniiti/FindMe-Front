@@ -1,6 +1,8 @@
-import { Component, Inject, PLATFORM_ID, OnInit } from '@angular/core';
+import { Component, Inject, PLATFORM_ID, OnInit, OnDestroy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
+import { Subscription } from 'rxjs';
 import { jwtDecode } from 'jwt-decode';
 
 @Component({
@@ -8,14 +10,16 @@ import { jwtDecode } from 'jwt-decode';
   templateUrl: './Navbar.component.html',
   styleUrls: ['./Navbar.component.scss']
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent implements OnInit, OnDestroy {
   isMenuOpen = false;
   roleFromToken: string | null = null;
   showDropdown = false;
+  private subscription?: Subscription;
 
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -30,13 +34,26 @@ export class NavbarComponent implements OnInit {
           console.error("❌ Erreur lors du décodage du token :", error);
           this.roleFromToken = null;
         }
+      } else {
+        this.subscription = this.authService.role$.subscribe((role) => {
+          this.roleFromToken = role;
+          console.log('🔄 Rôle mis à jour dans Navbar :', this.roleFromToken);
+          if (this.roleFromToken === null) {
+            // Handle null role if needed
+          }
+        });
       }
     }
+  }
+  
+
+  ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
   }
 
   logout() {
     if (isPlatformBrowser(this.platformId)) {
-      localStorage.removeItem('token');
+      this.authService.logout();
       this.router.navigate(['/acceuil-find-me']).then(() => {
         window.location.reload();
       });

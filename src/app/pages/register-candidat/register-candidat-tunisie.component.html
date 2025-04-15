@@ -14,7 +14,7 @@
     </div>
     <div class="container-form-register">
       <div class="registerFormTunisie">
-        <h2 class="title">Créer un compte en {{country}}</h2>
+        <h2 class="title">Créer Votre compte</h2>
         <form [formGroup]="registerFormTunisie" (ngSubmit)="onSubmit()">
           <div class="nom-prenom-container">
             <div>
@@ -37,7 +37,9 @@
               [ngClass]="{'border-red-500': registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)}">
             <div *ngIf="registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)"
               class="field-input">Veuillez entrer une adresse e-mail valide.</div>
-
+              <div *ngIf="emailErrorMessage" class="text-red-500 text-sm mt-1">
+                {{ emailErrorMessage }}
+              </div>
             <!-- Email Hint Popup -->
             <div *ngIf="showHint" class="email-hint-popup">
               <div class="hint-content">
@@ -51,9 +53,13 @@
             </div>
           </div>
 
-          <div class="paye-telephone-container">
-            <div>
-              <input type="text" formControlName="country" readonly class="paye-input" />
+          <div class="paye-telephone-container">            
+            <div class="mb-2">
+              <select formControlName="country" class="paye-input" (change)="onCountryChange()">
+                <option value="" disabled selected hidden>Choisir un pays</option>
+                <option value="Tunisie">Tunisie</option>
+                <option value="France">France</option>
+              </select>
             </div>
             <div>
               <div class="flex items-center">
@@ -70,26 +76,28 @@
             </div>
           </div>
           
-          <!-- <div class="france-container" *ngIf="country === 'France'">
+          <div class="france-container" *ngIf="country === 'France'">
                       <div>
-                        <select formControlName="residenceType"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)}">
-                          <option value="" disabled selected class="text-[#A7A3FF]">Type de séjour</option>
-                          <option value="type1">Type 1</option>
-                          <option value="type2">Type 2</option>
-                        </select>
+                        <select formControlName="residenceType" (change)="isResidenceTypeValid()"
+        class="field"
+        [ngClass]="{'border-red-500': registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)}">
+  <option value="" disabled selected class="text-[#A7A3FF]">Type de séjour</option>
+  <option value="type1">Type 1</option>
+  <option value="type2">Type 2</option>
+</select>
+
                         <div *ngIf="registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)"
                           class="field-input">Type de séjour est obligatoire.</div>
                       </div>
                       <div>
-                        <input type="text" formControlName="residenceCardNumber" placeholder="Num de la carte séjour"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)}">
+
+                      <button type="button" (click)="openPopupCarteSejour()"  class="bottun-creer-compte">
+                        Importer carte séjour
+                       </button>
                         <div *ngIf="registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)"
                           class="field-input">Numéro de carte de séjour est obligatoire.</div>
-                      </div>
-                    </div> -->
+                       </div>
+                    </div>
                     <div class="password-field-wrapper">
                       <div class="relative">
                         <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password" class="field"
@@ -121,10 +129,7 @@
                         <div class="hint-arrow"></div>
                       </div>
                     </div>
-                    
-                    <br>
-                    
-                    
+                    <br>      
                     <div class="confirmpassword">
                       <div class="relative">
                         <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword"
@@ -158,13 +163,17 @@
 </div>
 
 <!-- Message d'information -->
-<div *ngIf="!isToggleChecked && registerFormTunisie.valid" class="text-red-500 text-sm mt-1">
-  Pour réussir votre inscription, clicker sur Vérifier Métier et réussir le Quiz.
+<div *ngIf="(country === 'Tunisie' || ResidenceTypeValid) && registerFormTunisie.valid " class="text-green-500 text-sm mt-1">
+  Pour réussir votre inscription, cliquez sur Vérifier Métier et réussir le Quiz.
 </div>
-<br>
 
+<br>
+    <!-- Loading Spinner -->
+    <div *ngIf="isLoading" class="loading-spinner">
+      <p>Envoi en cours...</p>
+    </div>
 <!-- Bouton Créer un compte -->
-<button type="submit" (click)="openPopup()" [disabled]="!isToggleChecked || !registerFormTunisie.valid" class="bottun-creer-compte">
+<button type="button" (click)="openPopup()" [disabled]="(country === 'France' && !ResidenceTypeValid) || !isToggleChecked || !registerFormTunisie.valid" class="bottun-creer-compte">
   Créer un compte
 </button>
 
@@ -313,7 +322,7 @@
           </div>
         </div>
         </div>
-      <!--Vérification Numéro Téléphonique-->
+  <!--Vérification Code Email-->
       <div *ngIf="showPopup" class="notification-container">
         <div class="notification-form">
             <div class="absolute top-2 right-2">
@@ -326,7 +335,7 @@
                 </button>
             </div>
             <div class="text-center">
-                <h2 class="text-xl font-semibold text-gray-800">Vérification par code SMS</h2>
+                <h2 class="text-xl font-semibold text-gray-800">Vérification par code Email</h2>
     
                 <!-- Six Static Input Fields Without ngModel -->
                 <div class="Input-Fields-notification">
@@ -339,15 +348,26 @@
                   </div>
     
                 <button class="renvoyer-code" (click)="resendOTP()">Renvoyer le code !</button>
+                <div *ngIf="isLoadingVerification" class="loading-spinner">
+                  <p>Vérification en cours...</p>
+                </div>
                 <button (click)="onSubmit()"
                 class="envoyer-code">
                 Envoyer
               </button>
               <app-CompteCreerWithSucess *ngIf="showSuccessPopup" (close)="openSuccessPopup()" [successMessage]="'Compte créé avec succès.'"></app-CompteCreerWithSucess>
+              <!-- <app-CompteCreerWithSucess *ngIf="showSuccessPopupEmail"  [successMessage]="'Email est déja utilisé'"></app-CompteCreerWithSucess> -->
             </div>
         </div>
     </div>
-    
+  <!--Upload Carte Séjour-->
+  <div *ngIf="isCarteSejour" class="notification-container">
+    <button (click)="closePopupCarteSejour()"
+    class="absolute top-2 right-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-1 px-2 rounded">
+    x
+  </button>
+    <app-certif-diplome></app-certif-diplome>
+  </div>
     <div>
       <app-info-cards ></app-info-cards>
     </div>
