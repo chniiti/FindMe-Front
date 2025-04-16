@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 
-
 @Component({
   selector: 'app-coding-game',
   templateUrl: './coding-game.component.html',

@@ -15,6 +15,8 @@ export class LoginComponent {
   login: FormGroup;
   showPassword = false;
   private jwtHelper = new JwtHelperService();
+  authErrorMessage: string | null = null;
+
 
   constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private authService: AuthService ,private router: Router,private cvService: CvService,  ) {
 
@@ -42,22 +44,23 @@ export class LoginComponent {
         (response: any) => {
           const token = response.token;
           if (!token) {
-            console.error('❌ Token manquant dans la réponse !');
+            this.authErrorMessage = "Token manquant dans la réponse !";
             return;
           }
-  
           localStorage.setItem('token', token);
-          console.log('📦 Token stocké :', token);
-  
           const role = this.authService.getRole();
-          
-          this.authService.setRole(role); // Update role in service
-          console.log('✅ Rôle mis à jour :', role);
-  
-          this.redirectUser(role||'');
+          this.authService.setRole(role);
+          this.redirectUser(role || '');
+          this.authErrorMessage = null; // Clear error on success
         },
         (error) => {
-          console.error('❌ Erreur d\'authentification :', error);
+          let errorMessage = "Erreur inconnue lors de l'authentification.";
+          if (error.error && error.error.error) {
+            errorMessage = error.error.error;
+          } else if (error.message) {
+            errorMessage = error.message;
+          }
+          this.authErrorMessage = errorMessage;
         }
       );
     } else {
@@ -66,6 +69,8 @@ export class LoginComponent {
       });
     }
   }
+  
+  
   
 
   private createEmptyCv(userId: number): void {

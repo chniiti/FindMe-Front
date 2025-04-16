@@ -14,11 +14,13 @@ export class DocumentServiceService {
   constructor(private http: HttpClient, private authService: AuthService) { }
 
   // Upload document
-  uploadDocument(file: File, fileName: string): Observable<any> {
+  uploadDocument(file: File, fileName: string, type?:string): Observable<any> {
     const formData: FormData = new FormData();
     formData.append('file', file);
     formData.append('fileName', fileName);
-
+    if(type){
+    formData.append('type-document', type);
+  }
     const userId = this.authService.getUserId();
 
     if (userId !== null) {
@@ -28,6 +30,27 @@ export class DocumentServiceService {
       throw new Error('User is not authenticated');
     }
   }
+  uploadDocumentInscription(file: File, fileName: string, type?: string, email?: string): Observable<any> {
+    const formData: FormData = new FormData();
+    formData.append('file', file);
+    formData.append('fileName', fileName);
+    if (type) {
+        formData.append('type-document', type);
+    }
+    if (email) {
+        formData.append('email', email);
+    }
+    const userId = this.authService.getUserId();
+
+    if (userId === null || userId === undefined) {
+        formData.append('idUser', "-1");
+    } else {
+        formData.append('idUser', userId.toString());
+    }
+
+    return this.http.post(this.apiUrl, formData);
+}
+
 
   // Get documents by user ID
   getDocumentsByUser(userId: number): Observable<any> {

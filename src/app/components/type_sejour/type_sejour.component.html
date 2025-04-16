@@ -1,0 +1,62 @@
+<div class="upload-documents-container">
+  <div class="upload-section">
+    <h2>Importer Vos {{ text }}</h2>
+    <div class="upload-box">
+      <div class="upload-content">
+        <i class="fas fa-file-pdf"></i>
+        <div class="file-select-area">
+
+          <!-- Show prompt if no files -->
+          <ng-container *ngIf="!externalFiles || externalFiles.length === 0">
+            <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
+            <p>
+              Glisser-déposer des documents ou
+              <a class="browse-link" (click)="diplomaInput.click()">Parcourir</a>
+            </p>
+          </ng-container>
+
+          <!-- Show files list -->
+          <div *ngIf="externalFiles && externalFiles.length > 0">
+            <div *ngFor="let file of externalFiles; let i = index" class="file-item">
+              <p>
+                Fichier {{ i + 1 }}: {{ file.name }}
+                <button
+                  type="button"
+                  class="delete-file-btn"
+                  (click)="removeFile(i)"
+                  aria-label="Supprimer fichier"
+                >
+                  &times;
+                </button>
+              </p>
+            </div>
+            <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
+          </div>
+
+          <input
+            type="file"
+            id="diplomaFile"
+            accept=".pdf"
+            multiple
+            style="display: none"
+            (change)="onFileSelected($event)"
+            #diplomaInput
+          />
+        </div>
+        <p>Formats acceptés : PDF.</p>
+      </div>
+
+      <div *ngIf="uploadSuccess" class="text-green-600 xxs-2 py-2">
+        Documents téléchargés avec succès !
+      </div>
+
+      <!-- Upload button -->
+      <button 
+        class="upload-button" 
+        (click)="onUpload()" 
+        [disabled]="!externalFiles || externalFiles.length === 0">
+        ENREGISTRER VOS DOCUMENTS
+      </button>
+    </div>
+  </div>
+</div>
