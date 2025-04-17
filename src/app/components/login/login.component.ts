@@ -1,11 +1,11 @@
 import { Component} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ApiRoutingServiceUserAuth } from '../../services/api-routing-userJson.service';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { CvService } from '../../services/cv.service';
 import { Cv } from '../../_model/Cv';
 import { AuthService } from '../../services/auth.service';
+import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -15,8 +15,10 @@ export class LoginComponent {
   login: FormGroup;
   showPassword = false;
   private jwtHelper = new JwtHelperService();
+  authErrorMessage: string | null = null;
 
-  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private authService: AuthService ,private router: Router,private cvService: CvService,  ) {
+
+  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUser,private authService: AuthService ,private router: Router,private cvService: CvService,  ) {
 
       this.login = this.fb.group({
 
@@ -34,51 +36,31 @@ export class LoginComponent {
   private decodeToken(token: string): any {
     return this.jwtHelper.decodeToken(token);
   }
-  onSubmit(): void {
+  onSubmit(): void { 
     if (this.login.valid) {
       const { email, password } = this.login.value;
-
-      this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email, password }).subscribe(
+      const lowercaseEmail = email.toLowerCase();
+      this.apiRoutingService.requestLoginApi('/authenticate', { email: lowercaseEmail, password }).subscribe(
         (response: any) => {
           const token = response.token;
           if (!token) {
-            console.error('❌ Token manquant dans la réponse !');
+            this.authErrorMessage = "Token manquant dans la réponse !";
             return;
           }
-
-          // Stocker uniquement le token
           localStorage.setItem('token', token);
-          console.log('📦 Token stocké :', token);
-
-          const decodedToken = this.authService.getDecodedToken();
-          const userId = decodedToken?.userId;
-          const role = decodedToken?.role;
-
-          if (!userId || !role) {
-            console.error('❌ Données manquantes dans le token !');
-            return;
-          }
-
-          console.log('✅ Token décodé :', decodedToken);
-
-          // Vérifier si un CV existe
-          this.cvService.getCvByUserId(userId).subscribe(
-            (cv) => {
-              if (!cv) {
-                console.log('🆕 Aucun CV trouvé, création...');
-                this.createEmptyCv(userId);
-              }
-              this.redirectUser(role);
-            },
-            (err) => {
-              console.warn('⚠️ Erreur vérification CV, tentative de création...');
-              this.createEmptyCv(userId);
-              this.redirectUser(role);
-            }
-          );
+          const role = this.authService.getRole();
+          this.authService.setRole(role);
+          this.redirectUser(role || '');
+          this.authErrorMessage = null; // Clear error on success
         },
         (error) => {
-          console.error('❌ Erreur d\'authentification :', error);
+          let errorMessage = "Erreur inconnue lors de l'authentification.";
+          if (error.error && error.error.error) {
+            errorMessage = error.error.error;
+          } else if (error.message) {
+            errorMessage = error.message;
+          }
+          this.authErrorMessage = errorMessage;
         }
       );
     } else {
@@ -87,6 +69,9 @@ export class LoginComponent {
       });
     }
   }
+  
+  
+  
 
   private createEmptyCv(userId: number): void {
     const emptyCv: Cv = {
@@ -171,8 +156,6 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 
-  navigate(): void {
-    this.router.navigate(['/sidebar-header-pages']);
-  }
+
 }
 

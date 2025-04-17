@@ -13,7 +13,7 @@ export class CertifDiplomeComponent {
     fileName: string = '';
   
     constructor(
-      private authService: AuthService, 
+      private authService: AuthService,  
       private documentService: DocumentServiceService
     ) {}
   

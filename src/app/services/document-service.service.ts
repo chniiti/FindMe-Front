@@ -8,26 +8,33 @@ import { AuthService } from './auth.service';
 })
 export class DocumentServiceService {
 
-  //private apiUrl = 'http://localhost:9068/api/document';
-  private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/document';
+  private apiUrl = 'http://localhost:9068/api/document';
+  //private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/document';
 
   constructor(private http: HttpClient, private authService: AuthService) { }
 
   // Upload document
-  uploadDocument(file: File, fileName: string): Observable<any> {
+  uploadDocument(file: File, fileName: string, type?: string, email?: string): Observable<any> {
     const formData: FormData = new FormData();
     formData.append('file', file);
     formData.append('fileName', fileName);
-
+    if (type) {
+        formData.append('type-document', type);
+    }
+    if (email) {
+        formData.append('email', email);
+    }
     const userId = this.authService.getUserId();
 
-    if (userId !== null) {
-      formData.append('idUser', userId.toString());
-      return this.http.post(this.apiUrl, formData);
+    if (userId === null || userId === undefined) {
+        formData.append('idUser', "-1");
     } else {
-      throw new Error('User is not authenticated');
+        formData.append('idUser', userId.toString());
     }
-  }
+
+    return this.http.post(this.apiUrl, formData);
+}
+
 
   // Get documents by user ID
   getDocumentsByUser(userId: number): Observable<any> {

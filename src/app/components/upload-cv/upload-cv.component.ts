@@ -21,7 +21,7 @@ export class UploadCvComponent {
   errorMessage = '';
   parsedData: any = null;
   userId: number | null = null;
-  idCv: number | null = null;
+  idCv: number | null = null; 
 
   constructor(private http: HttpClient,  private authService: AuthService,
     private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private router: Router,private apiRoutingServiceFlusk: apiRoutingServiceFlusk) {}
@@ -34,22 +34,15 @@ export class UploadCvComponent {
   }
 
   console.log("✅ UserId récupéré depuis token :", this.userId);
-  this.loadCv();
+  this.loadCv(this.userId)
   }
-  loadCv(): void {
-    if (!this.userId) return;
+  loadCv(userId: number): void {
+    this.cvService.getCvByUserId(userId).subscribe(cv => {
+      this.idCv = cv?.id_cv ?? null;
+      console.log("🆔 CV ID:", this.idCv);
+    });
+  }
   
-    this.cvService.getCvByUserId(this.userId).subscribe(
-      (cv) => {
-        console.log("test cv",cv)
-        if (cv) {
-          this.idCv = cv.id_cv ?? 0;  // 🔹 Utilisation correcte de `id_cv`, avec valeur par défaut
-          sessionStorage.setItem("id_cv", String(this.idCv));  // 🔹 Correction ici
-        }
-      },
-      (error) => console.error('❌ Erreur lors du chargement du CV:', error)
-    );
-  }
   onFileSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -71,7 +64,7 @@ export class UploadCvComponent {
       (response: any) => {
         try {
           this.parsedData = this.transformResponse(response);
-          console.log(response)
+          // console.log("reponse flusk",response)
           this.onSave(response);
         } catch (error) {
         this.errorMessage = 'Erreur lors de l\'analyse du CV';

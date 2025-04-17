@@ -4,34 +4,28 @@
   <div class="flex flex-wrap justify-center gap-6 sm:gap-20">
     <!-- Entreprise -->
     <div class="border-t-4 border-t-[#5A50D7] border rounded-lg p-6 w-[341px] h-[163px] relative shadow-lg flex items-center justify-center cursor-pointer"
-      [ngClass]="{'bg-gray-100': userType === 'entreprise'}">
-      <span class="text-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">Entreprise</span>
-      <input type="radio" name="userType" class="h-5 w-5 absolute top-4 right-4" value="entreprise"
-        [checked]="userType === 'entreprise'" (change)="onUserTypeSelected('entreprise')">
-    </div>
+    [ngClass]="{'bg-gray-100': userType === 'entreprise'}"
+    (click)="onUserTypeSelected('entreprise')">
+ <span class="text-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">Entreprise</span>
+ <input type="radio" name="userType" class="h-5 w-5 absolute top-4 right-4" value="entreprise"
+        [checked]="userType === 'entreprise'">
+</div>
+
 
     <!-- Candidat -->
     <div class="border-t-4 border-t-[#5A50D7] border rounded-lg p-6 w-[341px] h-[163px] relative shadow-lg flex items-center justify-center cursor-pointer"
-      [ngClass]="{'bg-gray-100': userType === 'candidat'}">
-      <span class="text-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">Candidat</span>
-      <input type="radio" name="userType" class="h-5 w-5 accent-green-600 absolute top-4 right-4" value="candidat"
-        [checked]="userType === 'candidat'" (change)="onUserTypeSelected('candidat')">
-    </div>
+    [ngClass]="{'bg-gray-100': userType === 'candidat'}"
+    (click)="onUserTypeSelected('candidat')">
+    <span class="text-center absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">Candidat</span>
+    <input type="radio" name="userType" class="h-5 w-5 accent-green-600 absolute top-4 right-4" value="candidat"
+      [checked]="userType === 'candidat'" (change)="onUserTypeSelected('candidat')">
+  </div>
+
     <div *ngIf="userTypeError" class="text-red-500 text-sm mt-1 w-full text-center">
       Vous devez choisir une personnalité.
     </div>
   </div>
 
-  <div class="mt-10 relative">
-    <select class="border rounded-lg px-4 py-2 w-[341px]" [(ngModel)]="selectedNationality">
-      <option [value]="null">Choisir un pays</option>
-      <option value="francaise">France</option>
-      <option value="tunisienne">Tunisie</option>
-    </select>
-    <div *ngIf="nationalityError" class="text-red-500 text-sm mt-1 absolute left-0">
-      Vous devez choisir une nationnaliter.
-    </div>
-  </div>
 
   <button (click)="register()" class="mt-6 bg-[#5A50D7] text-white px-10 py-2 rounded-lg w-[141px]">S'inscrire</button>
 

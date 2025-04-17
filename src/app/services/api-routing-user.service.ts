@@ -7,9 +7,9 @@ import { Observable } from 'rxjs';
 })
 export class ApiRoutingServiceUser {
 
-  //private apiUrl = 'http://localhost:9068/api/v1/users';
+  private apiUrl = 'http://localhost:9068/api/v1/users';
 
-  private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/v1/users';
+  //private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/v1/users';
   //private apiUrl = 'http://localhost:9068';
   constructor(private http: HttpClient) { }
 
@@ -31,5 +31,15 @@ export class ApiRoutingServiceUser {
         responseType: 'json'
       }
     );
+}
+requestLoginApi(urlPath: string, body: any, params?: HttpParams): Observable<any> {
+  return this.http.post<any>(
+    this.apiUrl + urlPath,
+    body, 
+    {
+      params: params,
+      responseType: 'json' // ✅ Garde la réponse au format JSON
+    }
+  );
 }
 }
