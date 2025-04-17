@@ -152,7 +152,7 @@ export class RegisterCandidatTunisieComponent implements OnInit {
             userId: 0,
             firstName: formValue.firstName,
             lastName: formValue.lastName,
-            email: formValue.email,
+            email: formValue.email.toLowerCase(),
             phone: this.num + formValue.phoneNumber,
             password: formValue.password,
             residencetype:formValue.residenceType,
@@ -204,7 +204,7 @@ VerifyInscription(){
 }
 
   openPopup() {
-    this.email = this.registerFormTunisie.get('email')?.value;
+    this.email = this.registerFormTunisie.get('email')?.value.toLowerCase();
     console.log(this.email);
     this.emailErrorMessage='';
     this.isLoading = true;
@@ -506,7 +506,7 @@ private selectRandomQuestions(questions: any[], count: number): any[] {
       
       allFiles.forEach(file => {
         const fileName = this.fileName ? this.fileName : file.name;  // Use the provided file name or the original one
-        this.documentService.uploadDocumentInscription(file, fileName,"Type_Sejour",email).subscribe(
+        this.documentService.uploadDocument(file, fileName,"Type_Sejour",email).subscribe(
           response => {
             console.log('Document uploaded successfully:', response);
           },

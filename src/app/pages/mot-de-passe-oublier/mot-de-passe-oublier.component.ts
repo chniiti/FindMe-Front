@@ -44,7 +44,7 @@ export class MotDePasseOublierComponent {
 
   onSubmit() {
     if (this.forgotPasswordForm.valid) {
-      const email = this.forgotPasswordForm.get('email')!.value;
+      const email = this.forgotPasswordForm.get('email')?.value?.toLowerCase() ?? '';
       this.showTempMessage = true;
       this.apiRoutingService.requestApi('/forgot-password', { email }).subscribe(
         response => {

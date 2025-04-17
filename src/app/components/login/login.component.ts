@@ -1,11 +1,11 @@
 import { Component} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ApiRoutingServiceUserAuth } from '../../services/api-routing-userJson.service';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { CvService } from '../../services/cv.service';
 import { Cv } from '../../_model/Cv';
 import { AuthService } from '../../services/auth.service';
+import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -18,7 +18,7 @@ export class LoginComponent {
   authErrorMessage: string | null = null;
 
 
-  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUserAuth,private authService: AuthService ,private router: Router,private cvService: CvService,  ) {
+  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUser,private authService: AuthService ,private router: Router,private cvService: CvService,  ) {
 
       this.login = this.fb.group({
 
@@ -36,11 +36,11 @@ export class LoginComponent {
   private decodeToken(token: string): any {
     return this.jwtHelper.decodeToken(token);
   }
-  onSubmit(): void {
+  onSubmit(): void { 
     if (this.login.valid) {
       const { email, password } = this.login.value;
-  
-      this.apiRoutingService.requestApi('/api/v1/users/authenticate', { email, password }).subscribe(
+      const lowercaseEmail = email.toLowerCase();
+      this.apiRoutingService.requestLoginApi('/authenticate', { email: lowercaseEmail, password }).subscribe(
         (response: any) => {
           const token = response.token;
           if (!token) {

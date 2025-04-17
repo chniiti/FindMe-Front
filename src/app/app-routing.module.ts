@@ -40,7 +40,7 @@ const routes: Routes = [
   { path: 'register-france', component: RegisterCandidatTunisieComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
   { path: 'session-login', component: SessionLoginComponent },
-  { path: 'mot-de-passe-oublier', component: MotDePasseOublierComponent },
+  { path: 'mot-de-passe-oublier', component: MotDePasseOublierComponent},
   { path: 'reinitialiser-mot-passe', component: ReinitialiserMotPasseComponent },
   { path: 'acceuil-find-me', component: AcceuilFindMeComponent },
   { path:'quiz', component: QuizComponent},

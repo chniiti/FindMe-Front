@@ -32,4 +32,14 @@ export class ApiRoutingServiceUser {
       }
     );
 }
+requestLoginApi(urlPath: string, body: any, params?: HttpParams): Observable<any> {
+  return this.http.post<any>(
+    this.apiUrl + urlPath,
+    body, 
+    {
+      params: params,
+      responseType: 'json' // ✅ Garde la réponse au format JSON
+    }
+  );
+}
 }

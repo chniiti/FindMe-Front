@@ -7,6 +7,12 @@
     background-color: #F7FAFC; /* Light gray background color */
     padding: 4rem; /* Adds padding of 4rem (64px) around the container */
   }
+  @media (max-width: 768px) {
+    .regiter-container {
+      display: block !important;  /* Disable grid on mobile */
+      padding: 0 !important;      /* Remove padding on mobile */
+    }
+  }
   
   .register-title-left-side {
     font-size: 1.875rem; /* text-3xl, applies font size of 1.875rem (30px) */
@@ -27,6 +33,7 @@
     align-items: center; /* Center vertically */
     height: 100vh; /* Full screen height */
 }
+
 .registerFormTunisie {
   background-color: white; /* Equivalent to bg-white */
   border-radius: 0.5rem; /* Equivalent to rounded-lg */
