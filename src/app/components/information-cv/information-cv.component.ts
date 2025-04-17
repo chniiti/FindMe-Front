@@ -23,10 +23,9 @@ export class InformationCvComponent implements OnInit {
 
   steps = [
     { number: 1, description: 'Remplir CV' },
-    { number: 2, description: 'Déposer Certificat & Diplôme' },
-    { number: 3, description: 'Choisir un Modèle Beehive' },
-    { number: 4, description: 'Sauvegarder CV Beehive' },
-    { number: 5, description: 'Passer Coding Game' }
+    { number: 2, description: 'Visualisation & Sauvegarde du CV' },
+    { number: 3, description: 'CodingGame' },
+    { number: 4, description: 'Diplômes et Certificats' },
   ];
 
   constructor(private fb: FormBuilder, private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private authService: AuthService, private pdfService: PdfService) {
