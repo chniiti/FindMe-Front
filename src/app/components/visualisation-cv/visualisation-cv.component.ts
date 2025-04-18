@@ -24,7 +24,7 @@ export class VisualisationCvComponent {
   }
 
   getCurrentData(): any {
-    // console.log(this.selectedTemplate?.cvData)
+    // console.log("aziiiiiiz",this.selectedTemplate?.cvData)
     return this.selectedTemplate?.cvData;
   }
 }

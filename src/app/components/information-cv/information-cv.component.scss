@@ -174,22 +174,183 @@
     border-radius: 5px;
   }
 
+  .button-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  /* Base style : design system button */
+  .action-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    text-transform: capitalize;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+    user-select: none;
+  
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(100, 100, 255, 0.25);
+    }
+  
+    i {
+      font-size: 16px;
+      transition: transform 0.3s ease;
+    }
+  
+    &:hover i {
+      transform: translateX(3px);
+    }
+  
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+  
+  /* === Smart Save Button === */
+  .save-button {
+    background-color: #f4f5f7;
+    color: #333;
+    border: 1px solid #ccc;
+  }
+  
+  .save-button:hover {
+    background-color: #e1e1e1;
+    color: #000;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* === Smart Download Button === */
   .download-button {
-    margin-left: auto; /* Déplacer à droite */
-    background-color: #564cc4; /* Couleur du bouton */
-    color: white; /* Couleur du texte */
-    padding: 10px 20px; /* Espacement interne */
-    border: none; /* Pas de bordure */
-    border-radius: 5px; /* Coins arrondis */
-    cursor: pointer; /* Curseur en main */
-    display: flex; /* Pour aligner le texte et l'icône */
-    align-items: center; /* Aligner verticalement */
-    gap: 5px; /* Espacement entre le texte et l'icône */
+    background: linear-gradient(135deg, #6a5af9, #564cc4);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(86, 76, 196, 0.4);
   }
   
   .download-button:hover {
-    background-color: #463da8; /* Couleur au survol */
+    background: linear-gradient(135deg, #564cc4, #40379c);
+    box-shadow: 0 6px 18px rgba(64, 55, 156, 0.5);
   }
+
+/* === Smart Download Button === */
+.download-button {
+  background: linear-gradient(135deg, #6a5af9, #564cc4);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(86, 76, 196, 0.4);
+  padding: 10px 14px; /* Même padding vertical que l'input */
+  height: 40px; /* Hauteur fixe correspondant à celle de l'input */
+  display: flex;
+  align-items: center;
+}
+
+.download-button:hover {
+  background: linear-gradient(135deg, #564cc4, #40379c);
+  box-shadow: 0 6px 18px rgba(64, 55, 156, 0.5);
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Assure l'alignement vertical */
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: row; /* ligne */
+  align-items: center; /* centrage vertical */
+  gap: 14px;
+  flex: 1;
+  max-width: 100%;
+}
+
+/* Groupement champ + label */
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Label stylé */
+.floating-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 5px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Input stylé */
+.cv-input {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  transition: all 0.2s ease;
+  height: 40px; /* Même hauteur que le bouton */
+  box-sizing: border-box;
+
+  &:focus {
+    outline: none;
+    border-color: #564cc4;
+    box-shadow: 0 0 0 3px rgba(86, 76, 196, 0.2);
+  }
+}
+
+.auto-save-button {
+  @extend .action-button;
+  background-color: #f0f4f8;
+  color: #4a6b8a;
+  border: 1px solid #d0d7e0;
+  padding: 8px 12px;
+  height: 40px;
+  min-width: 40px;
+  transition: all 0.2s ease;
+  
+  &:hover:not(:disabled) {
+    background-color: #e1e8f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background-color: #f0f4f8;
+  }
+  
+  i {
+    margin-right: 4px;
+    font-size: 14px;
+  }
+}
+
+/* Animation de rotation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.fa-spin {
+  animation: spin 1s infinite linear;
+}
+
 
   
   

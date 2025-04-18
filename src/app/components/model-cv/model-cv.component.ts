@@ -44,7 +44,7 @@ export class ModelCvComponent implements OnInit {
   userData: any;
   cvData: any;
   selectedTemplate: any = null;
-  currentStep: 'selection' | 'preview' = 'selection';
+  currentStep: 'selection' | 'preview' = 'preview';
   headerImageUrl = 'assets/images/Modele-cv/DPC-1-BLEU.PNG';
   userId: number | null = null;
   email: any;
@@ -91,6 +91,10 @@ export class ModelCvComponent implements OnInit {
     }   
     if (this.userId) {
       this.loadCv(this.userId);
+    }
+    if (this.templates.length > 0) {
+      const defaultTemplate = this.templates[0];
+      this.selectTemplate(defaultTemplate);
     }
   }
 
@@ -167,10 +171,10 @@ export class ModelCvComponent implements OnInit {
   }
   private updateCvDataWithUserInfo(): void {
     if (this.userData) {
-      this.cvDataDev.user = {
-        firstname: this.userData.firstName,
-        lastname: this.userData.lastName
-      };  
+      if (this.cvData?.titreDeProfil) {
+      this.cvDataDevOps.title=this.cvData.titreDeProfil;
+    }
+      // console.log("bile",this.cvDataDevOps.title)
       this.cvDataDevOps.user = {
         firstname: this.userData.firstName,
         lastname: this.userData.lastName,
@@ -180,6 +184,8 @@ export class ModelCvComponent implements OnInit {
         linkedin: this.cvDataDevOps.user.linkedin, // Keep existing linkedin
         github: this.cvDataDevOps.user.github    // Keep existing github
       };
+
+      
             
       if (this.cvData?.educations) {
         const educations: Education[] = this.cvData.educations.map((edu: any) => ({
@@ -220,7 +226,6 @@ export class ModelCvComponent implements OnInit {
       }      
       if (this.cvData?.experiences) {
         const experiences = (this.cvData.experiences || []).map((exp: any) => ({
-          position: exp.poste || '',
           company: exp.entreprise || '',
           client: exp.client || '',
           period: this.formatExperiencePeriod(exp.dateDebut, exp.dateFin),
@@ -372,7 +377,6 @@ export class ModelCvComponent implements OnInit {
     ],
     experiences: [
       {
-        position: "Développeur Full Stack Javascript, PHP, Laravel, React",
         company: "Nostatik Media",
         period: "Décembre 2021 - Présent",
         projects: [
@@ -390,8 +394,8 @@ export class ModelCvComponent implements OnInit {
           },
          
         ]
-      }
-        ]
+      }]
+    
   };
   
   selectTemplate(template: any): void {

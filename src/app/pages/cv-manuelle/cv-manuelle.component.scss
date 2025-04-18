@@ -7,3 +7,9 @@
   .card-content {
     @apply w-full;
   }
+
+  .flex {
+    display: flex;
+    align-items: flex-start; /* aligne les enfants en haut, même niveau Y */
+  }
+  
