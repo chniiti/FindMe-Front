@@ -28,14 +28,8 @@ export class SessionLoginComponent {
       return;
     }
 
-    if (this.userType === 'candidat' && this.selectedNationality) {
-      this.nationalityError = false; // Clear any previous error
-
-      if (this.selectedNationality === 'francaise') {
-        this.router.navigate(['/register-france']);
-      } else if (this.selectedNationality === 'tunisienne') {
+    if (this.userType === 'candidat' ) {
         this.router.navigate(['/register-tunisie']);
-      }
     } else {
       this.nationalityError = true;
     }

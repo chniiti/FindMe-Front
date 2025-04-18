@@ -64,7 +64,7 @@
             <div *ngIf="successMessage" class="success-message">
               <i class="fas fa-check-circle mr-2"></i>{{ successMessage }}
             </div>
-            <div *ngIf="errorMessage" class="error-message">
+            <div *ngIf="errorMessage && !showTempMessage" class="error-message">
               <i class="fas fa-exclamation-triangle mr-2"></i>{{ errorMessage }}
             </div>
             <div *ngIf="showTempMessage" class="temp-message animate-fade-in">

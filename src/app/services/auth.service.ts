@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { JwtHelperService } from '@auth0/angular-jwt';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,16 @@ export class AuthService {
   }
 
   getRole(): string | null {
+    console.log("role = ", this.getDecodedToken()?.role || null)
     return this.getDecodedToken()?.role || null;
+  }
+
+  private roleSubject = new BehaviorSubject<string | null>(null);
+  role$ = this.roleSubject.asObservable();
+
+  setRole(role: string | null) {
+    console.log("role dans auth role", role)
+    this.roleSubject.next(role);
   }
 
   getEmail(): string | null {
@@ -34,6 +44,7 @@ export class AuthService {
   logout(): void {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('token');
+      this.setRole(null); // Reset role
     }
   }
 
@@ -59,5 +70,13 @@ export class AuthService {
     const token = this.getToken();
     if (!token) return null;
     return this.jwtHelper.decodeToken(token);
+  }
+
+  login(token: string, password: any): void {
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('token', token);
+      const role = this.getDecodedToken()?.role || null;
+      this.setRole(role); // Update role
+    }
   }
 }

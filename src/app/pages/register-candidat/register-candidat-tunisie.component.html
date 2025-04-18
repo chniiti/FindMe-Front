@@ -1,6 +1,7 @@
 <div class="mx-auto ">
+  
   <div class="regiter-container">
-    <div>
+    <div class="hidden md:flex flex-col items-center text-center md:text-left">
       <div>
         <div class="text-center">
           <h1 class="register-title-left-side">Créer un compte sur <span class="text-black">Find Me</span></h1>
@@ -14,8 +15,9 @@
     </div>
     <div class="container-form-register">
       <div class="registerFormTunisie">
-        <h2 class="title">Créer un compte en {{country}}</h2>
+        <h2 class="title">Créer Votre compte</h2>
         <form [formGroup]="registerFormTunisie" (ngSubmit)="onSubmit()">
+          <!--Nom et Prénom-->
           <div class="nom-prenom-container">
             <div>
               <input type="text" formControlName="firstName" placeholder="Nom" class="field"
@@ -30,14 +32,16 @@
                 class="field-input">Prénom est obligatoire.</div>
             </div>
           </div>
-
-          <div class="mb-4 relative">
+          <!--Email-->
+          <div class="mb-4 relative">       
             <input type="email" formControlName="email" placeholder="email" class="field" (mouseenter)="showEmailHint()"
               (mouseleave)="hideEmailHint()"
               [ngClass]="{'border-red-500': registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)}">
             <div *ngIf="registerFormTunisie.get('email')?.invalid && (registerFormTunisie.get('email')?.dirty || registerFormTunisie.get('email')?.touched)"
               class="field-input">Veuillez entrer une adresse e-mail valide.</div>
-
+              <div *ngIf="emailErrorMessage" class="text-red-500 text-sm mt-1">
+                {{ emailErrorMessage }}
+              </div>
             <!-- Email Hint Popup -->
             <div *ngIf="showHint" class="email-hint-popup">
               <div class="hint-content">
@@ -50,46 +54,68 @@
               <div class="hint-arrow"></div>
             </div>
           </div>
-
           <div class="paye-telephone-container">
-            <div>
-              <input type="text" formControlName="country" readonly class="paye-input" />
+          <!--Marcher pay-->            
+            <div class="mb-2">
+              <select formControlName="country" class="paye-input" (change)="onCountryChange()">
+                <option value="" disabled selected >Choisir un pays</option>
+                <option value="Tunisie">Tunisie</option>
+                <option value="France">France</option>
+              </select>
             </div>
-            <div>
-              <div class="flex items-center">
-                <span class="telephone-input-1">{{num}}</span>
-                <input type="tel" formControlName="phoneNumber" placeholder="XXXXXXXX" class="telephone-input-2"
-                  [ngClass]="{'border-red-500': registerFormTunisie.get('phoneNumber')?.invalid && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)}"
-                  (keypress)="limitInputLength($event)" (input)="onPhoneNumberInput()">
-              </div>
-              <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('required') && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)"
-                class="text-red-500 text-sm mt-1">Numéro de téléphone est obligatoire.</div>
-              <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('pattern') && registerFormTunisie.get('phoneNumber')?.touched && registerFormTunisie.get('phoneNumber')?.value.length < 8"
-                class="text-red-500 text-sm mt-1">Veuillez entrer un numéro de téléphone valide (8 chiffres).</div>
-              <div *ngIf="invalidCharEntered" class="text-red-500 text-sm mt-1">Seuls les chiffres sont autorisés.</div>
+          <!--Marcher cible-->
+            <div class="mb-2">
+              <select formControlName="targetmarket" class="paye-input" (change)="onMarcherChange()">
+                <option value="" disabled selected >Marcher Cible</option>
+                <option value="Tunisien">Tunisien</option>
+                <option value="Francais">Francais</option>
+              </select>
             </div>
           </div>
-          
-          <!-- <div class="france-container" *ngIf="country === 'France'">
+           <!--Numéro Téléphone-->
+          <div class="mb-4 relative">
+            <div class="flex items-center">
+              <select *ngIf="phoneCode" class="telephone-input-1" name="phoneCode" id="phoneCode" (change)="onPhoneCodeChange($event)">
+                <option value="+33" selected>+33</option>
+                <option value="+216">+216</option>
+              </select>
+              
+              <span *ngIf="!phoneCode" class="telephone-input-1">{{num}}</span>
+              <input type="tel" formControlName="phoneNumber" placeholder="XXXXXXXX" class="telephone-input-2"
+                [ngClass]="{'border-red-500': registerFormTunisie.get('phoneNumber')?.invalid && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)}"
+                (keypress)="limitInputLength($event)" (input)="onPhoneNumberInput()">
+            </div>
+            <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('required') && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)"
+              class="text-red-500 text-sm mt-1">Numéro de téléphone est obligatoire.</div>
+            <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('pattern') && registerFormTunisie.get('phoneNumber')?.touched && registerFormTunisie.get('phoneNumber')?.value.length < 8"
+              class="text-red-500 text-sm mt-1">Veuillez entrer un numéro de téléphone valide (8 chiffres).</div>
+            <div *ngIf="invalidCharEntered" class="text-red-500 text-sm mt-1">Seuls les chiffres sont autorisés.</div>
+          </div>
+          <!--Type de séjour-->
+          <div class="france-container" *ngIf="(country === 'Tunisie' && targetmarket === 'Francais')">
                       <div>
-                        <select formControlName="residenceType"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)}">
-                          <option value="" disabled selected class="text-[#A7A3FF]">Type de séjour</option>
-                          <option value="type1">Type 1</option>
-                          <option value="type2">Type 2</option>
-                        </select>
+                        <select formControlName="residenceType" (change)="isResidenceTypeValid()"
+        class="field"
+        [ngClass]="{'border-red-500': registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)}">
+  <option value="" disabled selected class="text-[#A7A3FF]">Type de séjour</option>
+  <option value="Carte Sejour">Carte séjour</option>
+  <option value="Visa">Visa</option>
+  <option value="Permis De Travail">Permis de travail</option>
+</select>
+
                         <div *ngIf="registerFormTunisie.get('residenceType')?.invalid && (registerFormTunisie.get('residenceType')?.dirty || registerFormTunisie.get('residenceType')?.touched)"
                           class="field-input">Type de séjour est obligatoire.</div>
                       </div>
                       <div>
-                        <input type="text" formControlName="residenceCardNumber" placeholder="Num de la carte séjour"
-                          class="field"
-                          [ngClass]="{'border-red-500': registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)}">
+
+                      <button type="button" (click)="openPopupCarteSejour()"  class="bottun-creer-compte">
+                        Importer carte séjour
+                       </button>
                         <div *ngIf="registerFormTunisie.get('residenceCardNumber')?.invalid && (registerFormTunisie.get('residenceCardNumber')?.dirty || registerFormTunisie.get('residenceCardNumber')?.touched)"
                           class="field-input">Numéro de carte de séjour est obligatoire.</div>
-                      </div>
-                    </div> -->
+                       </div>
+                    </div>
+                    <!--Champ MDP-->
                     <div class="password-field-wrapper">
                       <div class="relative">
                         <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Password" class="field"
@@ -121,10 +147,7 @@
                         <div class="hint-arrow"></div>
                       </div>
                     </div>
-                    
-                    <br>
-                    
-                    
+                    <br>      
                     <div class="confirmpassword">
                       <div class="relative">
                         <input [type]="showConfirmPassword ? 'text' : 'password'" formControlName="confirmPassword"
@@ -158,13 +181,22 @@
 </div>
 
 <!-- Message d'information -->
-<div *ngIf="!isToggleChecked && registerFormTunisie.valid" class="text-red-500 text-sm mt-1">
-  Pour réussir votre inscription, clicker sur Vérifier Métier et réussir le Quiz.
+<div *ngIf="(((country !== 'Tunisie' || targetmarket !== 'Francais') || (ResidenceTypeValid && files.length!=0)) && registerFormTunisie.valid)" class="text-green-500 text-sm mt-1">
+  Pour réussir votre inscription, cliquez sur Vérifier Métier et réussir le Quiz.
 </div>
-<br>
 
+<br>
+    <!-- Loading Spinner -->
+    <div *ngIf="isLoading" class="loading-spinner">
+      <p>Création en cours...</p>
+    </div>
+    <div *ngIf="!registerFormTunisie.valid && errorcreation" class="text-red-600 font-semibold mb-1 text-xs">
+      <p>Tous les champs sont obligatoires...</p>
+    </div>
+    
+    
 <!-- Bouton Créer un compte -->
-<button type="submit" (click)="openPopup()" [disabled]="!isToggleChecked || !registerFormTunisie.valid" class="bottun-creer-compte">
+<button type="button" (click)="VerifyInscription()" class="bottun-creer-compte">
   Créer un compte
 </button>
 
@@ -313,7 +345,7 @@
           </div>
         </div>
         </div>
-      <!--Vérification Numéro Téléphonique-->
+  <!--Vérification Code Email-->
       <div *ngIf="showPopup" class="notification-container">
         <div class="notification-form">
             <div class="absolute top-2 right-2">
@@ -326,7 +358,7 @@
                 </button>
             </div>
             <div class="text-center">
-                <h2 class="text-xl font-semibold text-gray-800">Vérification par code SMS</h2>
+                <h2 class="text-xl font-semibold text-gray-800">Vérification par code Email</h2>
     
                 <!-- Six Static Input Fields Without ngModel -->
                 <div class="Input-Fields-notification">
@@ -339,15 +371,36 @@
                   </div>
     
                 <button class="renvoyer-code" (click)="resendOTP()">Renvoyer le code !</button>
+                <div *ngIf="isLoadingVerification" class="loading-spinner">
+                  <p>Vérification en cours...</p>
+                </div>
                 <button (click)="onSubmit()"
                 class="envoyer-code">
                 Envoyer
               </button>
               <app-CompteCreerWithSucess *ngIf="showSuccessPopup" (close)="openSuccessPopup()" [successMessage]="'Compte créé avec succès.'"></app-CompteCreerWithSucess>
-            </div>
+              </div>
         </div>
     </div>
-    
+  <!--Upload Carte Séjour-->
+  <div *ngIf="isCarteSejour" class="notification-container">
+    <button (click)="closePopupCarteSejour()"
+    class="absolute top-2 right-2 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold py-1 px-2 rounded">
+    x
+  </button>
+  <app-type_sejour
+  [type]="'Type_sejour'"
+  [text]="'documents'"
+  [externalFiles]="files"
+  (filesAdded)="handleFilesAdded($event)"
+  (fileRemoved)="handleFileRemoved($event)"
+
+></app-type_sejour>
+
+
+
+
+  </div>
     <div>
       <app-info-cards ></app-info-cards>
     </div>
