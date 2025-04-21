@@ -60,6 +60,13 @@ export class DocumentServiceService {
       catchError(this.handleError)
     );
   }
+  getDocumentsByUserAndFolder(userId: number, folder: string): Observable<any> {
+    const url = `${this.apiUrl}/${userId}/folder`;
+
+    const params = new HttpParams().set('folder', folder);
+
+    return this.http.get<any>(url, { params });
+  }
 
   // Error handling method
   private handleError(error: any): Observable<never> {

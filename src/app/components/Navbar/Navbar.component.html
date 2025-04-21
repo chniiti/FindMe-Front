@@ -6,20 +6,23 @@
   <nav class="hidden md:flex space-x-4">
     <a routerLink="/acceuil-find-me" class="text-gray-700 hover:text-indigo-600 font-small">Accueil</a>
     <a routerLink="/Missions" class="text-gray-700 hover:text-indigo-600 font-small">Mission & Offre D'emploi</a>
+    <a *ngIf="roleFromToken" routerLink="/cv" class="text-gray-700 hover:text-indigo-600 font-small">Cv</a>
+    
   </nav>
   <div *ngIf="!roleFromToken"  class="hidden md:flex space-x-2">
     <button routerLink="/login" class="bg-indigo-600 text-white px-4 py-2 rounded">Connexion</button>
     <button routerLink="/session-login" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded">Inscrit</button>
   </div>
   <div class="relative inline-block text-left hidden md:inline-block" *ngIf="roleFromToken">
+    
     <div #dropdownToggle class="flex items-center cursor-pointer" (click)="toggleDropdown()" 
          [attr.aria-expanded]="showDropdown" aria-haspopup="true" role="button" tabindex="0">
-      <span class="text-sm text-gray-700 mr-2">Mon espace</span>
-      <img src="assets/images/cv-informationPersonnelle/Picture.png" alt="Profile" class="rounded-full h-10 w-10 border border-purple-200">
+      <span class="text-sm text-gray-700 mr-2">{{this.profile?.firstName}} {{this.profile?.lastName}}</span>
+      <img src="{{this.ImageProfile}}" alt="Profile" class="rounded-full h-10 w-10 border border-purple-200">
     </div>
   
     <div #dropdownMenu *ngIf="showDropdown" class="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded shadow-lg" id="DopdownProfile">
-      <button routerLink="/sidebar-header-pages" (click)="toggleDropdown()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mon Cv</button>
+      <button routerLink="/cv" (click)="toggleDropdown()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mon Cv</button>
       <button (click)="logout(); toggleDropdown()" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 hover:text-red-800">Déconnecter</button>
     </div>
   </div>

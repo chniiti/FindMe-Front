@@ -33,10 +33,15 @@ import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
 import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
 import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
 import { ListDocumentComponent } from './components/list-document/list-document.component';
+import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
+
+
 
 
 
 const routes: Routes = [
+  { path: 'cv', component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'profil', component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'register-france', component: RegisterCandidatTunisieComponent },
   { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
   { path: 'session-login', component: SessionLoginComponent },
@@ -66,8 +71,9 @@ const routes: Routes = [
   { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'cv-manuelle', component: CvManuelleComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
   { path: 'MissionDetails/:jobId', component: MissionDetailsComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
-  { path: 'Missions', component: MissionsPageComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
-  { path: '**', redirectTo: '/login', pathMatch: 'full' },
+  // { path: 'Missions', component: MissionsPageComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+  { path: 'Missions',component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+   { path: '**', redirectTo: '/login', pathMatch: 'full' },
 ];
 
 @NgModule({

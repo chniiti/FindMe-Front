@@ -1,0 +1,138 @@
+<div class="flex min-h-screen bg-[#f5f7fc]">
+  <!-- Sidebar -->
+  <aside class="w-64 fixed top-5 left-0 h-full ">
+    <div class="ml-6 mt-16">
+      <!-- Profile and Navigation Card -->
+      <div class="rounded-lg bg-white shadow-md mb-4">
+        <div class="p-4 text-center">
+          <img src="{{this.ImageProfile}}"
+               alt="Profile"
+               class="rounded-full h-24 w-24 mx-auto mb-4 border border-purple-200">
+          <h2 class="text-lg font-semibold text-gray-800 mb-2">{{this.profile?.firstName}} {{this.profile?.lastName}}</h2>
+          <p class="text-sm text-gray-500 mb-1">{{this.profile?.titre}}</p>
+          <a [routerLink]="['/profil']"
+             class="inline-block bg-[#5A3FC9] text-white font-semibold py-2 px-4 rounded-full mt-4 shadow-md 
+                    hover:bg-[#3C1DA5] transition duration-300">
+            Vérifier mon profil
+          </a>
+        </div>
+        <!-- Navigation -->
+        <nav>
+          <ul *ngIf="urlEndString === 'cv' || urlEndString === 'Missions' || urlEndString === 'profil'" class="px-4">
+            <!-- CV Items -->
+            <li *ngIf="urlEndString === 'cv'" class="mb-2">
+              <a (click)="activeSection = 'accueil'"
+                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
+                 [class.bg-purple-100]="activeSection === 'accueil'">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                </svg>
+                Espace Cv
+              </a>
+            </li>
+
+            <li *ngIf="urlEndString === 'cv'" class="mb-2">
+              <a (click)="activeSection = 'cvmanuelle'"
+                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
+                 [class.bg-purple-100]="activeSection === 'cvmanuelle'">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 7h10M7 11h10M7 15h6M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+                </svg>
+                CV Manuelle
+              </a>
+            </li>
+
+            <li *ngIf="urlEndString === 'cv'" class="mb-2">
+              <a (click)="activeSection = 'uploadcvpdf'"
+                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
+                 [class.bg-purple-100]="activeSection === 'uploadcvpdf'">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5 5 5M12 15V5" />
+                </svg>
+                Upload CV PDF
+              </a>
+            </li>
+
+            <!-- Missions Section -->
+            <li *ngIf="urlEndString === 'Missions'" class="mb-2">
+              <a (click)="activeSection = 'accueil'"
+                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
+                 [class.bg-purple-100]="activeSection === 'accueil'">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                </svg>
+                Mission & Offre
+              </a>
+            </li>
+            <!-- User Section -->
+            <li *ngIf="urlEndString === 'profil'" class="mb-2">
+              <a routerLink="/cv"
+                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
+                 [class.bg-purple-100]="activeSection === 'espacecv'">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                </svg>
+                Espace Cv
+              </a>
+            </li>
+            <li *ngIf="urlEndString === 'profil'" class="mb-2">
+              <a routerLink="/Missions"
+                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
+                 [class.bg-purple-100]="activeSection === 'espacecv'">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                </svg>
+                Espace Mission
+              </a>
+            </li>
+            <!-- Logout -->
+            <li class="mt-6 border-t mb-4">
+              <a (click)="logout()"
+                 class="flex items-center text-red-600 hover:text-red-800 px-2 py-2 rounded-md hover:bg-red-100 cursor-pointer">
+                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v1" />
+                </svg>
+                Déconnexion
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 p-8 overflow-y-auto">
+    <ng-container [ngSwitch]="activeSection">
+      <div *ngSwitchCase="'accueil'">
+        <app-profil *ngIf="urlEndString === 'profil'" ></app-profil>
+        <app-creez-cv *ngIf="urlEndString === 'cv'" (activeSectionChange)="activeSection = $event"></app-creez-cv>
+        <app-missions-page *ngIf="urlEndString === 'Missions'"></app-missions-page>
+      </div>
+
+      <div *ngSwitchCase="'uploadcvpdf'">
+        <app-upload-cv (activeSectionChange)="activeSection = $event"></app-upload-cv>
+      </div>
+
+      <div *ngSwitchCase="'cvmanuelle'">
+        <app-information-cv></app-information-cv>
+      </div>
+
+      
+      <div *ngSwitchDefault>
+        <h2 class="text-2xl font-bold mb-4">Sélectionnez une section</h2>
+        <p>Veuillez choisir une section dans le menu de gauche.</p>
+      </div>
+
+
+
+    </ng-container>
+  </main>
+</div>
