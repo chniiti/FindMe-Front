@@ -20,9 +20,6 @@ export class CvService {
     getCvByUserId(userId: number): Observable<Cv | null> {
       return this.http.get<Cv | null>(`${this.apiUrl}/CVs/${userId}`);
     }
-    
-    
-    
     createCv(userId: number, cvData: Cv): Observable<Cv> {
       
       return this.http.post<Cv>(`${this.apiUrl}/create/Cv/${userId}`, cvData);

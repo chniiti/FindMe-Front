@@ -32,15 +32,15 @@ export class ListDocumentComponent implements OnInit {
 
   loadDocuments(): void {
     if (this.userId) {
-      this.documentService.getDocumentsByUser(this.userId).subscribe(
-        (response: any[]) => {
-          this.documents = response;
-          console.log('Documents loaded:', this.documents);
-        },
-        (error) => {
-          console.error('Error loading documents:', error);
-        }
-      );
+    this.documentService.getDocumentsByUserAndFolder(this.userId!, "Diplome").subscribe(
+      response => {
+        this.documents=response;
+
+      },
+      error => {
+        console.error('Erreur lors du chargement des diplomes', error);
+      }
+    );
     }
   }
 

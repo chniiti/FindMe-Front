@@ -18,7 +18,7 @@ export class InformationCvComponent implements OnInit {
   form: FormGroup;
   activeStep = 1;
   currentPage = 1;
-  userId: number | null = null;
+  userId: number | null = null; 
   idCv: number | null = null;
   titreDeProfilControl = new FormControl('');
 

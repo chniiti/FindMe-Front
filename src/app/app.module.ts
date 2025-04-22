@@ -45,6 +45,9 @@ import { SearchFilterMissionComponent } from './components/search-filter-mission
 import { MissionCarteComponent } from './components/mission-carte/mission-carte.component';
 import { MissionDescriptionComponent } from './components/mission-description/mission-description.component';
 import { TypeSejourComponent } from './components/type_sejour/type_sejour.component';
+import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
+
+
 
 @NgModule({
   declarations: [
@@ -83,7 +86,7 @@ import { TypeSejourComponent } from './components/type_sejour/type_sejour.compon
     PopupCvComponent,
     MissionDetailsComponent,
     MissionsPageComponent,
-    SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent,TypeSejourComponent
+    SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent,TypeSejourComponent,CandidatEspaceComponent
   ],
   imports: [
     BrowserModule,
@@ -105,3 +108,4 @@ import { TypeSejourComponent } from './components/type_sejour/type_sejour.compon
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+

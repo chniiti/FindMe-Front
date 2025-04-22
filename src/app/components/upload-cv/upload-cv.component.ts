@@ -1,5 +1,5 @@
 // upload-cv.component.ts
-import { Component, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Inject, Output, PLATFORM_ID, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { CvService } from '../../services/cv.service';
@@ -22,6 +22,7 @@ export class UploadCvComponent {
   parsedData: any = null;
   userId: number | null = null;
   idCv: number | null = null; 
+  @Output() activeSectionChange = new EventEmitter<string>();
 
   constructor(private http: HttpClient,  private authService: AuthService,
     private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private router: Router,private apiRoutingServiceFlusk: apiRoutingServiceFlusk) {}
@@ -96,10 +97,10 @@ onSave(parsedData:any): void {
 
     this.cvService.saveCv(this.userId,cvData).subscribe(
         (response: Cv) => {
-            console.log('✅ CV enregistré avec succès:', response);
+            // console.log('✅ CV enregistré avec succès:', response);
             this.isLoading = false;
-            alert('Votre CV a été enregistré avec succès !');
-            this.router.navigate(['/cv-manuelle']);
+            // alert('Votre CV a été enregistré avec succès !');
+            this.activeSectionChange.emit('cvmanuelle');
         },
         (error: any) => {
             console.error('❌ Erreur lors de la sauvegarde du CV:', error);

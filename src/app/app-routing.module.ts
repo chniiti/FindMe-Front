@@ -34,12 +34,16 @@ import { MissionDetailsComponent } from './pages/mission-details/mission-details
 import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
 import { ListDocumentComponent } from './components/list-document/list-document.component';
 import { InterfaceCertifComponent } from './components/interface-certif/interface-certif.component';
+import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
+
+
 
 
 
 const routes: Routes = [
-  { path: 'register-france', component: RegisterCandidatTunisieComponent },
-  { path: 'register-tunisie', component: RegisterCandidatTunisieComponent },
+  { path: 'cv', component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'profil', component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'register-candidat', component: RegisterCandidatTunisieComponent },
   { path: 'session-login', component: SessionLoginComponent },
   { path: 'mot-de-passe-oublier', component: MotDePasseOublierComponent},
   { path: 'reinitialiser-mot-passe', component: ReinitialiserMotPasseComponent },
@@ -67,8 +71,9 @@ const routes: Routes = [
   { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'cv-manuelle', component: CvManuelleComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
   { path: 'MissionDetails/:jobId', component: MissionDetailsComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
-  { path: 'Missions', component: MissionsPageComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
-  { path: '**', redirectTo: '/login', pathMatch: 'full' },
+  // { path: 'Missions', component: MissionsPageComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+  { path: 'Missions',component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']}},
+   { path: '**', redirectTo: '/login', pathMatch: 'full' },
 ];
 
 @NgModule({

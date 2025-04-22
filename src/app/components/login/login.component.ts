@@ -1,4 +1,4 @@
-import { Component} from '@angular/core';
+import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
@@ -6,6 +6,7 @@ import { CvService } from '../../services/cv.service';
 import { AuthService } from '../../services/auth.service';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 import { Cv } from '../../_model/Cv';
+
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',
@@ -17,43 +18,53 @@ export class LoginComponent {
   private jwtHelper = new JwtHelperService();
   authErrorMessage: string | null = null;
 
-
-  constructor(private fb: FormBuilder,private apiRoutingService: ApiRoutingServiceUser,private authService: AuthService ,private router: Router,private cvService: CvService,  ) {
-
-      this.login = this.fb.group({
-
-        email: ['', [Validators.required, Validators.email]],
-        password: ['', Validators.required],
-      });
+  constructor(
+    private fb: FormBuilder,
+    private apiRoutingService: ApiRoutingServiceUser,
+    private authService: AuthService,
+    private router: Router,
+    private cvService: CvService
+  ) {
+    this.login = this.fb.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', Validators.required],
+    });
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   private isTokenExpired(token: string): boolean {
     return this.jwtHelper.isTokenExpired(token);
   }
+
   private decodeToken(token: string): any {
     return this.jwtHelper.decodeToken(token);
   }
-  onSubmit(): void { 
+
+  onSubmit(): void {
     if (this.login.valid) {
       const { email, password } = this.login.value;
       const lowercaseEmail = email.toLowerCase();
-      this.apiRoutingService.requestLoginApi('/authenticate', { email: lowercaseEmail, password }).subscribe(
-        (response: any) => {
+
+      this.apiRoutingService.requestLoginApi('/authenticate', { email: lowercaseEmail, password }).subscribe({
+        next: (response: any) => {
           const token = response.token;
           if (!token) {
             this.authErrorMessage = "Token manquant dans la réponse !";
             return;
           }
-          localStorage.setItem('token', token);
+
+          // Login and notify auth state change
+          this.authService.login(token, password);
+
+          // Optional: notify profile update if needed
+          this.authService.notifyProfileUpdate();
+
           const role = this.authService.getRole();
-          this.authService.setRole(role);
           this.redirectUser(role || '');
-          this.authErrorMessage = null; // Clear error on success
+          this.authErrorMessage = null;
         },
-        (error) => {
+        error: (error) => {
           let errorMessage = "Erreur inconnue lors de l'authentification.";
           if (error.error && error.error.error) {
             errorMessage = error.error.error;
@@ -62,16 +73,13 @@ export class LoginComponent {
           }
           this.authErrorMessage = errorMessage;
         }
-      );
+      });
     } else {
       Object.keys(this.login.controls).forEach((key) => {
         this.login.get(key)?.markAsTouched();
       });
     }
   }
-  
-  
-  
 
   private createEmptyCv(userId: number): void {
     const emptyCv: Cv = {
@@ -137,7 +145,7 @@ export class LoginComponent {
 
     switch (role) {
       case 'CANDIDAT':
-        this.router.navigate(['/sidebar-header-pages']);
+        this.router.navigate(['/cv']);
         break;
       case 'INGENIEUR_AFFAIRE':
         this.router.navigate(['/ing']);
@@ -155,7 +163,4 @@ export class LoginComponent {
   togglePasswordVisibility(): void {
     this.showPassword = !this.showPassword;
   }
-
-
 }
-

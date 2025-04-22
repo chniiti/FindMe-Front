@@ -53,7 +53,28 @@ export class CertifDiplomeComponent {
         
         allFiles.forEach(file => {
           const fileName = this.fileName ? this.fileName : file.name;  // Use the provided file name or the original one
-          this.documentService.uploadDocument(file, fileName).subscribe(
+          this.documentService.uploadDocument(file, fileName,"Diplome").subscribe(
+            response => {
+              console.log('Document uploaded successfully:', response);
+            },
+            error => {
+              console.error('Error during document upload:', error);
+            }
+          );
+        });
+      } else {
+        console.log('Please select at least one file to upload.');
+      }
+    }
+
+    onUploadCertif(): void {
+      // Prepare all files to upload
+      if (this.diplomaFilesSelected.length > 0 || this.certificateFilesSelected.length > 0) {
+        const allFiles = [...this.diplomaFilesSelected, ...this.certificateFilesSelected];
+        
+        allFiles.forEach(file => {
+          const fileName = this.fileName ? this.fileName : file.name;  // Use the provided file name or the original one
+          this.documentService.uploadDocument(file, fileName,"Certifcat").subscribe(
             response => {
               console.log('Document uploaded successfully:', response);
             },

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -31,6 +31,14 @@ export class ApiRoutingServiceUser {
         responseType: 'json'
       }
     );
+}
+getUserByEmail(email: string, token: string): Observable<any> {
+  const headers = new HttpHeaders({
+    'Authorization': `Bearer ${token}`,
+    'Accept': '*/*'
+  });
+  const params = new HttpParams().set('email', email);
+  return this.http.get(`${this.apiUrl}/by-email`, { headers, params });
 }
 requestLoginApi(urlPath: string, body: any, params?: HttpParams): Observable<any> {
   return this.http.post<any>(

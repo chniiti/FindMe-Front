@@ -29,7 +29,7 @@ export class SessionLoginComponent {
     }
 
     if (this.userType === 'candidat' ) {
-        this.router.navigate(['/register-tunisie']);
+        this.router.navigate(['/register-candidat']);
     } else {
       this.nationalityError = true;
     }
