@@ -5,20 +5,23 @@
                 <!-- Partie gauche - Photo de profil -->
                 <div class="profile-section">
                     <div class="profile-picture">
-                        <img [src]="profilePicture" alt="Photo de profil" class="profile-img" *ngIf="profilePicture" />
-                        <div class="empty-profile" *ngIf="!profilePicture"></div>
-                        <button class="add-picture" (click)="triggerFileInput()">
-                            <i class="fa-light fa-plus"></i>
-                        </button>
-                        <button class="camera-button" (click)="triggerFileInput()">
-                            📷
-                        </button>
-                        <input type="file" id="fileInput" style="display: none;" (change)="onFileSelected($event)" />
+                      
+                      <button class="add-picture" (click)="triggerFileInput()">
+                        <img *ngIf="profilePicture" [src]="profilePicture"
+                        alt="Profile"
+                        class="add-picture">
+                    
+                        <i *ngIf="!profilePicture" class="fa-light fa-plus"></i>
+                      </button>
+                      <button class="camera-button" (click)="triggerFileInput()">📷</button>
+                  
+                      <input type="file" id="fileInput" style="display:none" (change)="onFileSelected($event)" />
                     </div>
-                    <div class="profile-links">
-                        <a  (click)="triggerFileInput()">Changer image de profil</a>
-                    </div>
-                </div>
+                  
+                    <!-- Save button shows only if a file is selected -->
+                    <button *ngIf="selectedFile && !isUploading" (click)="uploadProfilePicture()">Save</button>
+                    <span *ngIf="isUploading">Uploading...</span>
+                  </div>
                 
                   
 

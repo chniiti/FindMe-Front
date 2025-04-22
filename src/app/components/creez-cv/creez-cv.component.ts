@@ -1,16 +1,18 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, EventEmitter, Output } from '@angular/core';
+
 @Component({
   selector: 'app-creez-cv',
   templateUrl: './creez-cv.component.html',
-  styleUrl: './creez-cv.component.scss'
+  styleUrls: ['./creez-cv.component.scss'] // fix typo "styleUrl" ➜ "styleUrls"
 })
 export class CreezCvComponent {
-  constructor(private router: Router) {}
+  @Output() activeSectionChange = new EventEmitter<string>();
+
   CreateCvManuellement() {
-    this.router.navigate(['/cv-manuelle']);
+    this.activeSectionChange.emit('cvmanuelle');
   }
-  CreateCvApartiePDF(){
-    this.router.navigate(['/upload-cv']);
+
+  CreateCvApartiePDF() {
+    this.activeSectionChange.emit('uploadcvpdf');
   }
 }
