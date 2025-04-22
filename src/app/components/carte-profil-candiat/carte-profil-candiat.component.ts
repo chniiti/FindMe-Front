@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
 import { DocumentServiceService } from '../../services/document-service.service';
 import { AuthService } from '../../services/auth.service';
 import { response } from 'express';
-
+import { Component, Inject, PLATFORM_ID, OnInit } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 @Component({
   selector: 'app-carte-profil-candiat',
   templateUrl: './carte-profil-candiat.component.html',
@@ -37,19 +37,21 @@ export class CarteProfilCandiatComponent {
   selectedFile: File | null = null;
   isUploading: boolean = false;
 
-  constructor(
+  constructor(@Inject(PLATFORM_ID) private platformId: Object,
     private documentService: DocumentServiceService,
     private authService: AuthService
   ) {}
 
   // Existing functions...
   ngOnInit(): void {
-    // Load profile image from sessionStorage if available
-    const storedImage = sessionStorage.getItem('ImageProfile');
-    if (storedImage) {
-      this.profilePicture = storedImage;
+    if (isPlatformBrowser(this.platformId)) {
+      const storedImage = sessionStorage.getItem('ImageProfile');
+      if (storedImage) {
+        this.profilePicture = storedImage;
+      }
     }
   }
+  
   editBlock(block: string): void {
     if (block === 'contact') {
       this.isEditingContact = !this.isEditingContact;
