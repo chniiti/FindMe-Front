@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CodingComponent } from './coding.component';
+import { CodingameStepComponent } from './codingame-step.component';
 
-describe('CodingComponent', () => {
-  let component: CodingComponent;
-  let fixture: ComponentFixture<CodingComponent>;
+describe('CodingameStepComponent', () => {
+  let component: CodingameStepComponent;
+  let fixture: ComponentFixture<CodingameStepComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CodingComponent]
+      imports: [CodingameStepComponent]
     })
     .compileComponents();
     
-    fixture = TestBed.createComponent(CodingComponent);
+    fixture = TestBed.createComponent(CodingameStepComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

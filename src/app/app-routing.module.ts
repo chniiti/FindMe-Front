@@ -27,7 +27,7 @@ import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
 import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
-import { CodingComponent } from './components/coding/coding.component';
+
 import { CarteProfilCandiatComponent } from './components/carte-profil-candiat/carte-profil-candiat.component';
 import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
 import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
@@ -60,7 +60,7 @@ const routes: Routes = [
   { path: 'profil-page', component: ProfilPageComponent},
   {path: 'certif-diplome', component: CertifDiplomeComponent},
   { path: 'certif+diplome', component: CertifDiplomeComponent},
-  { path: 'coding', component: CodingComponent},
+  
   { path: 'model-cv', component: ModelCvComponent},
   { path: 'carte-profil-candidat', component: CarteProfilCandiatComponent},
   { path: 'cv', component: PopupCvComponent},
