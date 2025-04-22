@@ -33,6 +33,7 @@ import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
 import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
 import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
 import { ListDocumentComponent } from './components/list-document/list-document.component';
+import { InterfaceCertifComponent } from './components/interface-certif/interface-certif.component';
 
 
 
@@ -51,10 +52,10 @@ const routes: Routes = [
   { path: 'pop-up-success-quiz', component: PopupSuccessQuizComponent},
   { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
   { path: 'upload-cv', component: UploadCvPdfComponent},
-  { path: 'infromation-cv', component: InformationCvComponent},
+  // { path: 'infromation-cv', component: InformationCvComponent},
   { path: 'candidat-profil', component: ProfilComponent},
   { path: 'profil-page', component: ProfilPageComponent},
-  {path: 'certif-diplome', component: CertifDiplomeComponent},
+  {path:  'certif-diplome', component: CertifDiplomeComponent},
   { path: 'certif+diplome', component: CertifDiplomeComponent},
   { path: 'coding', component: CodingComponent},
   { path: 'model-cv', component: ModelCvComponent},

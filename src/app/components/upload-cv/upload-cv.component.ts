@@ -1,13 +1,13 @@
 // upload-cv.component.ts
 import { Component, ElementRef, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Cv } from '../../_model/Cv';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { CvService } from '../../services/cv.service';
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { apiRoutingServiceFlusk } from '../../services/api-routing-flusk.services';
 import { AuthService } from '../../services/auth.service';
+import { Cv } from '../../_model/Cv';
 
 @Component({
   selector: 'app-upload-cv',

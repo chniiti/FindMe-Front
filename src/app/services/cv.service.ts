@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Cv } from '../_model/Cv';
 import { AuthService } from './auth.service';
+import { Cv } from '../_model/Cv';
+
 
 @Injectable({ 
   providedIn: 'root'
@@ -41,8 +42,10 @@ export class CvService {
 
 
 
+  // Ajout partiel (on peut ajouter seuelment un attribut, pas essentillement tous le cv)
   saveCv(userId: number,cvData: Cv): Observable<Cv> {
     return this.http.post<Cv>(`${this.apiUrl}/save`, cvData);
   }
+
   
 }
