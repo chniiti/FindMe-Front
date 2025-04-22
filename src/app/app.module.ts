@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { AppRoutingModule } from './app-routing.module';
@@ -33,6 +32,8 @@ import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
 import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
+import { CodingGameComponent } from './components/coding-game/coding-game.component';
+import { CodingComponent } from './components/coding/coding.component';
 import { ListDocumentComponent } from './components/list-document/list-document.component';
 import { CarteProfilCandiatComponent } from './components/carte-profil-candiat/carte-profil-candiat.component';
 import { VisualisationCvComponent } from './components/visualisation-cv/visualisation-cv.component';
@@ -43,8 +44,9 @@ import { MissionsPageComponent } from './pages/missions-page/missions-page.compo
 import { SearchFilterMissionComponent } from './components/search-filter-mission/search-filter-mission.component';
 import { MissionCarteComponent } from './components/mission-carte/mission-carte.component';
 import { MissionDescriptionComponent } from './components/mission-description/mission-description.component';
-import { CodingameStepComponent } from './components/codingame-step/codingame-step.component';
 import { TypeSejourComponent } from './components/type_sejour/type_sejour.component';
+import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
+
 
 
 @NgModule({
@@ -75,6 +77,8 @@ import { TypeSejourComponent } from './components/type_sejour/type_sejour.compon
     CometenceProfessionnelPopupComponent,
     CertifDiplomeComponent,
     ModelCvComponent,
+    CodingGameComponent,
+    CodingComponent,
     ListDocumentComponent,
     CarteProfilCandiatComponent,
     VisualisationCvComponent,
@@ -82,13 +86,7 @@ import { TypeSejourComponent } from './components/type_sejour/type_sejour.compon
     PopupCvComponent,
     MissionDetailsComponent,
     MissionsPageComponent,
-    SearchFilterMissionComponent,
-    MissionCarteComponent,
-    MissionDescriptionComponent,
-    TypeSejourComponent ,
-    CodingameStepComponent,
-     
-
+    SearchFilterMissionComponent,MissionCarteComponent,MissionDescriptionComponent,TypeSejourComponent,CandidatEspaceComponent
   ],
   imports: [
     BrowserModule,
@@ -99,7 +97,6 @@ import { TypeSejourComponent } from './components/type_sejour/type_sejour.compon
     RouterModule,
     CommonModule
   ],
-
   exports: [
     InformationCvComponent
   ],
@@ -111,3 +108,4 @@ import { TypeSejourComponent } from './components/type_sejour/type_sejour.compon
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
