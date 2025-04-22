@@ -140,9 +140,9 @@ export class CarteProfilCandiatComponent {
           }})
       },
       error: (error) => {
-        console.error('Error during document upload:', error);
-        this.isUploading = false;
-        alert('Erreur lors de la sauvegarde de l\'image de profil.');
+        // console.error('Error during document upload:', error);
+        // this.isUploading = false;
+        // alert('Erreur lors de la sauvegarde de l\'image de profil.');
       }
     });}
     
@@ -161,7 +161,7 @@ export class CarteProfilCandiatComponent {
       error: (error) => {
         console.error('Error during document upload:', error);
         this.isUploading = false;
-        alert('Erreur lors de la sauvegarde de l\'image de profil.');
+        // alert('Erreur lors de la sauvegarde de l\'image de profil.');
       }
     });
   }
