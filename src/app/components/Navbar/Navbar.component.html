@@ -18,7 +18,7 @@
     <div #dropdownToggle class="flex items-center cursor-pointer" (click)="toggleDropdown()" 
          [attr.aria-expanded]="showDropdown" aria-haspopup="true" role="button" tabindex="0">
       <span class="text-sm text-gray-700 mr-2">{{this.profile?.firstName}} {{this.profile?.lastName}}</span>
-      <img src="{{this.ImageProfile}}" alt="Profile" class="rounded-full h-10 w-10 border border-purple-200">
+      <img *ngIf="this.ImageProfile" src="{{this.ImageProfile}}" alt="Profile" class="rounded-full h-10 w-10 border border-purple-200">
     </div>
   
     <div #dropdownMenu *ngIf="showDropdown" class="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded shadow-lg" id="DopdownProfile">

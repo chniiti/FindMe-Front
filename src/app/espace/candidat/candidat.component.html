@@ -1,11 +1,11 @@
 <div class="flex min-h-screen bg-[#f5f7fc]">
   <!-- Sidebar -->
-  <aside class="w-64 fixed top-5 left-0 h-full ">
+  <aside class="fixed top-5 left-2 h-full " style="width: 19%;margin-left: 5%;">
     <div class="ml-6 mt-16">
       <!-- Profile and Navigation Card -->
       <div class="rounded-lg bg-white shadow-md mb-4">
-        <div class="p-4 text-center">
-          <img src="{{this.ImageProfile}}"
+        <div class="p-2 text-center">
+          <img *ngIf="this.ImageProfile" src="{{this.ImageProfile}}"
                alt="Profile"
                class="rounded-full h-24 w-24 mx-auto mb-4 border border-purple-200">
           <h2 class="text-lg font-semibold text-gray-800 mb-2">{{this.profile?.firstName}} {{this.profile?.lastName}}</h2>
@@ -40,7 +40,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M7 7h10M7 11h10M7 15h6M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
                 </svg>
-                CV Manuelle
+                Remplir CV Manuelle
               </a>
             </li>
 
@@ -52,7 +52,7 @@
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5 5 5M12 15V5" />
                 </svg>
-                Upload CV PDF
+                Remplir CV a partir du PDF
               </a>
             </li>
 

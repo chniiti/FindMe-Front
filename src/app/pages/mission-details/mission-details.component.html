@@ -36,16 +36,16 @@
     </div>
     
     <!-- Main Content -->
-    <div class="main-content" *ngIf="jobs">
+    <div class="main-content" >
       <div class="card card-blue">
         <div class="flex-between">
           <div>
-            <p class="text-sm">{{ jobs[0].title }}</p>
-            <p class="text-sm">{{ jobs[0].company }}</p>
+            <p class="text-sm">{{ jobs[0]?.title }}</p>
+            <p class="text-sm">{{ jobs[0]?.company }}</p>
             
           </div>
           <div>
-          <p class="text-sm" style="display: flex;justify-content: end; margin-bottom: 2px;">{{ jobs[0].ref }}</p>
+          <p class="text-sm" style="display: flex;justify-content: end; margin-bottom: 2px;">{{ jobs[0]?.ref }}</p>
           <button class="btn btn-primary" (click)="showPostulerCard = true">
             Postuler Mission
           </button>
@@ -72,22 +72,22 @@
     
         <div class="content-section">
           <h3 class="text-md text-gray-700 text-semibold mb-2">Description de la mission</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].description }}</p>
+          <p class="text-sm text-gray-600">{{ jobs[0]?.description }}</p>
         </div>
     
         <div class="content-section">
           <h3 class="text-md text-gray-700 text-semibold mb-2">Avantages De La Mission</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].avantages }}</p>
+          <p class="text-sm text-gray-600">{{ jobs[0]?.avantages }}</p>
         </div>
     
         <div class="content-section">
           <h3 class="text-md text-gray-700 text-semibold mb-2">Futures Tâches</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].competences }}</p>
+          <p class="text-sm text-gray-600">{{ jobs[0]?.competences }}</p>
         </div>
     
         <div class="content-section">
           <h3 class="text-md text-gray-700 text-semibold mb-2">Exigences</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].exigences }}</p>
+          <p class="text-sm text-gray-600">{{ jobs[0]?.exigences }}</p>
         </div>
     
         <!-- <div class="content-section">

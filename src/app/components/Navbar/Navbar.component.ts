@@ -39,7 +39,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (!isPlatformBrowser(this.platformId)) return;
-
+  
     // Subscribe to auth state changes (login/logout)
     this.subscription = this.authService.authStateChange.subscribe(isAuthenticated => {
       if (isAuthenticated) {
@@ -52,35 +52,48 @@ export class NavbarComponent implements OnInit, OnDestroy {
         this.clearProfile();
       }
     });
-
+  
     // Initial load if token exists
     const token = this.authService.getToken();
     if (token) {
       this.handleToken(token);
     }
   }
-
-  ngOnDestroy(): void {
-    this.subscription?.unsubscribe();
-  }
-
+  
   private handleToken(token: string): void {
     try {
       const decoded: any = jwtDecode(token);
       this.roleFromToken = decoded?.role ?? null;
       this.email = decoded?.email ?? null;
       this.userId = decoded?.userId ?? null;
-
+  
       if (!this.email || !this.userId) {
         console.error('❌ Email ou userId non trouvé dans le token !');
         return;
       }
-
-      this.loadProfileData(token);
+  
+      // Try to get profile and image from sessionStorage
+      const storedProfile = sessionStorage.getItem('profile');
+      const storedImageProfile = sessionStorage.getItem('ImageProfile');
+  
+      if (storedProfile && storedImageProfile) {
+        // Use cached data from sessionStorage
+        this.profile = JSON.parse(storedProfile);
+        this.ImageProfile = storedImageProfile;
+        console.log('✅ Loaded profile and image from sessionStorage');
+      } else {
+        // Otherwise, load profile data from API
+        this.loadProfileData(token);
+      }
     } catch (error) {
       console.error('❌ Erreur lors du décodage du token :', error);
       this.roleFromToken = null;
     }
+  }
+  
+
+  ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
   }
 
   private loadProfileData(token: string): void {
@@ -89,23 +102,32 @@ export class NavbarComponent implements OnInit, OnDestroy {
         if (response && response.length > 0) {
           this.ImageProfile = response[0].presignedUrl;
           console.log('Document uploaded successfully:', this.ImageProfile);
+  
+          // Store ImageProfile URL in sessionStorage
+          if (this.ImageProfile) {
+            sessionStorage.setItem('ImageProfile', this.ImageProfile);
+          } else {
+            sessionStorage.removeItem('ImageProfile');
+          }
         }
       },
       error: (error) => {
         console.error('Erreur lors de la récupération de l\'image de profil :', error);
       }
     });
-
+  
     this.apiRoutingServiceUser.getUserByEmail(this.email!, token).subscribe({
       next: (response) => {
         this.profile = response;
         console.log('✅ Infos personnelles récupérées avec succès :', response);
+        sessionStorage.setItem('profile', JSON.stringify(this.profile));
       },
       error: (error) => {
         console.error('❌ Erreur lors de la récupération des infos personnelles', error);
       }
     });
   }
+  
 
   private clearProfile(): void {
     this.ImageProfile = null;

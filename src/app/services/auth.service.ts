@@ -83,6 +83,9 @@ export class AuthService {
   // Logout method: clear token and notify logout
   logout(): void {
     if (typeof window !== 'undefined') {
+      sessionStorage.removeItem('firstName');
+      sessionStorage.removeItem('lastName');
+      sessionStorage.removeItem('imageProfile');
       localStorage.removeItem('token');
       this.setRole(null);
       this.authStateSubject.next(false); // Notify logout

@@ -29,31 +29,45 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
   ) {
     if (isPlatformBrowser(this.platformId)) {
       this.getUrlEndString();
-  
+
       // Subscribe to auth state changes
       this.subscription = this.authService.authStateChange.subscribe(isAuthenticated => {
         if (isAuthenticated) {
-          this.loadProfileData();
+          this.loadProfileDataWithCache();
         } else {
           this.clearProfile();
         }
       });
-  
+
       // Initial load if authenticated
       if (this.authService.isAuthenticated()) {
-        this.loadProfileData();
+        this.loadProfileDataWithCache();
       }
     }
   }
 
   ngOnInit() {
     if (!isPlatformBrowser(this.platformId)) return;
-
     this.getUrlEndString();
   }
 
   ngOnDestroy(): void {
     this.subscription?.unsubscribe();
+  }
+
+  private loadProfileDataWithCache(): void {
+    // Try to load from sessionStorage first
+    const storedProfile = sessionStorage.getItem('profile');
+    const storedImageProfile = sessionStorage.getItem('ImageProfile');
+
+    if (storedProfile && storedImageProfile) {
+      this.profile = JSON.parse(storedProfile);
+      this.ImageProfile = storedImageProfile;
+      console.log('✅ Loaded profile and image from sessionStorage');
+    } else {
+      // If not in sessionStorage, load from API
+      this.loadProfileData();
+    }
   }
 
   private loadProfileData(): void {
@@ -72,15 +86,22 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
       return;
     }
 
-    this.loadProfileImage();
+    this.loadProfileImage(token);
     this.loadUserProfile(token);
   }
 
-  private loadProfileImage(): void {
+  private loadProfileImage(token: string): void {
     this.documentService.getDocumentsByUserAndFolder(this.userId!, "ProfileImage").subscribe(
       response => {
         if (response && response.length > 0) {
           this.ImageProfile = response[0].presignedUrl;
+          // Store in sessionStorage
+          if (this.ImageProfile) {
+            sessionStorage.setItem('ImageProfile', this.ImageProfile);
+          } else {
+            sessionStorage.removeItem('ImageProfile');
+          }
+          
         }
       },
       error => {
@@ -94,6 +115,8 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
       (response: any) => {  
         this.profile = response;
         console.log('✅ Profil utilisateur chargé:', response);
+        // Store in sessionStorage
+        sessionStorage.setItem('profile', JSON.stringify(this.profile));
       },
       (error: any) => {
         console.error('❌ Erreur lors du chargement du profil:', error);
@@ -106,6 +129,8 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
     this.profile = null;
     this.userId = null;
     this.email = null;
+    sessionStorage.removeItem('profile');
+    sessionStorage.removeItem('ImageProfile');
   }
 
   logout() {

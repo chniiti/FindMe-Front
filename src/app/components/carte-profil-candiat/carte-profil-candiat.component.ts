@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { DocumentServiceService } from '../../services/document-service.service';
+import { AuthService } from '../../services/auth.service';
+import { response } from 'express';
 
 @Component({
   selector: 'app-carte-profil-candiat',
@@ -7,29 +10,46 @@ import { Component } from '@angular/core';
 })
 export class CarteProfilCandiatComponent {
 
-  profilePicture: string=''
+  profilePicture: string = '';
 
-    // Existing properties...
-    profileTitre: string = 'Titre';
-    profileName: string = 'Nom et prénom';
-    profileEmail: string = 'aaaa@aaaa.aaa';
-    profilePhone: string = '+216 00000000';
-    profileLinkedIn: string = 'Entrer lien de LinkedIn';
-    profileLocation: string = 'Addresse';
-    profileBirthDate: string = '...';
-    profileDescription: string = 'Résumé professionnel'; 
-  
-    // Editing states
-    isEditingContact: boolean = false;
-    isEditingLocation: boolean = false;
-    isEditingPersonal: boolean = false;
-    isSavedContact: boolean = false;
-    isSavedLocation: boolean = false;
-    isSavedPersonal: boolean = false;
-    isEditingTitle: boolean = false;
-    isSavedTitre: boolean = false;
-    showAcademicPopup: boolean = false; // New property for the popup
-      // Existing functions...
+  // Existing properties...
+  profileTitre: string = 'Titre';
+  profileName: string = 'Nom et prénom';
+  profileEmail: string = 'aaaa@aaaa.aaa';
+  profilePhone: string = '+216 00000000';
+  profileLinkedIn: string = 'Entrer lien de LinkedIn';
+  profileLocation: string = 'Addresse';
+  profileBirthDate: string = '...';
+  profileDescription: string = 'Résumé professionnel';
+
+  // Editing states
+  isEditingContact: boolean = false;
+  isEditingLocation: boolean = false;
+  isEditingPersonal: boolean = false;
+  isSavedContact: boolean = false;
+  isSavedLocation: boolean = false;
+  isSavedPersonal: boolean = false;
+  isEditingTitle: boolean = false;
+  isSavedTitre: boolean = false;
+  showAcademicPopup: boolean = false; // New property for the popup
+
+  // New properties for file upload
+  selectedFile: File | null = null;
+  isUploading: boolean = false;
+
+  constructor(
+    private documentService: DocumentServiceService,
+    private authService: AuthService
+  ) {}
+
+  // Existing functions...
+  ngOnInit(): void {
+    // Load profile image from sessionStorage if available
+    const storedImage = sessionStorage.getItem('ImageProfile');
+    if (storedImage) {
+      this.profilePicture = storedImage;
+    }
+  }
   editBlock(block: string): void {
     if (block === 'contact') {
       this.isEditingContact = !this.isEditingContact;
@@ -58,7 +78,6 @@ export class CarteProfilCandiatComponent {
     }
   }
 
-  // Fonction pour sauvegarder les modifications de chaque bloc
   saveBlock(block: string): void {
     if (block === 'Titre') {
       this.isSavedTitre = true;
@@ -75,10 +94,18 @@ export class CarteProfilCandiatComponent {
     }
   }
 
-  // Fonction pour gérer l'upload de l'image
+  // File input trigger
+  triggerFileInput(): void {
+    const fileInput = document.getElementById('fileInput') as HTMLInputElement;
+    fileInput?.click();
+  }
+
+  // Handle file selection and preview
   onFileSelected(event: any): void {
     const file = event.target.files[0];
     if (file && (file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg')) {
+      this.selectedFile = file;
+
       const reader = new FileReader();
       reader.onload = (e: any) => {
         this.profilePicture = e.target.result;
@@ -86,11 +113,56 @@ export class CarteProfilCandiatComponent {
       reader.readAsDataURL(file);
     } else {
       alert('Seules les images JPG, JPEG ou PNG sont autorisées.');
+      this.selectedFile = null;
     }
   }
 
-  triggerFileInput(): void {
-    const fileInput = document.getElementById('fileInput') as HTMLInputElement;
-    fileInput?.click();
+  // Upload the selected file to backend
+  uploadProfilePicture(): void {
+    if (!this.selectedFile) {
+      alert('Veuillez sélectionner un fichier avant de sauvegarder.');
+      return;
+    }
+
+    this.isUploading = true;
+
+    // Generate a unique file name, e.g., using userId + timestamp
+    const userId: number | null = this.authService.getUserId();
+    this.documentService
+    const fileName = `profile_${userId}_${Date.now()}`;
+    if (userId !== null) {   
+    this.documentService.getDocumentsByUserAndFolder(userId, "ProfileImage").subscribe({
+      next: (response) => {
+        console.log('Document:', response);
+        this.documentService.deleteDocument(response[0].document).subscribe({
+          next: (response) => {
+            console.log(response)
+          }})
+      },
+      error: (error) => {
+        console.error('Error during document upload:', error);
+        this.isUploading = false;
+        alert('Erreur lors de la sauvegarde de l\'image de profil.');
+      }
+    });}
+    
+
+    this.documentService.uploadDocument(this.selectedFile, fileName, "ProfileImage").subscribe({
+      next: (response) => {
+        console.log('Document uploaded successfully:', response.presignedUrl);
+        sessionStorage.setItem("ImageProfile",response.presignedUrl)
+
+        this.selectedFile = null;
+        this.isUploading = false;
+        // window.location.reload();
+        this.authService.notifyProfileUpdate();
+
+      },
+      error: (error) => {
+        console.error('Error during document upload:', error);
+        this.isUploading = false;
+        alert('Erreur lors de la sauvegarde de l\'image de profil.');
+      }
+    });
   }
 }
