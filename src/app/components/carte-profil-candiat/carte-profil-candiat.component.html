@@ -5,25 +5,20 @@
                 <!-- Partie gauche - Photo de profil -->
                 <div class="profile-section">
                     <div class="profile-picture">
-                      
-                      <button class="add-picture" (click)="triggerFileInput()">
-                        <img *ngIf="profilePicture" [src]="profilePicture"
-                        alt="Profile"
-                        class="add-picture">
-                    
-                        <i *ngIf="!profilePicture" class="fa-light fa-plus"></i>
-                      </button>
-                      <button class="camera-button" (click)="triggerFileInput()">📷</button>
-                  
-                      <input type="file" id="fileInput" style="display:none" (change)="onFileSelected($event)" />
+                        <img [src]="profilePicture" alt="Photo de profil" class="profile-img" *ngIf="profilePicture" />
+                        <div class="empty-profile" *ngIf="!profilePicture"></div>
+                        <button class="add-picture" (click)="triggerFileInput()">
+                            <i class="fa-light fa-plus"></i>
+                        </button>
+                        <button class="camera-button" (click)="triggerFileInput()">
+                            📷
+                        </button>
+                        <input type="file" id="fileInput" style="display: none;" (change)="onFileSelected($event)" />
                     </div>
-                  
-                    <!-- Save button shows only if a file is selected -->
-                    <button *ngIf="selectedFile && !isUploading" (click)="uploadProfilePicture()">Save</button>
-                    <span *ngIf="isUploading">Uploading...</span>
-                  </div>
-                
-                  
+                    <div class="profile-links">
+                        <a (click)="triggerFileInput()">Changer image de profil</a>
+                    </div>
+                </div>
 
                 <!-- Partie droite - Contenu -->
                 <div class="content-section">
@@ -39,7 +34,7 @@
                             <div class="form-group">
                                 <input [(ngModel)]="profileName" class="form-control" placeholder="Nom et prénom" />
                                 <input [(ngModel)]="profileBirthDate" class="form-control" placeholder="Date de naissance" />
-                                <textarea [(ngModel)]="profileDescription" class="form-control" placeholder="Résumé professionnel"></textarea>
+                                <input [(ngModel)]="profileGender" class="form-control" placeholder="Sexe" />
                             </div>
                             <button (click)="saveBlock('personal')" class="save-button">
                                 Enregistrer
@@ -48,12 +43,10 @@
                         <div *ngIf="!isEditingPersonal" class="info-group">
                             <p><strong>Nom:</strong> {{ profileName }}</p>
                             <p><strong>Date de naissance:</strong> {{ profileBirthDate }}</p>
-                            <div class="description-text">
-                                <p><strong>Description: </strong>{{ profileDescription }}</p>
-                            </div>                        
+                            <p><strong>Sexe:</strong> {{ profileGender }}</p>
                         </div>
 
-                        <!-- Coordonnées -->                        
+                        <!-- Coordonnées -->
                         <div class="section-header">
                             <h3>Coordonnées</h3>
                             <button (click)="editBlock('contact')" class="edit-button">
@@ -76,7 +69,7 @@
                             <p><i class="fas fa-link"></i> <a [href]="profileLinkedIn" target="_blank" class="text-blue-500 hover:underline">LinkedIn</a></p>
                         </div>
 
-                        <!-- Localisation -->                        
+                        <!-- Localisation -->
                         <div class="section-header">
                             <h3>Localisation</h3>
                             <button (click)="editBlock('location')" class="edit-button">
