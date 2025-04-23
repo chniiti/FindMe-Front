@@ -6,6 +6,8 @@ import { Experience } from "./Experience";
 export interface Cv {
   id_cv?: number;
   userId: number;
+  titreDeProfil?: string;
+
   competences: Competence[];
   educations: Education[];
   experiences: Experience[];

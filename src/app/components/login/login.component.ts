@@ -3,9 +3,9 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { JwtHelperService } from '@auth0/angular-jwt';
 import { CvService } from '../../services/cv.service';
-import { Cv } from '../../_model/Cv';
 import { AuthService } from '../../services/auth.service';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
+import { Cv } from '../../_model/Cv';
 
 @Component({
   selector: 'app-login',

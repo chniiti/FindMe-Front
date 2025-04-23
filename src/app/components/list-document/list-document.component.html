@@ -1,16 +1,16 @@
 <div class="card-container" *ngIf="documents.length > 0">
   <div class="card">
     <div class="card-header">
-      <h1 class="title">Diplômes & Certificats</h1>
+      <h1 class="title">Diplômes</h1>
     </div>
     <hr />
     <div class="card-body">
       <!-- Loop over documents to display them in one card -->
-      <div class="section-item" *ngFor="let doc of documents">
-        <span class="section-title">{{ doc.document.fileName }}</span>
+      <div class="section-item" *ngFor="let doc of this.documents">
+        <span class="section-title">{{ doc.fileName }}</span>
         <div class="section-actions">
 <button class="edit-button" 
-        (click)="confirmDelete(doc.document.idDocument, doc.document.fileName)"
+        (click)="confirmDelete(doc.document, doc.fileName)"
         [disabled]="isDeleting">
     <i class="fas" [class.fa-trash]="!isDeleting" [class.fa-spinner]="isDeleting" [class.fa-spin]="isDeleting"></i>
 </button>
@@ -43,4 +43,5 @@
 <!-- Show message if no documents -->
 <div *ngIf="documents.length === 0" class="no-documents">
   <p>Aucun document trouvé.</p>
+  
 </div>

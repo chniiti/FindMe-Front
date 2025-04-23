@@ -8,6 +8,7 @@ export interface Cv {
   userId: number;
   createdBy?: string;
   createdAt?: Date;
+  titreDeProfil?: string;
 
   competences: Competence[];
   educations: Education[];

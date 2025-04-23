@@ -1,52 +1,89 @@
 <div class="upload-documents-container">
-  <!-- Upload Diploma Section -->
+
+  <!-- Diplômes -->
   <div class="upload-section">
-    <h2>Importer Vos Diplômes & Certificats</h2>
+    <h2>Importer vos <strong>Diplômes</strong></h2>
+
     <div class="upload-box">
       <div class="upload-content">
-        <i class="fas fa-file-pdf"></i>
+        <i class="fas fa-file-pdf fa-2x text-purple"></i>
+
         <div class="file-select-area">
-          <ng-container *ngIf="!diplomaFilesSelected || diplomaFilesSelected.length === 0">
-            <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
-            <p>Glisser-déposer des documents ou <a class="browse-link" (click)="diplomaInput.click()">Parcourir</a></p>
+          <!-- Aucune sélection -->
+          <ng-container *ngIf="diplomaFilesSelected.length === 0">
+            <i class="fas fa-plus fa-3x cursor-pointer" (click)="diplomaInput.click()"></i>
+            <p>
+              Glissez-déposez un fichier ou 
+              <a class="browse-link" (click)="diplomaInput.click()">Parcourir</a>
+            </p>
           </ng-container>
-          <div *ngIf="diplomaFilesSelected && diplomaFilesSelected.length > 0">
-            <div *ngFor="let file of diplomaFilesSelected; let i = index">
-              <p>Fichier {{i + 1}}: {{ file.name }}</p>
+
+          <!-- Fichiers sélectionnés -->
+          <div *ngIf="diplomaFilesSelected.length > 0">
+            <div class="file-preview" *ngFor="let file of diplomaFilesSelected; let i = index">
+              <p>📄 {{i + 1}}. {{ file.name }}</p>
             </div>
-            <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
+            <button class="add-more-btn" (click)="diplomaInput.click()">+ Ajouter d'autres</button>
           </div>
-          <input type="file" id="diplomaFile" accept=".pdf" multiple style="display: none" (change)="onFileSelected($event, 'diploma')" #diplomaInput>
+
+          <!-- Input caché -->
+          <input 
+            type="file" 
+            accept=".pdf" 
+            multiple 
+            style="display: none" 
+            (change)="onFileSelected($event, 'diploma')" 
+            #diplomaInput>
         </div>
-        <p>Formats acceptés : PDF.</p>
+
+        <p class="format-info">Formats acceptés : PDF uniquement</p>
       </div>
-      <button class="upload-button" (click)="onUpload()">ENREGISTRER VOS DOCUMENTS</button>
+
+      <button class="upload-button" (click)="onUpload()">📤 Enregistrer les diplômes</button>
     </div>
   </div>
 
-  <!-- Upload Certification Section -->
-  <!-- <div class="upload-section">
-    <h2>Importer Certificat</h2>
+  <!-- Certificats -->
+  <div class="upload-section">
+    <h2>Importer vos <strong>Certificats</strong></h2>
+
     <div class="upload-box">
       <div class="upload-content">
-        <i class="fas fa-file-pdf"></i>
+        <i class="fas fa-file-pdf fa-2x text-purple"></i>
+
         <div class="file-select-area">
-          <ng-container *ngIf="!certificateFilesSelected || certificateFilesSelected.length === 0">
-            <i class="fas fa-plus fa-3x" (click)="certificateInput.click()"></i>
-            <p>Glisser-déposer des documents ou <a class="browse-link" (click)="certificateInput.click()">Parcourir</a></p>
+          <!-- Aucune sélection -->
+          <ng-container *ngIf="certificateFilesSelected.length === 0">
+            <i class="fas fa-plus fa-3x cursor-pointer" (click)="certificateInput.click()"></i>
+            <p>
+              Glissez-déposez un fichier ou 
+              <a class="browse-link" (click)="certificateInput.click()">Parcourir</a>
+            </p>
           </ng-container>
-          <div *ngIf="certificateFilesSelected && certificateFilesSelected.length > 0">
-            <div *ngFor="let file of certificateFilesSelected; let i = index">
-              <p>Fichier {{i + 1}}: {{ file.name }}</p>
+
+          <!-- Fichiers sélectionnés -->
+          <div *ngIf="certificateFilesSelected.length > 0">
+            <div class="file-preview" *ngFor="let file of certificateFilesSelected; let i = index">
+              <p>📄 {{i + 1}}. {{ file.name }}</p>
             </div>
-            <i class="fas fa-plus fa-3x" (click)="certificateInput.click()"></i>
+            <button class="add-more-btn" (click)="certificateInput.click()">+ Ajouter d'autres</button>
           </div>
-          <input type="file" id="certificateFile" accept=".pdf" multiple style="display: none" (change)="onFileSelected($event, 'certificate')" #certificateInput>
+
+          <!-- Input caché -->
+          <input 
+            type="file" 
+            accept=".pdf" 
+            multiple 
+            style="display: none" 
+            (change)="onFileSelected($event, 'certificate')" 
+            #certificateInput>
         </div>
-        <p>Formats acceptés : PDF.</p>
+
+        <p class="format-info">Formats acceptés : PDF uniquement</p>
       </div>
-      <button class="upload-button" (click)="onUpload()">ENREGISTRER VOS DOCUMENTS</button>
+
+      <button class="upload-button" (click)="onUploadCertif()">📤 Enregistrer les certificats</button>
     </div>
-  </div> -->
+  </div>
 
 </div>
