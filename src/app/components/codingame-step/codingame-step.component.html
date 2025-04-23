@@ -3,8 +3,8 @@
     <div class="card-box">
       <!-- Step 1 -->
       <div *ngIf="currentStep === 1" class="step-box">
-        <h2 class="step-title">Test de niveau CodingGame</h2>
-        <div class="step-subtitle">1. Quelle est l'expérience requise ?</div>
+        <h2 class="step-title">Étape 1 – Définissez votre niveau d'expérience</h2>
+        <div class="step-subtitle">1. Sélectionnez la tranche qui correspond le mieux à votre parcours professionnel :</div>
         <button class="option-btn" (click)="selectLevel(1)">Junior : 0–2 ans d'expériences</button>
         <button class="option-btn" (click)="selectLevel(2)">Senior : 3–5 ans d'expériences</button>
         <button class="option-btn" (click)="selectLevel(3)">Expert : 5 ans+ d'expériences</button>
@@ -13,8 +13,8 @@
   
       <!-- Step 2 -->
       <div *ngIf="currentStep === 2" class="step-box">
-        <h2 class="step-title">Créer un nouveau test</h2>
-        <div class="step-subtitle">2. Quelle rôle vous voulez tester ?</div>
+        <h2 class="step-title">Étape 2 – Choisissez votre domaine technique </h2>
+        <div class="step-subtitle">2. Sur quel domaine souhaitez-vous être évalué ? :</div>
         <div class="grid-options">
           <button class="option-btn" *ngFor="let d of domains" (click)="selectDomain(d.id)">{{ d.name }}</button>
         </div>
@@ -23,8 +23,8 @@
   
       <!-- Step 3 -->
       <div *ngIf="currentStep === 3" class="step-box">
-        <h2 class="step-title">Créer un nouveau test</h2>
-        <div class="step-subtitle">3. Quelles compétences voulez-vous tester ?</div>
+        <h2 class="step-title">Étape 3 – Spécifiez la technologie/Framework principale </h2>
+        <div class="step-subtitle">3. Quel framework ou langage souhaitez-vous évaluer dans ce domaine ?</div>
         <div class="grid-options">
           <button class="option-btn" *ngFor="let f of frameworks" (click)="selectFramework(f.id)">{{ f.name }}</button>
         </div>
@@ -36,7 +36,8 @@
   
       <!-- Step 4: QCM Test -->
       <div *ngIf="currentStep === 4" class="step-box">
-        <h2 class="step-title">Commencer le test</h2>
+        <h2 class="step-title">Étape 4 – Test technique en conditions réelles </h2>
+        <h3>Répondez aux questions à choix multiples dans un temps limité. Bonne chance !</h3>
         <div class="timer">🕒 {{ elapsedTime }}s</div>
         <div class="question-box">
           <div class="question-header">Question {{ currentQuestionIndex + 1 }} / {{ questions.length }}</div>
@@ -47,13 +48,14 @@
             <label><input type="radio" value="C" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionC }}</label>
             <label><input type="radio" value="D" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionD }}</label> 
           </div>
-          <button class="next-question-btn" (click)="submitCurrentAnswer()">Question suivante →</button>npm
+          <button class="next-question-btn" (click)="submitCurrentAnswer()">Question suivante →</button>
         </div>
       </div>
   
       <!-- Step 5: Result -->
       <div *ngIf="currentStep === 5" class="step-box">
-        <h2 class="step-title">Résultat CodingGame</h2>
+        <h2 class="step-title">Étape 5 – Résultats de l’évaluation </h2>
+        <h3>Voici votre performance globale, ainsi que vos scores par technologie :</h3>
         <div class="result-summary">Durée : {{ elapsedTime }} secondes</div>
         <table class="result-table">
           <thead>

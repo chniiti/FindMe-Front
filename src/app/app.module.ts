@@ -50,7 +50,8 @@ import { InterfaceCertifComponent } from './components/interface-certif/interfac
 
 
 
-@NgModule({
+
+@NgModule({  
   declarations: [
     AppComponent,
     NavbarComponent,
