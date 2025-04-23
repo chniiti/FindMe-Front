@@ -135,6 +135,15 @@ async getUserFullName(): Promise<string> {
 }
 
 
+  getEmailFromToken(): string {
+    const token = this.getToken();
+    if (token) {
+      const decodedToken = this.jwtHelper.decodeToken(token);
+      return decodedToken?.email || '';
+    }
+    return '';
+  }
+  
 
   // Logout method: clear token and notify logout
   logout(): void {
