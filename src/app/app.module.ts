@@ -46,6 +46,8 @@ import { MissionDescriptionComponent } from './components/mission-description/mi
 import { CodingameStepComponent } from './components/codingame-step/codingame-step.component';
 import { TypeSejourComponent } from './components/type_sejour/type_sejour.component';
 import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
+import { InterfaceCertifComponent } from './components/interface-certif/interface-certif.component';
+
 
 
 @NgModule({  
@@ -88,7 +90,8 @@ import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
     MissionDescriptionComponent,
     TypeSejourComponent , 
     CodingameStepComponent,
-    CandidatEspaceComponent
+    CandidatEspaceComponent,
+    InterfaceCertifComponent
      
 
   ],

@@ -87,8 +87,8 @@
             </div>
             <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('required') && (registerFormTunisie.get('phoneNumber')?.dirty || registerFormTunisie.get('phoneNumber')?.touched)"
               class="text-red-500 text-sm mt-1">Numéro de téléphone est obligatoire.</div>
-            <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('pattern') && registerFormTunisie.get('phoneNumber')?.touched && registerFormTunisie.get('phoneNumber')?.value.length < 8"
-              class="text-red-500 text-sm mt-1">Veuillez entrer un numéro de téléphone valide (8 chiffres).</div>
+            <div *ngIf="registerFormTunisie.get('phoneNumber')?.hasError('pattern') && registerFormTunisie.get('phoneNumber')?.touched && (registerFormTunisie.get('phoneNumber')?.value.length < 9)"
+              class="text-red-500 text-sm mt-1">Veuillez entrer un numéro de téléphone valide.</div>
             <div *ngIf="invalidCharEntered" class="text-red-500 text-sm mt-1">Seuls les chiffres sont autorisés.</div>
           </div>
           <!--Type de séjour-->

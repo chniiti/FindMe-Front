@@ -1,12 +1,12 @@
 import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
-import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
-import { Cv } from '../../_model/Cv';
+import { FormBuilder, FormGroup, FormArray, Validators, FormControl } from '@angular/forms';
 import { CvService } from '../../services/cv.service';
 import { isPlatformBrowser } from '@angular/common';
 import { jsPDF } from 'jspdf';
 import { PdfService } from '../../services/pdf.service';
 import { AuthService } from '../../services/auth.service';
-
+import { Cv } from '../../_model/Cv';
+import { ChangeDetectorRef } from '@angular/core';
 
 
 @Component({
@@ -20,6 +20,18 @@ export class InformationCvComponent implements OnInit {
   currentPage = 1;
   userId: number | null = null; 
   idCv: number | null = null;
+  titreDeProfilControl = new FormControl('');
+
+showPopup: boolean = false;
+popupMessage: string = '';
+popupType: 'success' | 'error' | 'info' = 'success';
+popupTitle: string = '';
+  
+  // Notification properties
+  showToast = false;
+  toastMessage = '';
+  toastType = 'success';
+  toastIcon = 'fas fa-check-circle';
 
   steps = [
     { number: 1, description: 'Remplir CV' },
@@ -28,9 +40,16 @@ export class InformationCvComponent implements OnInit {
     { number: 4, description: 'Diplômes et Certificats' },
   ];
 
-  constructor(private fb: FormBuilder, private cvService: CvService,@Inject(PLATFORM_ID) private platformId: object, private authService: AuthService, private pdfService: PdfService) {
+  constructor(
+    private fb: FormBuilder, 
+    private cvService: CvService,
+    @Inject(PLATFORM_ID) private platformId: object, 
+    private authService: AuthService, 
+    private pdfService: PdfService,
+    private cdr: ChangeDetectorRef // Ajoutez cette ligne
+
+  ) {
     this.form = this.fb.group({
-     
       academicFormations: this.fb.array([]),
       professionalExperiences: this.fb.array([]),
       languages: this.fb.array([]),
@@ -52,16 +71,17 @@ export class InformationCvComponent implements OnInit {
     });
   }
 
-   ngOnInit(): void {
+  ngOnInit(): void {
     const decoded = this.authService.getDecodedToken();
-    this.userId = decoded?.userId ?? null; 
+    this.userId = decoded?.userId ?? null;
   
     if (!this.userId) {
       console.error("❌ userId non trouvé dans le token !");
       return;
     }
+
+    
   
-    // Appel de getCvByUserId pour récupérer id_cv ici
     this.cvService.getCvByUserId(this.userId).subscribe(cv => {
       const idCv = cv?.id_cv;
       this.idCv = idCv ?? null;
@@ -69,66 +89,93 @@ export class InformationCvComponent implements OnInit {
   
       if (cv) {
         this.populateForm(cv);
+        if (cv.titreDeProfil) {
+          this.titreDeProfilControl.setValue(cv.titreDeProfil);
+        }
       } else {
         console.warn("⚠️ Aucun CV trouvé pour cet utilisateur.");
       }
     });
+  }
 
-   }
+  // Notification methods
+  showNotification(message: string, type: 'success' | 'error' | 'info' = 'success') {
+    this.toastMessage = message;
+    this.toastType = type;
+    
+    switch(type) {
+      case 'success':
+        this.toastIcon = 'fas fa-check-circle';
+        break;
+      case 'error':
+        this.toastIcon = 'fas fa-exclamation-circle';
+        break;
+      case 'info':
+        this.toastIcon = 'fas fa-info-circle';
+        break;
+    }
   
+    this.showToast = true;
+  
+    // Hide automatically after 5 seconds
+    setTimeout(() => {
+      this.hideToast();
+    }, 6000);
+  }
 
-  // 🔹 Charger le CV par userId
+  hideToast() {
+    this.showToast = false;
+  }
+
   loadCv(): void {
     if (!this.userId) return;
   
     this.cvService.getCvByUserId(this.userId).subscribe(
       (cv) => {
         if (cv) {
-          this.idCv = cv.id_cv ?? 0;  // 🔹 Utilisation correcte de `id_cv`, avec valeur par défaut
-          localStorage.setItem("id_cv", String(this.idCv));  // 🔹 Correction ici
+          this.idCv = cv.id_cv ?? 0;
+          localStorage.setItem("id_cv", String(this.idCv));
           this.populateForm(cv);
         }
       },
       (error) => console.error('❌ Erreur lors du chargement du CV:', error)
     );
   }
-  
 
-  // 🔹 Remplir le formulaire avec les données du CV
   populateForm(cv: Cv): void {
     cv.educations.forEach((edu) => this.addAcademicFormation(edu));
     cv.experiences.forEach((exp) => this.addProfessionalExperience(exp));
     cv.langues.forEach((lang) => this.addLanguage(lang));
   
-    console.log("✅ Backend a renvoyé ces compétences :", cv.competences); // 🔍 Debugging
+    console.log("✅ Backend a renvoyé ces compétences :", cv.competences);
   
-    // 🟢 Vérifie que `competences` est bien défini
+    if (cv.titreDeProfil) {
+      this.titreDeProfilControl.setValue(cv.titreDeProfil);
+    }
+    
     if (cv.competences && cv.competences.length > 0) {
       const competence = cv.competences[0];
       this.form.patchValue({
-      
-
         technicalSkills: {
           id_competence: competence.id_competence ?? null,
-    langageBallsage: competence.langageBallsage || '',
-    languageProgrammation: competence.languageProgrammation || '',
-    framework: competence.framework || '',
-    bibliotheque: competence.bibliotheque || '',
-    api: competence.api || '',
-    db: competence.db || '',
-    systemExploitation: competence.systemExploitation || '',
-    conception: competence.conception || '',
-    methodologie: competence.methodologie || '',
-    designPattern: competence.designPattern || '',
-    architechture: competence.architechture || '',
-    outils: competence.outils || ''
+          langageBallsage: competence.langageBallsage || '',
+          languageProgrammation: competence.languageProgrammation || '',
+          framework: competence.framework || '',
+          bibliotheque: competence.bibliotheque || '',
+          api: competence.api || '',
+          db: competence.db || '',
+          systemExploitation: competence.systemExploitation || '',
+          conception: competence.conception || '',
+          methodologie: competence.methodologie || '',
+          designPattern: competence.designPattern || '',
+          architechture: competence.architechture || '',
+          outils: competence.outils || ''
         }
       });
     }
-  
   }
 
-  // 🔹 Ajout des Formations Académiques
+  // Academic Formations
   get academicFormations(): FormArray {
     return this.form.get('academicFormations') as FormArray;
   }
@@ -146,7 +193,7 @@ export class InformationCvComponent implements OnInit {
     this.academicFormations.removeAt(index);
   }
 
-  // 🔹 Ajout des Expériences Professionnelles
+  // Professional Experiences
   get professionalExperiences(): FormArray {
     return this.form.get('professionalExperiences') as FormArray;
   }
@@ -170,7 +217,7 @@ export class InformationCvComponent implements OnInit {
     this.professionalExperiences.removeAt(index);
   }
 
-  // 🔹 Ajout des Langues
+  // Languages
   get languages(): FormArray {
     return this.form.get('languages') as FormArray;
   }
@@ -186,42 +233,39 @@ export class InformationCvComponent implements OnInit {
     this.languages.removeAt(index);
   }
 
-  // 🔹 Soumission du formulaire
+  // Form Submission
   onSubmit(): void {
     if (!this.userId) {
-        alert("❌ Erreur : userId non trouvé !");
-        return;
+      this.showAlert('Erreur', 'userId non trouvé !', 'error');
+      return;
     }
-
-    // 🔹 Vérification et extraction correcte des valeurs
-    const technicalSkillsData = this.form.value.technicalSkills
+  
+    const technicalSkillsData = this.form.value.technicalSkills;
     
-
     const cvData: Cv = {
-        id_cv: this.idCv ?? undefined,
-        userId: this.userId,
-        competences: [technicalSkillsData], // ✅ Utilisation directe sans `.map()`
-        educations: this.form.value.academicFormations || [],
-        experiences: this.form.value.professionalExperiences || [],
-        langues: this.form.value.languages || []
+      id_cv: this.idCv ?? undefined,
+      userId: this.userId,
+      competences: [technicalSkillsData],
+      educations: this.form.value.academicFormations || [],
+      experiences: this.form.value.professionalExperiences || [],
+      langues: this.form.value.languages || []
     };
-
-    console.log("📤 Données envoyées au backend :", cvData);
-
+  
     this.cvService.saveCv(this.userId, cvData).subscribe(
-        (response: Cv) => {
-            console.log('✅ CV enregistré avec succès:', response);
-            alert('Votre CV a été enregistré avec succès !');
-        },
-        (error: any) => {
-            console.error('❌ Erreur lors de la sauvegarde du CV:', error);
-            alert("Erreur lors de l’enregistrement du CV.");
+      (response: Cv) => {
+        // Affiche seulement dans la première étape
+        if (this.activeStep === 1) {
+          this.showAlert('Succès', 'Votre CV a été enregistré avec succès !', 'success');
         }
+        if (response.id_cv && !this.idCv) {
+          this.idCv = response.id_cv;
+        }
+      },
+      (error: any) => {
+        this.showAlert('Erreur', "Erreur lors de l'enregistrement du CV", 'error');
+      }
     );
-}
-
-  
-  
+  }
 
   private markAllAsTouched(): void {
     Object.values(this.form.controls).forEach(control => {
@@ -232,10 +276,11 @@ export class InformationCvComponent implements OnInit {
       }
     });
   }
+
   goToStep(stepNumber: number): void {
     if (stepNumber >= 1 && stepNumber <= this.steps.length) {
       this.activeStep = stepNumber;
-      this.currentPage = 1; // Réinitialiser la page à 1 lors du changement d'étape
+      this.currentPage = 1;
     }
   }
 
@@ -255,52 +300,33 @@ export class InformationCvComponent implements OnInit {
     }
   }
 
-  downloadCV() {
-    // Création du PDF
-    const doc = new jsPDF();
-    
-    // Ajout du contenu du CV (adaptez à votre structure)
-    doc.setFontSize(20);
-    doc.text('CV Professionnel', 105, 20, { align: 'center' });
-    
-    doc.setFontSize(16);
-    doc.text('H.B', 20, 40);
-    doc.text('Développeur Java, JEE', 20, 50);
-    doc.text('3+ ans d\'expérience', 20, 60);
-    
-    // Section Compétences
-    doc.setFontSize(14);
-    doc.text('COMPETENCES TECHNIQUES ET FONCTIONNELLES', 20, 80);
-    doc.text('- Développement: Java, JEE, Spring Boot', 20, 90);
-    // ... ajoutez les autres sections
-
-    // Sauvegarde locale
-    doc.save('mon_cv.pdf');
-  }
-
   saveToLibrary() {
-    // Implémentez la logique de sauvegarde ici
     console.log('CV sauvegardé dans la bibliothèque');
   }
 
-  isGenerating=false;
+  isGenerating = false;
+
   async generateCV() {
     if (this.isGenerating) return;
     this.isGenerating = true;
-  
+
     try {
       const element = document.getElementById('cv-content');
-      if (!element) {
-        throw new Error('CV content element not found');
-      }
-  
-      // Apply PDF-specific styles
+      if (!element) throw new Error('CV content not found');
+
       element.classList.add('pdf-export-mode');
+
+      let userName = await this.authService.getUserFullName();
+      console.log('User name:', userName);
       
-      await this.pdfService.generateMultiPagePdf(element, 'my-cv');
+      const fileName = `BEEHIVE-${userName || 'CV'}`.replace(/\s+/g, '.');
+      console.log('Final file name:', fileName);
+
+      await this.pdfService.generateMultiPagePdf(element, fileName);
+      
     } catch (error) {
-      console.error('Error generating PDF:', error);
-      // Show error to user
+      console.error('Error generating CV:', error);
+      this.showNotification('Error generating PDF. Please try again.', 'error');
     } finally {
       const element = document.getElementById('cv-content');
       if (element) element.classList.remove('pdf-export-mode');
@@ -310,6 +336,75 @@ export class InformationCvComponent implements OnInit {
 
   languageList: string[] = ['Français', 'Anglais', 'Allemand', 'Arabe', 'Italien', 'Espagnol'];
   levels: string[] = ['Débutant', 'Intermédiaire', 'Avancé', 'Courant', 'Langue Maternelle'];
+
+  AjouterTitreDeProfil(): void {
+    if (!this.titreDeProfilControl.value) {
+      this.showAlert('Attention', 'Veuillez saisir un titre pour votre profil', 'info');
+      return;
+    }
   
+    const cvData: Partial<Cv> = {
+      userId: this.userId!,
+      titreDeProfil: this.titreDeProfilControl.value ?? undefined,
+      id_cv: this.idCv ?? undefined
+    };
   
+    this.cvService.saveCv(this.userId!, cvData as Cv).subscribe({
+      next: (res) => {
+        this.showAlert(
+          'Titre ajouté !', 
+          'Rafraîchir la page SVP', 
+          'success'
+        );
+        
+        if (res.titreDeProfil) {
+          this.titreDeProfilControl.setValue(res.titreDeProfil);
+          // Ajoutez cette ligne pour déclencher la mise à jour du template
+          this.cdr.detectChanges();
+        }
+        
+        if (res.id_cv && !this.idCv) {
+          this.idCv = res.id_cv;
+        }
+      },
+      error: (err) => {
+        this.showAlert(
+          'Erreur', 
+          "Nous n'avons pas pu mettre à jour votre titre. Veuillez réessayer.", 
+          'error'
+        );
+      }
+    });
+  }
+
+  showAlert(title: string, message: string, type: 'success' | 'error' | 'info'): void {
+    this.popupTitle = title;
+    this.popupMessage = message;
+    this.popupType = type;
+    this.showPopup = true;
+    
+    // Masquer automatiquement après 5 secondes
+    setTimeout(() => {
+      this.showPopup = false;
+    }, 5000);
+  }
+  
+  // Ajoutez cette méthode pour fermer manuellement le popup
+  closePopup(): void {
+    this.showPopup = false;
+  }
+  
+  private loadCvData(): void {
+    if (!this.userId) return;
+    
+    this.cvService.getCvByUserId(this.userId).subscribe(cv => {
+      if (cv) {
+        this.idCv = cv.id_cv ?? null;
+        this.populateForm(cv);
+        if (cv.titreDeProfil) {
+          this.titreDeProfilControl.setValue(cv.titreDeProfil);
+        }
+      }
+    });
+  }
 }

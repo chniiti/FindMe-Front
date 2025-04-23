@@ -1,12 +1,13 @@
 <div class="upload-documents-container">
   <div class="upload-section">
     <h2>Importer Vos {{ text }}</h2>
+
     <div class="upload-box">
       <div class="upload-content">
-        <i class="fas fa-file-pdf"></i>
-        <div class="file-select-area">
+        <i class="fas fa-file-pdf fa-4x mb-4 text-purple-600"></i>
 
-          <!-- Show prompt if no files -->
+        <div class="file-select-area">
+          <!-- No file selected -->
           <ng-container *ngIf="!externalFiles || externalFiles.length === 0">
             <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
             <p>
@@ -15,7 +16,7 @@
             </p>
           </ng-container>
 
-          <!-- Show files list -->
+          <!-- Files selected -->
           <div *ngIf="externalFiles && externalFiles.length > 0">
             <div *ngFor="let file of externalFiles; let i = index" class="file-item">
               <p>
@@ -33,9 +34,9 @@
             <i class="fas fa-plus fa-3x" (click)="diplomaInput.click()"></i>
           </div>
 
+          <!-- Hidden file input -->
           <input
             type="file"
-            id="diplomaFile"
             accept=".pdf"
             multiple
             style="display: none"
@@ -43,20 +44,16 @@
             #diplomaInput
           />
         </div>
-        <p>Formats acceptés : PDF.</p>
+
+        <p class="format-info">Formats acceptés : PDF.</p>
       </div>
 
-      <div *ngIf="uploadSuccess" class="text-green-600 xxs-2 py-2">
-        Documents téléchargés avec succès !
-      </div>
-
-      <!-- Upload button -->
-      <button 
-        class="upload-button" 
-        (click)="onUpload()" 
-        [disabled]="!externalFiles || externalFiles.length === 0">
-        ENREGISTRER VOS DOCUMENTS
-      </button>
+      <button class="upload-button" (click)="onUpload()">ENREGISTRER VOS DOCUMENTS</button>
     </div>
+  </div>
+
+  <!-- Pop-up message -->
+  <div *ngIf="popupMessage" class="popup" [ngClass]="popupType">
+    {{ popupMessage }}
   </div>
 </div>

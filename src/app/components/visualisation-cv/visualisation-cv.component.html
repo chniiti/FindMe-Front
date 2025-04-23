@@ -2,7 +2,8 @@
   <!--Focus only on this part-->
 
   <!-- Template Développeur -->
-  <div *ngIf="selectedTemplate?.thumbnail === 'developpeur'" class="dev-template">
+  <!-- <div *ngIf="selectedTemplate?.thumbnail === 'developpeur'" class="dev-template">
+
       <div class="page-header">
         <img src="assets/images/Modele-cv/DPC-1-BLEU.PNG" 
              alt="En-tête Développeur" 
@@ -10,14 +11,14 @@
       </div>
       
       <div class="cv-content">
-        <!-- En-tête CV  -->
+         En-tête CV 
         <div class="cv-header">
           <h1>{{getFullName()}}</h1>
           <h2>{{getCurrentData().title}}</h2>
           <p>{{getCurrentData().experienceYears}}+ ans d'expérience</p>
         </div>
     
-        <!-- Section Compétences -->
+         Section Compétences 
         <div class="cv-section">
           <h3>COMPETENCES TECHNIQUES ET FONCTIONNELLES</h3>
           <div class="section-content">
@@ -48,7 +49,7 @@
           </div>
         </div>
     
-        <!-- Section Formation -->
+         Section Formation 
         <div class="cv-section">
           <h3>FORMATION & CERTIFICATIONS</h3>
           <div class="section-content">
@@ -60,7 +61,7 @@
           </div>
         </div>
         
-        <!-- Section Langues -->
+        Section Langues 
         <div class="cv-section">
           <h3>LANGUES</h3>
           <div class="section-content">
@@ -72,7 +73,7 @@
           </div>
         </div>
     
-        <!-- Section Expérience -->
+         Section Expérience 
         <div class="cv-section">
           <h3>CARRIÈRE PROFESSIONNELLE</h3>
           <div class="section-content">
@@ -112,8 +113,9 @@
           </div>
         </div>
       </div>
-    </div>
-
+    </div>  -->
+  
+  
   <!-- Template DevOps Beehive-->
   <div *ngIf="selectedTemplate?.thumbnail === 'devops'" class="devops-template">
     <div class="page-header">
@@ -128,9 +130,8 @@
         <h1>{{ getFullName() }}</h1>
         
         <h2>
-          <span>Développeur Full stack PHP-Laravel-Javascript</span>
-          <span style="font-weight: bold; text-decoration: underline;">{{ getCurrentData()?.title }}</span>
-          <span> {{ getCurrentData()?.techStack }}</span><br>
+          <span>{{ getCurrentData()?.title }}</span>
+          <!-- <span> {{ getCurrentData()?.techStack }}</span><br> -->
           <span style="font-weight: bold;">{{ getCurrentData()?.experience }}</span>
         </h2>
       
@@ -243,8 +244,8 @@
             <div class="header-content">
               <div class="working-stage">
                 <span class="period">{{exp.period}}</span>
-                <div class="competence-group">
-                  <h4 class="project-label">Position :</h4>
+                <div class="competence-group">  
+                  <h4 class="project-label">Post :</h4>
                   <span class="project-value">{{exp.position}}</span>
                 </div>
               </div>
