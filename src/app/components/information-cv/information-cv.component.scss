@@ -350,6 +350,7 @@
   align-items: center;
   white-space: nowrap;
   border-radius: 6px;
+  margin-bottom: 40px;
 
   &:hover {
     background: linear-gradient(135deg, #564cc4, #40379c);
@@ -488,7 +489,7 @@
   margin-top: 8px;
   padding: 10px;
   background-color: #f8f9fa;
-  border-left: 4px solid #7367F0;
+  border-left: 4px solid #f06767;
   border-radius: 4px;
   display: flex;
   align-items: center;
@@ -496,7 +497,7 @@
   color: #555;
 
   i {
-    color: #7367F0;
+    color: #f06767;
     margin-right: 8px;
     font-size: 16px;
   }
@@ -526,7 +527,7 @@
   margin-top: 8px;
   padding: 10px;
   background-color: #f8f9fa;
-  border-left: 4px solid #7367F0;
+  border-left: 4px solid #f06767;
   border-radius: 4px;
   display: flex;
   align-items: center;
@@ -535,7 +536,7 @@
   animation: fadeIn 0.3s ease-in;
 
   i {
-    color: #7367F0;
+    color: #f06767;
     margin-right: 8px;
     font-size: 16px;
   }

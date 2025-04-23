@@ -35,7 +35,7 @@ export class ListDocumentComponent implements OnInit {
     this.documentService.getDocumentsByUserAndFolder(this.userId!, "Diplome").subscribe(
       response => {
         this.documents=response;
-
+        console.log(this.documents);
       },
       error => {
         console.error('Erreur lors du chargement des diplomes', error);
@@ -61,15 +61,15 @@ export class ListDocumentComponent implements OnInit {
   }
 
 
-  confirmDelete(documentId: number, fileName: string): void {
-    const confirmResult = confirm(`Êtes-vous sûr de vouloir supprimer ${fileName}?`);
-    
-    if (confirmResult) {
-      this.deleteDocument(documentId);
-      alert('Document supprimé avec succès');
+    confirmDelete(documentId: number, fileName: string): void {
+      const confirmResult = confirm(`Êtes-vous sûr de vouloir supprimer ${fileName}?`);
+      
+      if (confirmResult) {
+        this.deleteDocument(documentId);
+        alert('Document supprimé avec succès');
+      }
+      // No else block needed — nothing happens if user cancels
     }
-    // No else block needed — nothing happens if user cancels
-  }
   
 isDeleting = false;
 

@@ -5,8 +5,6 @@ import { DocumentServiceService } from '../../services/document-service.service'
 
 @Component({
   selector: 'app-interface-certif',
-  standalone: true,
-  imports: [],
   templateUrl: './interface-certif.component.html',
   styleUrl: './interface-certif.component.scss'
 })
@@ -37,10 +35,10 @@ export class InterfaceCertifComponent implements OnInit {
     this.documentService.getDocumentsByUserAndFolder(this.userId!, "Certifcat").subscribe(
       response => {
         this.documents=response;
-
+        console.log(this.documents);
       },
       error => {
-        console.error('Erreur lors du chargement des certificats', error);
+        console.error('Erreur lors du chargement des diplomes', error);
       }
     );
     }

@@ -1,0 +1,73 @@
+<!-- codingame-step.component.html -->
+<div class="codingame-wrapper">
+    <div class="card-box">
+      <!-- Step 1 -->
+      <div *ngIf="currentStep === 1" class="step-box">
+        <h2 class="step-title">Test de niveau CodingGame</h2>
+        <div class="step-subtitle">1. Quelle est l'expérience requise ?</div>
+        <button class="option-btn" (click)="selectLevel(1)">Junior : 0–2 ans d'expériences</button>
+        <button class="option-btn" (click)="selectLevel(2)">Senior : 3–5 ans d'expériences</button>
+        <button class="option-btn" (click)="selectLevel(3)">Expert : 5 ans+ d'expériences</button>
+        <button class="skip-btn" (click)="nextStep()">Passer →</button>
+      </div>
+  
+      <!-- Step 2 -->
+      <div *ngIf="currentStep === 2" class="step-box">
+        <h2 class="step-title">Créer un nouveau test</h2>
+        <div class="step-subtitle">2. Quelle rôle vous voulez tester ?</div>
+        <div class="grid-options">
+          <button class="option-btn" *ngFor="let d of domains" (click)="selectDomain(d.id)">{{ d.name }}</button>
+        </div>
+        <button class="skip-btn" (click)="nextStep()">Passer →</button>
+      </div>
+  
+      <!-- Step 3 -->
+      <div *ngIf="currentStep === 3" class="step-box">
+        <h2 class="step-title">Créer un nouveau test</h2>
+        <div class="step-subtitle">3. Quelles compétences voulez-vous tester ?</div>
+        <div class="grid-options">
+          <button class="option-btn" *ngFor="let f of frameworks" (click)="selectFramework(f.id)">{{ f.name }}</button>
+        </div>
+        <div class="actions-row">
+          <button class="back-btn" (click)="previousStep()">Retour</button>
+          <button class="start-btn" (click)="startSession()">Créer le test →</button>
+        </div>
+      </div>
+  
+      <!-- Step 4: QCM Test -->
+      <div *ngIf="currentStep === 4" class="step-box">
+        <h2 class="step-title">Commencer le test</h2>
+        <div class="timer">🕒 {{ elapsedTime }}s</div>
+        <div class="question-box">
+          <div class="question-header">Question {{ currentQuestionIndex + 1 }} / {{ questions.length }}</div>
+          <div class="question-content">{{ currentQuestion?.content }}</div>
+          <div class="answer-options">
+             <label><input type="radio" value="A" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionA }}</label>
+            <label><input type="radio" value="B" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionB }}</label>
+            <label><input type="radio" value="C" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionC }}</label>
+            <label><input type="radio" value="D" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionD }}</label> 
+          </div>
+          <button class="next-question-btn" (click)="submitCurrentAnswer()">Question suivante →</button>npm
+        </div>
+      </div>
+  
+      <!-- Step 5: Result -->
+      <div *ngIf="currentStep === 5" class="step-box">
+        <h2 class="step-title">Résultat CodingGame</h2>
+        <div class="result-summary">Durée : {{ elapsedTime }} secondes</div>
+        <table class="result-table">
+          <thead>
+            <tr><th>Framework</th><th>Score</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of results">
+              <td>{{ r.framework.name }}</td>
+              <td>{{ r.score }}%</td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="restart-btn" (click)="restartTest()">↺ Recommencer</button>
+      </div>
+    </div>
+  </div>
+  

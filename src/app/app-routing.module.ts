@@ -27,13 +27,12 @@ import { ProfilPageComponent } from './pages/profil-page/profil-page.component';
 import { CometenceProfessionnelPopupComponent } from './components/cometence-professionnel-popup/cometence-professionnel-popup.component';
 import { CertifDiplomeComponent } from './components/certif-diplome/certif-diplome.component';
 import { ModelCvComponent } from './components/model-cv/model-cv.component';
-import { CodingComponent } from './components/coding/coding.component';
+
 import { CarteProfilCandiatComponent } from './components/carte-profil-candiat/carte-profil-candiat.component';
 import { PopupCvComponent } from './components/popup-cv/popup-cv.component';
 import { MissionDetailsComponent } from './pages/mission-details/mission-details.component';
 import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
 import { ListDocumentComponent } from './components/list-document/list-document.component';
-import { InterfaceCertifComponent } from './components/interface-certif/interface-certif.component';
 import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
 
 
@@ -55,17 +54,15 @@ const routes: Routes = [
   { path: 'quiz-popup', component: QuizSeulepageComponent},
   { path: 'pop-up-success-quiz', component: PopupSuccessQuizComponent},
   { path: 'pop-up-echec-quiz', component: PopupEchecQuizComponent},
-  { path: 'upload-cv', component: UploadCvPdfComponent},
+  { path: 'upload-cv', component: UploadCvPdfComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   // { path: 'infromation-cv', component: InformationCvComponent},
-  { path: 'candidat-profil', component: ProfilComponent},
-  { path: 'profil-page', component: ProfilPageComponent},
-  {path:  'certif-diplome', component: CertifDiplomeComponent},
-  { path: 'certif+diplome', component: CertifDiplomeComponent},
-  { path: 'coding', component: CodingComponent},
-  { path: 'model-cv', component: ModelCvComponent},
-  { path: 'carte-profil-candidat', component: CarteProfilCandiatComponent},
-  { path: 'cv', component: PopupCvComponent},
-  { path: 'ListDocuments', component: ListDocumentComponent},
+  { path: 'candidat-profil', component: ProfilComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'profil-page', component: ProfilPageComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path:  'certif-diplome', component: CertifDiplomeComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'model-cv', component: ModelCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'carte-profil-candidat', component: CarteProfilCandiatComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'cv', component: PopupCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
+  { path: 'ListDocuments', component: ListDocumentComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'popup-carriere-professionnel', component: CometenceProfessionnelPopupComponent},
   { path: 'upload-cv', component: UploadCvPdfComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'infromation-cv', component: InformationCvComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},

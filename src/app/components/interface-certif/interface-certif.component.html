@@ -6,11 +6,11 @@
       <hr />
       <div class="card-body">
         <!-- Loop over documents to display them in one card -->
-        <div class="section-item" *ngFor="let doc of documents">
-          <span class="section-title">{{ doc.document.fileName }}</span>
+        <div class="section-item" *ngFor="let doc of this.documents">
+          <span class="section-title">{{ doc.fileName }}</span>
           <div class="section-actions">
   <button class="edit-button" 
-          (click)="confirmDelete(doc.document.idDocument, doc.document.fileName)"
+          (click)="confirmDelete(doc.document, doc.fileName)"
           [disabled]="isDeleting">
       <i class="fas" [class.fa-trash]="!isDeleting" [class.fa-spinner]="isDeleting" [class.fa-spin]="isDeleting"></i>
   </button>

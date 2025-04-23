@@ -80,7 +80,7 @@ export class RegisterCandidatTunisieComponent implements OnInit {
       targetmarket: [''],
       residenceType:[''],
       num: [''],
-      phoneNumber: ['', [Validators.required, Validators.pattern('^[2459]\\d{7}$')]],
+      phoneNumber: ['', [Validators.required]],
       password: ['', [
         Validators.required,
         Validators.minLength(4),

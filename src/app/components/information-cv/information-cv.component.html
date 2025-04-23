@@ -332,7 +332,7 @@
           </div>
           <div class="encouragement-message" *ngIf="!titreDeProfilControl.value && activeStep === 2">
             <i class="fas fa-lightbulb"></i>
-            <span>Un titre percutant augmente vos chances de recrutement de 40% !</span>
+            <span>Un titre de profil augmente vos chances de recrutement !</span>
           </div>
           <div class="success-message" *ngIf="titreDeProfilControl.value && activeStep === 2">
             <i class="fas fa-check-circle"></i>
@@ -342,7 +342,7 @@
       
         <!-- Partie droite : Bouton Télécharger -->
         <div class="right-part">
-          <button class="action-button download-button" (click)="generateCV()" [disabled]="!titreDeProfilControl.value">
+          <button class="action-button download-button" (click)="generateCV()" >
             Télécharger Votre CV
             <i class="fas fa-download"></i>
           </button>
@@ -357,6 +357,7 @@
       <!-- Step 3 - CodingGame -->
       <div *ngIf="activeStep === 3" class="step-4-container">    
         <div class="cv-preview">
+          <app-codingame-step (finish)="goToStep(4)"></app-codingame-step>
         </div>
       </div>
 
@@ -367,7 +368,7 @@
         <!-- Contenu de l'étape 2 si nécessaire -->
       </div>
 
-      
+           
       <!-- Navigation Buttons -->
       <div class="form-actions mt-8 flex justify-between" *ngIf="activeStep !== 1">
         <button *ngIf="activeStep > 1" type="button" class="btn-secondary" (click)="goToStep(activeStep - 1)">
@@ -380,5 +381,4 @@
         </button>
       </div>
     </form>
-  </div>
 </div>

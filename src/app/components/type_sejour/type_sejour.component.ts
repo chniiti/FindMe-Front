@@ -8,14 +8,14 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 export class TypeSejourComponent {
   @Input() type!: string;
   @Input() text: string | undefined;
-
   @Input() externalFiles: File[] = [];
 
-  @Output() filesAdded = new EventEmitter<File[]>();      // Emits newly selected files
-  @Output() fileRemoved = new EventEmitter<number>();     // Emits index of file to remove
-  @Output() uploadClicked = new EventEmitter<void>();     // Emits when upload button clicked
+  @Output() filesAdded = new EventEmitter<File[]>();
+  @Output() fileRemoved = new EventEmitter<number>();
+  @Output() uploadClicked = new EventEmitter<void>();
 
-  uploadSuccess: boolean = false;
+  popupMessage: string = '';
+  popupType: 'success' | 'error' | '' = '';
 
   onFileSelected(event: any): void {
     const files: FileList = event.target.files;
@@ -26,8 +26,8 @@ export class TypeSejourComponent {
       if (this.isValidFileType(file)) {
         fileArray.push(file);
       } else {
-        alert('Please select PDF files only.');
-        event.target.value = ''; // Reset input
+        this.showPopup("Veuillez sélectionner uniquement des fichiers PDF.", 'error');
+        event.target.value = '';
         return;
       }
     }
@@ -46,12 +46,21 @@ export class TypeSejourComponent {
 
   onUpload(): void {
     if (!this.externalFiles || this.externalFiles.length === 0) {
-      alert('Veuillez sélectionner au moins un fichier avant de télécharger.');
+      this.showPopup("Veuillez sélectionner au moins un fichier avant d'importer.", 'error');
       return;
     }
-    else{
-        this.uploadSuccess = true;
-    }
+
     this.uploadClicked.emit();
+    this.showPopup("Documents importés avec succès !", 'success');
+  }
+
+  private showPopup(message: string, type: 'success' | 'error') {
+    this.popupMessage = message;
+    this.popupType = type;
+
+    setTimeout(() => {
+      this.popupMessage = '';
+      this.popupType = '';
+    }, 2000);
   }
 }
