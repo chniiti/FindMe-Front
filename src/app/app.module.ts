@@ -48,7 +48,7 @@ import { TypeSejourComponent } from './components/type_sejour/type_sejour.compon
 import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
 
 
-@NgModule({
+@NgModule({  
   declarations: [
     AppComponent,
     NavbarComponent,
