@@ -1,75 +1,71 @@
-<!-- codingame-step.component.html -->
-<div class="codingame-wrapper">
-    <div class="card-box">
-      <!-- Step 1 -->
-      <div *ngIf="currentStep === 1" class="step-box">
-        <h2 class="step-title">Étape 1 – Définissez votre niveau d'expérience</h2>
-        <div class="step-subtitle">1. Sélectionnez la tranche qui correspond le mieux à votre parcours professionnel :</div>
-        <button class="option-btn" (click)="selectLevel(1)">Junior : 0–2 ans d'expériences</button>
-        <button class="option-btn" (click)="selectLevel(2)">Senior : 3–5 ans d'expériences</button>
-        <button class="option-btn" (click)="selectLevel(3)">Expert : 5 ans+ d'expériences</button>
-        <button class="skip-btn" (click)="nextStep()">Passer →</button>
+<div class="codingame-container">
+  <div class="stepper">
+    <div *ngFor="let step of steps; let i = index" class="step" [class.active]="currentStep === i + 1">
+      <div class="circle">{{ i + 1 }}</div>
+      <div class="label">{{ step }}</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <ng-container [ngSwitch]="currentStep">
+
+      <!-- Étape 1 -->
+      <div *ngSwitchCase="1" class="step-content">
+        <h2>Quel est votre niveau d'expérience ?</h2>
+        <button *ngFor="let level of levels" (click)="selectLevel(level.id)" class="option-btn">
+          {{ level.label }}
+        </button>
       </div>
-  
-      <!-- Step 2 -->
-      <div *ngIf="currentStep === 2" class="step-box">
-        <h2 class="step-title">Étape 2 – Choisissez votre domaine technique </h2>
-        <div class="step-subtitle">2. Sur quel domaine souhaitez-vous être évalué ? :</div>
-        <div class="grid-options">
-          <button class="option-btn" *ngFor="let d of domains" (click)="selectDomain(d.id)">{{ d.name }}</button>
-        </div>
-        <button class="skip-btn" (click)="nextStep()">Passer →</button>
+
+      <!-- Étape 2 -->
+      <div *ngSwitchCase="2" class="step-content">
+        <h2>Dans quel domaine souhaitez-vous être évalué ?</h2>
+        <button *ngFor="let domain of domains" (click)="selectDomain(domain.id)" class="option-btn">
+          {{ domain.name }}
+        </button>
       </div>
-  
-      <!-- Step 3 -->
-      <div *ngIf="currentStep === 3" class="step-box">
-        <h2 class="step-title">Étape 3 – Spécifiez la technologie/Framework principale </h2>
-        <div class="step-subtitle">3. Quel framework ou langage souhaitez-vous évaluer dans ce domaine ?</div>
-        <div class="grid-options">
-          <button class="option-btn" *ngFor="let f of frameworks" (click)="selectFramework(f.id)">{{ f.name }}</button>
-        </div>
-        <div class="actions-row">
-          <button class="back-btn" (click)="previousStep()">Retour</button>
-          <button class="start-btn" (click)="startSession()">Créer le test →</button>
-        </div>
+
+      <!-- Étape 3 -->
+      <div *ngSwitchCase="3" class="step-content">
+        <h2>Choisissez le framework ou la technologie</h2>
+        <button *ngFor="let fw of frameworks" (click)="selectFramework(fw.id)" class="option-btn">
+          {{ fw.name }}
+        </button>
       </div>
-  
-      <!-- Step 4: QCM Test -->
-      <div *ngIf="currentStep === 4" class="step-box">
-        <h2 class="step-title">Étape 4 – Test technique en conditions réelles </h2>
-        <h3>Répondez aux questions à choix multiples dans un temps limité. Bonne chance !</h3>
-        <div class="timer">🕒 {{ elapsedTime }}s</div>
-        <div class="question-box">
-          <div class="question-header">Question {{ currentQuestionIndex + 1 }} / {{ questions.length }}</div>
-          <div class="question-content">{{ currentQuestion?.content }}</div>
-          <div class="answer-options">
-             <label><input type="radio" value="A" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionA }}</label>
-            <label><input type="radio" value="B" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionB }}</label>
-            <label><input type="radio" value="C" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionC }}</label>
-            <label><input type="radio" value="D" [(ngModel)]="userResponses[currentQuestion.id]"> {{ currentQuestion?.optionD }}</label> 
-          </div>
-          <button class="next-question-btn" (click)="submitCurrentAnswer()">Question suivante →</button>
+
+      <!-- Étape 4 : Questions -->
+      <div *ngSwitchCase="4" class="step-content">
+        <h2>Étape 4 – Test technique</h2>
+        <div class="timer countdown">⏳ Temps restant : {{ elapsedTime }}s</div>
+
+      
+        <p class="question">{{ currentQuestion?.content }}</p>
+        <div class="options">
+          <label *ngFor="let opt of ['A', 'B', 'C', 'D']">
+            <input type="radio" [value]="opt" [(ngModel)]="userResponses[currentQuestion.id]">
+            {{ currentQuestion?.['option' + opt] }}
+          </label>
         </div>
+      
+        <button (click)="submitCurrentAnswer()" class="next-btn">Question suivante →</button>
       </div>
-  
-      <!-- Step 5: Result -->
-      <div *ngIf="currentStep === 5" class="step-box">
-        <h2 class="step-title">Étape 5 – Résultats de l’évaluation </h2>
-        <h3>Voici votre performance globale, ainsi que vos scores par technologie :</h3>
-        <div class="result-summary">Durée : {{ elapsedTime }} secondes</div>
+      
+
+      <!-- Étape 5 : Résultats -->
+      <div *ngSwitchCase="5" class="step-content">
+        <h2>🎉 Résultats</h2>
+        <p>Durée : {{ timeSpent }} secondes</p>
+
         <table class="result-table">
-          <thead>
-            <tr><th>Framework</th><th>Score</th></tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let r of results">
-              <td>{{ r.framework.name }}</td>
-              <td>{{ r.score }}%</td>
-            </tr>
-          </tbody>
+          <tr><th>Framework</th><th>Score</th></tr>
+          <tr *ngFor="let r of results">
+            <td>{{ r.framework.name }}</td>
+            <td>{{ r.score }}%</td>
+          </tr>
         </table>
         <button class="restart-btn" (click)="restartTest()">↺ Recommencer</button>
       </div>
-    </div>
+
+    </ng-container>
   </div>
-  
+</div>
