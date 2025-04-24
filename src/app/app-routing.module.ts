@@ -34,6 +34,7 @@ import { MissionDetailsComponent } from './pages/mission-details/mission-details
 import { MissionsPageComponent } from './pages/missions-page/missions-page.component';
 import { ListDocumentComponent } from './components/list-document/list-document.component';
 import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
+import { AlreadyAuthGuard } from './guards/AlreadyAuthGuard';
 
 
 
@@ -42,14 +43,14 @@ import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
 const routes: Routes = [
   { path: 'cv', component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
   { path: 'profil', component: CandidatEspaceComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
-  { path: 'register-candidat', component: RegisterCandidatTunisieComponent },
-  { path: 'session-login', component: SessionLoginComponent },
-  { path: 'mot-de-passe-oublier', component: MotDePasseOublierComponent},
-  { path: 'reinitialiser-mot-passe', component: ReinitialiserMotPasseComponent },
+  { path: 'register-candidat', component: RegisterCandidatTunisieComponent , canActivate: [AlreadyAuthGuard] },
+  { path: 'session-login', component: SessionLoginComponent , canActivate: [AlreadyAuthGuard] },
+  { path: 'mot-de-passe-oublier', component: MotDePasseOublierComponent , canActivate: [AlreadyAuthGuard]},
+  { path: 'reinitialiser-mot-passe', component: ReinitialiserMotPasseComponent , canActivate: [AlreadyAuthGuard] },
   { path: 'acceuil-find-me', component: AcceuilFindMeComponent },
   { path:'quiz', component: QuizComponent},
   { path: 'sidebar-header-pages', component:CvInformationPersonnellesComponent, canActivate: [AuthGuard, roleGuard], data: { expectedRole: ['CANDIDAT']},},
-  { path: 'login', component:LoginPageComponent},
+  { path: 'login', component:LoginPageComponent , canActivate: [AlreadyAuthGuard]},
   { path: 'verif', component: VerificationComponent},
   { path: 'quiz-popup', component: QuizSeulepageComponent},
   { path: 'pop-up-success-quiz', component: PopupSuccessQuizComponent},
