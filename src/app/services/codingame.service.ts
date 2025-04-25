@@ -19,6 +19,7 @@ export interface AnswerRequest {
 })
 export class CodingameService {
   private baseUrl = 'https://codingame.dpc.com.tn/api/v1';
+  //private baseUrl = 'http://localhost:9056/api/v1';
 
   constructor(private http: HttpClient , private authService: AuthService) {}
 

@@ -135,5 +135,93 @@
     display: inline-block;
     margin-top: 1rem;
   }
+
+  .circular-timer {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 1rem auto;
+  
+    .progress-ring {
+      transform: rotate(-90deg);
+    }
+  
+    .progress-ring-circle {
+      stroke-dasharray: 326.72; // 2 * π * r (r = 52)
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+  
+    .countdown-number {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #4b5563;
+    }
+  }
+  .timer.danger {
+    background-color: #fee2e2;
+    color: #dc2626;
+    font-weight: bold;
+    animation: pulse 0.7s infinite;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+  .step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  
+    h2 {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+  
+    .timer-circle-container {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      margin-left: auto;
+  
+      .progress-ring {
+        transform: rotate(-90deg);
+      }
+  
+      .progress-ring__circle {
+        stroke-linecap: round;
+        transition: stroke-dashoffset 1s linear;
+      }
+  
+      .timer-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 1rem;
+        font-weight: 600;
+        color: #374151;
+      }
+  
+      .timer-text.danger {
+        color: #dc2626;
+        animation: pulse 0.7s infinite;
+      }
+    }
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  
   
 }
