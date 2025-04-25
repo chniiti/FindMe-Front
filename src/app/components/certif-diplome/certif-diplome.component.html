@@ -29,14 +29,14 @@
           <!-- Input caché -->
           <input 
             type="file" 
-            accept=".pdf" 
+            accept=".pdf, image/*" 
             multiple 
             style="display: none" 
             (change)="onFileSelected($event, 'diploma')" 
             #diplomaInput>
         </div>
 
-        <p class="format-info">Formats acceptés : PDF uniquement</p>
+        <p class="format-info">Formats acceptés : PDF, JPG, PNG, JPEG, GIF, SVG</p>
       </div>
 
       <button class="upload-button" (click)="onUpload()">📤 Enregistrer les diplômes</button>
@@ -72,14 +72,14 @@
           <!-- Input caché -->
           <input 
             type="file" 
-            accept=".pdf" 
+            accept=".pdf, image/*" 
             multiple 
             style="display: none" 
             (change)="onFileSelected($event, 'certificate')" 
             #certificateInput>
         </div>
 
-        <p class="format-info">Formats acceptés : PDF uniquement</p>
+        <p class="format-info">Formats acceptés : PDF, JPG, PNG, JPEG, GIF, SVG</p>
       </div>
 
       <button class="upload-button" (click)="onUploadCertif()">📤 Enregistrer les certificats</button>

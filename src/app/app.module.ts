@@ -47,6 +47,7 @@ import { CodingameStepComponent } from './components/codingame-step/codingame-st
 import { TypeSejourComponent } from './components/type_sejour/type_sejour.component';
 import { CandidatEspaceComponent } from './espace/candidat/candidat.component';
 import { InterfaceCertifComponent } from './components/interface-certif/interface-certif.component';
+import { CarteTypeSejourComponent } from './components/carte-type-sejour/carte-type-sejour.component';
 
 
 
@@ -92,7 +93,8 @@ import { InterfaceCertifComponent } from './components/interface-certif/interfac
     TypeSejourComponent , 
     CodingameStepComponent,
     CandidatEspaceComponent,
-    InterfaceCertifComponent
+    InterfaceCertifComponent,
+    CarteTypeSejourComponent
      
 
   ],
@@ -103,8 +105,8 @@ import { InterfaceCertifComponent } from './components/interface-certif/interfac
     FormsModule,
     HttpClientModule,
     RouterModule,
-    CommonModule
-  ],
+    CommonModule,
+],
 
   exports: [
     InformationCvComponent

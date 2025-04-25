@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
 import { AuthService } from './auth.service';
 import { Cv } from '../_model/Cv';
+import { Observable, Subject } from 'rxjs'; // Ajout de Subject ici
+
 
 
 @Injectable({ 
@@ -13,6 +14,9 @@ export class CvService {
   // private apiUrl = 'https://find-me.2.1-cv.dpc.com.tn/api/v1'; 
   //private apiUrl = 'https://find-me.2.1-cv.dpc.com.tn/api/v1'; 
   private apiUrl = 'http://localhost:9158/api/v1';
+
+  public cvUpdated = new Subject<Cv>();
+
   constructor(private http: HttpClient , private authService: AuthService) {}
 
    

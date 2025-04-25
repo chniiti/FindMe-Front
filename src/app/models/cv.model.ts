@@ -3,6 +3,7 @@ import { Experience } from './experience.model';
 import { Langue } from './langue.model';
 import { Competence } from './competence.model';
 
+
 export interface Cv {
   id_cv?: number;
   userId: number;
