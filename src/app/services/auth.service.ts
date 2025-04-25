@@ -117,7 +117,7 @@ async getUserFullName(): Promise<string> {
     if (!userId) return '';
     
     // Use the correct API endpoint
-    const user = await this.http.get<User>(`http://localhost:9068/api/v1/users/${userId}`).toPromise();
+    const user = await this.http.get<User>(`https://find-me.2.1-user.dpc.com.tn/api/v1/users/${userId}`).toPromise();
     
     if (!user) {
       throw new Error('User data not found');

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: findme-front-container
-          image: depot.dpc.com.tn:8443/find-me-pfe/findme-front-dev:V-0.0.23
+          image: depot.dpc.com.tn:8443/find-me-pfe/findme-front-dev:V-0.0.24
           ports:
             - containerPort: 80
 

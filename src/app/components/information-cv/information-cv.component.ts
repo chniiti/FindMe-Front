@@ -178,13 +178,20 @@ popupTitle: string = '';
   }
 
   addAcademicFormation(data?: any): void {
+    const formatDate = (dateStr: string) => {
+      if (!dateStr) return '';
+      const date = new Date(dateStr);
+      return date.toISOString().substring(0, 10); // "yyyy-MM-dd"
+    };
+  
     this.academicFormations.push(this.fb.group({
       university: [data?.university || '', Validators.required],
       diplome: [data?.diplome || '', Validators.required],
-      dateDebut: [data?.dateDebut || '', Validators.required],
-      dateFin: [data?.dateFin || '', Validators.required]
+      dateDebut: [formatDate(data?.dateDebut)],
+      dateFin: [formatDate(data?.dateFin)]
     }));
   }
+  
 
   removeAcademicFormation(index: number): void {
     this.academicFormations.removeAt(index);
@@ -196,10 +203,16 @@ popupTitle: string = '';
   }
 
   addProfessionalExperience(data?: any): void {
+    const formatDate = (dateStr: string) => {
+      if (!dateStr) return '';
+      const date = new Date(dateStr);
+      return date.toISOString().substring(0, 10);
+    };
+  
     this.professionalExperiences.push(this.fb.group({
       entreprise: [data?.entreprise || '', Validators.required],
-      dateDebut: [data?.dateDebut || '', Validators.required],
-      dateFin: [data?.dateFin || '', Validators.required],
+      dateDebut: [formatDate(data?.dateDebut)],
+      dateFin: [formatDate(data?.dateFin)],
       poste: [data?.poste || '', Validators.required],
       nomProjet: [data?.nomProjet || ''],
       client: [data?.client || ''],
@@ -209,6 +222,7 @@ popupTitle: string = '';
       environnement: [data?.environnement || '']
     }));
   }
+  
 
   removeProfessionalExperience(index: number): void {
     this.professionalExperiences.removeAt(index);

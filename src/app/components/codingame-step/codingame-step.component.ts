@@ -12,6 +12,22 @@ import { AnswerRequest, CodingameService, StartSessionRequest } from '../../serv
 export class CodingameStepComponent implements OnInit {
   @Output() finish = new EventEmitter<void>();
 
+  steps = [
+    'Niveau',
+    'Domaine',
+    'Framework',
+    'Questions',
+    'Résultat'
+  ];
+  
+  levels = [
+    { id: 1, label: 'Junior : 0–2 ans' },
+    { id: 2, label: 'Senior : 3–5 ans' },
+    { id: 3, label: 'Expert : 5 ans et +' }
+  ];
+  
+
+
   domains = [
     { id: 1, name: 'Front-end' },
     { id: 2, name: 'Back-end' },
@@ -42,9 +58,10 @@ export class CodingameStepComponent implements OnInit {
   userResponses: { [questionId: number]: string } = {};
 
   results: any[] = [];
-  startTime: number = 0;
   elapsedTime: number = 0;
   intervalId: any;
+  timeSpent: number = 0;
+
 
   constructor(private codingameService: CodingameService , private authService: AuthService) {}
 
@@ -95,12 +112,22 @@ export class CodingameStepComponent implements OnInit {
   }
 
   startTimer() {
-    this.startTime = Date.now();
-    this.elapsedTime = 0;
+    const TOTAL_TIME = 30;
+    this.elapsedTime = TOTAL_TIME;
+    this.timeSpent = 0;
+  
     this.intervalId = setInterval(() => {
-      this.elapsedTime = Math.floor((Date.now() - this.startTime) / 1000);
+      this.elapsedTime--;
+      this.timeSpent++;
+  
+      if (this.elapsedTime <= 0) {
+        clearInterval(this.intervalId);
+        this.finishTest(); // auto-fin
+      }
     }, 1000);
   }
+  
+  
 
   getQuestions() {
     if (!this.levelId || !this.domainId || !this.frameworkId) return;
