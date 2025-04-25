@@ -81,17 +81,27 @@ export class ModelCvComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // const email = localStorage.getItem("email");
     const decoded = this.authService.getDecodedToken();
     this.userId = decoded?.userId ?? null;
     this.email = decoded?.email ?? null;    
     console.error("email",this.email);
+    
     if (this.email) {
       this.loadUser(this.email);
     }   
+    
     if (this.userId) {
       this.loadCv(this.userId);
+      
+      // S'abonner aux mises à jour du CV
+      this.cvService.cvUpdated.subscribe(updatedCv => {
+        if (updatedCv.userId === this.userId) {
+          this.cvData = updatedCv;
+          this.updateCvDataWithUserInfo();
+        }
+      });
     }
+    
     if (this.templates.length > 0) {
       const defaultTemplate = this.templates[0];
       this.selectTemplate(defaultTemplate);

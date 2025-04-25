@@ -79,8 +79,6 @@ popupTitle: string = '';
       return;
     }
 
-    
-  
     this.cvService.getCvByUserId(this.userId).subscribe(cv => {
       const idCv = cv?.id_cv;
       this.idCv = idCv ?? null;
@@ -249,12 +247,14 @@ popupTitle: string = '';
   // Form Submission
   onSubmit(): void {
     if (!this.userId) {
-      this.showAlert('Erreur', 'userId non trouvé !', 'error');
+      if (this.activeStep === 1) {
+        this.showAlert('Erreur', 'userId non trouvé !', 'error');
+      }
       return;
     }
   
     const technicalSkillsData = this.form.value.technicalSkills;
-    
+  
     const cvData: Cv = {
       id_cv: this.idCv ?? undefined,
       userId: this.userId,
@@ -264,10 +264,11 @@ popupTitle: string = '';
       langues: this.form.value.languages || []
     };
   
+    const currentStep = this.activeStep;
+  
     this.cvService.saveCv(this.userId, cvData).subscribe(
       (response: Cv) => {
-        // Affiche seulement dans la première étape
-        if (this.activeStep === 1) {
+        if (currentStep === 1) {
           this.showAlert('Succès', 'Votre CV a été enregistré avec succès !', 'success');
         }
         if (response.id_cv && !this.idCv) {
@@ -275,10 +276,13 @@ popupTitle: string = '';
         }
       },
       (error: any) => {
-        this.showAlert('Erreur', "Erreur lors de l'enregistrement du CV", 'error');
+        if (currentStep === 1) {
+          this.showAlert('Erreur', "Erreur lors de l'enregistrement du CV", 'error');
+        }
       }
     );
   }
+  
 
   private markAllAsTouched(): void {
     Object.values(this.form.controls).forEach(control => {
@@ -365,15 +369,20 @@ popupTitle: string = '';
     this.cvService.saveCv(this.userId!, cvData as Cv).subscribe({
       next: (res) => {
         this.showAlert(
-          'Titre ajouté !', 
-          'Rafraîchir la page SVP', 
+          'Succes !', 
+          'Titre ajouté avec succès', 
           'success'
         );
         
+        // Mettre à jour directement le titre dans le modèle sans recharger
         if (res.titreDeProfil) {
           this.titreDeProfilControl.setValue(res.titreDeProfil);
-          // Ajoutez cette ligne pour déclencher la mise à jour du template
-          this.cdr.detectChanges();
+          
+          // Émettre un événement pour informer le composant de visualisation
+          this.cvService.cvUpdated.next({
+            ...res,
+            titreDeProfil: res.titreDeProfil
+          });
         }
         
         if (res.id_cv && !this.idCv) {

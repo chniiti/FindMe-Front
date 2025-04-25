@@ -29,7 +29,7 @@ export class CertifDiplomeComponent {
       } else {
         Swal.fire({
           title: 'Format invalide',
-          text: 'Veuillez sélectionner uniquement des fichiers PDF.',
+          text: 'Veuillez sélectionner uniquement des fichiers PDF ou des images (JPG, PNG, JPEG, etc.).',
           icon: 'warning',
           confirmButtonText: 'Compris',
           confirmButtonColor: '#6c63ff',
@@ -56,8 +56,19 @@ export class CertifDiplomeComponent {
   }
 
   isValidFileType(file: File): boolean {
-    return file.type === 'application/pdf';
+    const allowedTypes = [
+      'application/pdf',
+      'image/png',
+      'image/jpeg',
+      'image/jpg',
+      'image/webp',
+      'image/gif',
+      'image/bmp',
+      'image/svg+xml'
+    ];
+    return allowedTypes.includes(file.type);
   }
+  
 
   onUpload(): void {
     if (this.diplomaFilesSelected.length > 0) {
