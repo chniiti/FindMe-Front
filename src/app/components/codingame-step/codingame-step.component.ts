@@ -61,6 +61,11 @@ export class CodingameStepComponent implements OnInit {
   elapsedTime: number = 0;
   intervalId: any;
   timeSpent: number = 0;
+  circleOffset: number = 0;
+  private totalTime: number = 15;
+  alertSound = new Audio('assets/sounds/alert_beep.wav');
+  private hasPlayedAlert = false;
+
 
 
   constructor(private codingameService: CodingameService , private authService: AuthService) {}
@@ -112,20 +117,38 @@ export class CodingameStepComponent implements OnInit {
   }
 
   startTimer() {
-    const TOTAL_TIME = 30;
-    this.elapsedTime = TOTAL_TIME;
+    this.elapsedTime = this.totalTime;
     this.timeSpent = 0;
+    this.updateCircle(); // ← initial circle
   
     this.intervalId = setInterval(() => {
       this.elapsedTime--;
       this.timeSpent++;
+      this.updateCircle(); // ← update circle per second
   
+      if (this.elapsedTime <= 5 && this.elapsedTime > 0) {
+        this.alertSound.play();
+      }
+      
+      
+      
+      
+    
       if (this.elapsedTime <= 0) {
         clearInterval(this.intervalId);
-        this.finishTest(); // auto-fin
+        this.finishTest(); // Fin automatique
       }
     }, 1000);
   }
+  
+  updateCircle() {
+    const radius = 15;
+    const totalCircumference = 2 * Math.PI * radius;
+    const progress = this.elapsedTime / this.totalTime;
+    this.circleOffset = totalCircumference * (1 - progress);
+  }
+  
+  
   
   
 
@@ -156,11 +179,14 @@ export class CodingameStepComponent implements OnInit {
 
   finishTest() {
     clearInterval(this.intervalId);
+    this.timeSpent = 15 - this.elapsedTime; // ← Calcule le vrai temps utilisé
+  
     this.codingameService.finishSession(this.sessionId!).subscribe((res) => {
       this.results = res;
       this.nextStep();
     });
   }
+  
 
   restartTest() {
     this.currentStep = 1;
@@ -169,13 +195,14 @@ export class CodingameStepComponent implements OnInit {
     this.results = [];
     this.currentQuestionIndex = 0;
     this.elapsedTime = 0;
+    this.hasPlayedAlert = false;
   }
 
   get currentQuestion() {
     return this.questions[this.currentQuestionIndex];
   }
 
- 
+
 
 
 }

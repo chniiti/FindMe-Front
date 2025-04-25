@@ -34,27 +34,45 @@
       </div>
 
       <!-- Étape 4 : Questions -->
-      <div *ngSwitchCase="4" class="step-content">
-        <h2>Étape 4 – Test technique</h2>
-        <div class="timer countdown">⏳ Temps restant : {{ elapsedTime }}s</div>
-
-      
-        <p class="question">{{ currentQuestion?.content }}</p>
-        <div class="options">
-          <label *ngFor="let opt of ['A', 'B', 'C', 'D']">
-            <input type="radio" [value]="opt" [(ngModel)]="userResponses[currentQuestion.id]">
-            {{ currentQuestion?.['option' + opt] }}
-          </label>
-        </div>
-      
-        <button (click)="submitCurrentAnswer()" class="next-btn">Question suivante →</button>
+<div *ngSwitchCase="4" class="step-content">
+  <div class="step-header">
+    <h2>Étape 4 – Test technique</h2>
+    <div class="timer-circle-container">
+      <svg class="progress-ring" width="70" height="70">
+        <circle
+          class="progress-ring__circle"
+          [attr.stroke]="elapsedTime <= 5 ? '#dc2626' : '#6366f1'"
+          stroke-width="6"
+          fill="transparent"
+          r="30"
+          cx="35"
+          cy="35"
+          [attr.stroke-dasharray]="188.4"
+          [attr.stroke-dashoffset]="circleOffset"
+        />
+      </svg>
+      <div class="timer-text" [ngClass]="{ 'danger': elapsedTime <= 5 }">
+        {{ elapsedTime }}s
       </div>
-      
+    </div>
+  </div>
+
+  <p class="question">{{ currentQuestion?.content }}</p>
+  <div class="options">
+    <label *ngFor="let opt of ['A', 'B', 'C', 'D']">
+      <input type="radio" [value]="opt" [(ngModel)]="userResponses[currentQuestion.id]">
+      {{ currentQuestion?.['option' + opt] }}
+    </label>
+  </div>
+
+  <button (click)="submitCurrentAnswer()" class="next-btn">Question suivante →</button>
+</div>
 
       <!-- Étape 5 : Résultats -->
       <div *ngSwitchCase="5" class="step-content">
         <h2>🎉 Résultats</h2>
-        <p>Durée : {{ timeSpent }} secondes</p>
+        <p>⏱️ Vous avez complété le test en <strong>{{ timeSpent }}</strong> secondes</p>
+
 
         <table class="result-table">
           <tr><th>Framework</th><th>Score</th></tr>
