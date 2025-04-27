@@ -1,16 +1,15 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-
+import { Component, EventEmitter, OnInit, Output, OnDestroy } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { AnswerRequest, CodingameService, StartSessionRequest } from '../../services/codingame.service';
-
 
 @Component({
   selector: 'app-codingame-step',
   templateUrl: './codingame-step.component.html',
   styleUrls: ['./codingame-step.component.scss']
 })
-export class CodingameStepComponent implements OnInit {
+export class CodingameStepComponent implements OnInit, OnDestroy {
   @Output() finish = new EventEmitter<void>();
+  @Output() resultsChange = new EventEmitter<any[]>();
 
   steps = [
     'Niveau',
@@ -26,8 +25,6 @@ export class CodingameStepComponent implements OnInit {
     { id: 3, label: 'Expert : 5 ans et +' }
   ];
   
-
-
   domains = [
     { id: 1, name: 'Front-end' },
     { id: 2, name: 'Back-end' },
@@ -65,12 +62,26 @@ export class CodingameStepComponent implements OnInit {
   private totalTime: number = 15;
   alertSound = new Audio('assets/sounds/alert_beep.wav');
   private hasPlayedAlert = false;
+  
+  isLoading = false;
+  errorMessage = '';
+  totalQuestions = 0;
+  answeredQuestions = 0;
+  progressPercentage = 0;
 
+  constructor(private codingameService: CodingameService, private authService: AuthService) {}
 
+  ngOnInit(): void {
+    if (!this.authService.isAuthenticated()) {
+      this.errorMessage = "Veuillez vous connecter pour accéder au test technique.";
+    }
+  }
 
-  constructor(private codingameService: CodingameService , private authService: AuthService) {}
-
-  ngOnInit(): void {}
+  ngOnDestroy(): void {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+  }
 
   selectLevel(levelId: number) {
     this.levelId = levelId;
@@ -97,10 +108,11 @@ export class CodingameStepComponent implements OnInit {
 
   startSession() {
     if (!this.levelId || !this.domainId) {
-      alert("Veuillez sélectionner un niveau et un domaine.");
+      this.errorMessage = "Veuillez sélectionner un niveau et un domaine.";
       return;
     }
     
+    this.isLoading = true;
     console.log('✅ userId utilisé :', this.authService.getUserId());
 
     const request: StartSessionRequest = {
@@ -108,87 +120,147 @@ export class CodingameStepComponent implements OnInit {
       domainId: this.domainId
     };
 
-    this.codingameService.startSession(request).subscribe((session) => {
-      this.sessionId = session.id;
-      this.startTimer();
-      this.getQuestions();
-      this.nextStep(); // Étape 4
+    this.codingameService.startSession(request).subscribe({
+      next: (session) => {
+        this.sessionId = session.id;
+        this.getQuestions();
+      },
+      error: (error) => {
+        this.isLoading = false;
+        this.errorMessage = "Erreur lors du démarrage de la session. Veuillez réessayer.";
+        console.error('Erreur de session:', error);
+      }
     });
   }
 
-  startTimer() {
-    this.elapsedTime = this.totalTime;
+  startGlobalTimer() {
+    this.elapsedTime = this.totalTime; // Commence à 15
     this.timeSpent = 0;
-    this.updateCircle(); // ← initial circle
+    this.hasPlayedAlert = false;
+    this.updateCircle();
   
     this.intervalId = setInterval(() => {
-      this.elapsedTime--;
+      this.elapsedTime--; // Descend de 15 vers 0
       this.timeSpent++;
-      this.updateCircle(); // ← update circle per second
+      this.updateCircle();
   
-      if (this.elapsedTime <= 5 && this.elapsedTime > 0) {
-        this.alertSound.play();
+      if (this.elapsedTime <= 5 && this.elapsedTime > 0 && !this.hasPlayedAlert) {
+        this.alertSound.play().catch(err => console.error('Erreur audio:', err));
+        this.hasPlayedAlert = true;
       }
-      
-      
-      
-      
-    
+  
       if (this.elapsedTime <= 0) {
         clearInterval(this.intervalId);
-        this.finishTest(); // Fin automatique
+        this.finishTest(); //  directement on finit le test
       }
+      
     }, 1000);
   }
   
+  
+  
   updateCircle() {
-    const radius = 15;
-    const totalCircumference = 2 * Math.PI * radius;
-    const progress = this.elapsedTime / this.totalTime;
-    this.circleOffset = totalCircumference * (1 - progress);
+    const radius = 30;
+    const circumference = 2 * Math.PI * radius;
+    const progress = this.elapsedTime / this.totalTime; 
+    this.circleOffset = circumference * (1 - progress);
   }
   
   
-  
-  
-
   getQuestions() {
-    if (!this.levelId || !this.domainId || !this.frameworkId) return;
+    if (!this.levelId || !this.domainId || !this.frameworkId) {
+      this.isLoading = false;
+      this.errorMessage = "Paramètres manquants pour charger les questions.";
+      return;
+    }
+    
     this.codingameService.getQuestions(this.levelId, this.domainId, this.frameworkId)
-      .subscribe((qs) => {
-        this.questions = qs;
+      .subscribe({
+        next: (qs) => {
+          if (!qs || qs.length === 0) {
+            this.isLoading = false;
+            this.errorMessage = "Aucune question disponible pour cette combinaison.";
+            return;
+          }
+          
+          this.questions = qs;
+          this.totalQuestions = qs.length;
+          this.isLoading = false;
+          this.nextStep();
+          this.startGlobalTimer();
+        },
+        error: (error) => {
+          this.isLoading = false;
+          this.errorMessage = "Erreur lors du chargement des questions. Veuillez réessayer.";
+          console.error('Erreur de chargement des questions:', error);
+        }
       });
   }
 
-  submitCurrentAnswer() {
-    const question = this.questions[this.currentQuestionIndex];
-    const response = this.userResponses[question.id];
-
+  submitCurrentAnswer(isTimeout: boolean = false) {
+    if (!this.currentQuestion) {
+      console.error('Question courante non définie');
+      return;
+    }
+  
+    const question = this.currentQuestion;
+    const response = this.userResponses[question.id] || '';
+  
     const answer: AnswerRequest = {
       questionId: question.id,
       userResponse: response
     };
-
-    this.codingameService.submitAnswer(this.sessionId!, answer).subscribe(() => {
-      this.currentQuestionIndex++;
-      if (this.currentQuestionIndex >= this.questions.length) {
-        this.finishTest();
+  
+    this.codingameService.submitAnswer(this.sessionId!, answer).subscribe({
+      next: () => {
+        this.answeredQuestions++;
+        this.progressPercentage = (this.answeredQuestions / this.totalQuestions) * 100;
+        this.currentQuestionIndex++;
+        if (this.currentQuestionIndex >= this.questions.length) {
+          this.finishTest(); // test fini
+        }
+      },
+      error: (error) => {
+        console.error('Erreur réponse:', error);
+        this.currentQuestionIndex++;
+        if (this.currentQuestionIndex >= this.questions.length) {
+          this.finishTest();
+        }
       }
     });
   }
+  
 
   finishTest() {
+    if (!this.sessionId) {
+      this.errorMessage = "Session invalide. Veuillez redémarrer le test.";
+      return;
+    }
+    
     clearInterval(this.intervalId);
-    this.timeSpent = 15 - this.elapsedTime; // ← Calcule le vrai temps utilisé
+    this.timeSpent = Math.max(1, this.totalTime - this.elapsedTime);
+    this.isLoading = true;
   
-    this.codingameService.finishSession(this.sessionId!).subscribe((res) => {
-      this.results = res;
-      this.nextStep();
+    this.codingameService.finishSession(this.sessionId).subscribe({
+      next: (res) => {
+        this.results = res;
+        this.resultsChange.emit(res);
+        this.nextStep();
+        this.isLoading = false;
+      },
+      error: (error) => {
+        this.isLoading = false;
+        this.errorMessage = "Erreur lors de la finalisation du test. Veuillez réessayer.";
+        console.error('Erreur de finalisation:', error);
+      }
     });
   }
   
-
   restartTest() {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+    
     this.currentStep = 1;
     this.questions = [];
     this.userResponses = {};
@@ -196,13 +268,16 @@ export class CodingameStepComponent implements OnInit {
     this.currentQuestionIndex = 0;
     this.elapsedTime = 0;
     this.hasPlayedAlert = false;
+    this.errorMessage = '';
+    this.levelId = null;
+    this.domainId = null;
+    this.frameworkId = null;
+    this.sessionId = null;
+    this.answeredQuestions = 0;
+    this.progressPercentage = 0;
   }
 
   get currentQuestion() {
     return this.questions[this.currentQuestionIndex];
   }
-
-
-
-
 }
