@@ -238,22 +238,37 @@ export class CarteProfilCandiatComponent implements OnInit {
   }
 
   saveBlock(block: string): void {
+    if (!this.userData) return;
+  
     if (block === 'Titre') {
       this.isSavedTitre = true;
       this.isEditingTitle = false;
-      this.updateUserData();
+      this.userData.nomSociete = this.profileTitre;
     } else if (block === 'contact') {
       this.isSavedContact = true;
       this.isEditingContact = false;
-      this.updateUserData();
+      this.userData.email = this.profileEmail;  // 🔵 très important !
+      this.userData.phone = this.profilePhone;
+      this.userData.linkedinUrl = this.profileLinkedIn;
     } else if (block === 'location') {
       this.isSavedLocation = true;
       this.isEditingLocation = false;
-      this.updateUserData();
+      this.userData.address = this.profileLocation;
     } else if (block === 'personal') {
       this.isSavedPersonal = true;
       this.isEditingPersonal = false;
-      this.updateUserData();
+  
+      const names = this.profileName.trim().split(' ');
+      this.userData.firstName = names[0] || '';
+      this.userData.lastName = names.slice(1).join(' ') || '';
+      this.userData.dateOfBirth = this.profileBirthDate as any;
+      this.userData.sexe = this.profileDescription;
+      this.userData.email = this.profileEmail; // 🔵 ici aussi !
     }
+  
+    // ✅ Important : appel après avoir bien mis à jour tous les champs
+    this.updateUserData();
   }
+  
+  
 }
