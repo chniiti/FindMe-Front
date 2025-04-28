@@ -19,7 +19,7 @@ export class AuthService {
   private authStateSubject = new BehaviorSubject<boolean>(false);
   authStateChange = this.authStateSubject.asObservable();
 
-  constructor(private http:HttpClient) {
+  constructor(private http: HttpClient) {
     // Initialize auth state and role on service startup
     if (this.isAuthenticated()) {
       this.authStateSubject.next(true);
@@ -87,15 +87,15 @@ export class AuthService {
   //   try {
   //     const userId = this.getUserId();
   //     console.log('User ID:', userId); // Debug 1
-      
+  //     
   //     if (!userId) return '';
-      
+  //     
   //     const user = await this.http.get<User>(`/api/users/${userId}`).toPromise();
   //     console.log('User data from API:', user); // Debug 2
-      
+  //     
   //     const fullName = `${user?.firstName || ''}${user?.lastName || ''}`;
   //     console.log('Generated full name:', fullName); // Debug 3
-      
+  //     
   //     return fullName;
   //   } catch (error) {
   //     console.error('Error fetching user data:', error);
@@ -103,38 +103,48 @@ export class AuthService {
   //   }
   // }
 
-  // auth.service.ts
-async getUserFullName(): Promise<string> {
-  try {
-    // First try to get from token
-    const token = this.getDecodedToken();
-    if (token?.firstName && token?.lastName) {
-      return `${token.firstName} ${token.lastName}`.trim();
+  async getUserFullName(): Promise<string> {
+    try {
+      // First try to get from token
+      const token = this.getDecodedToken();
+      if (token?.firstName && token?.lastName) {
+        return `${token.firstName} ${token.lastName}`.trim();
+      }
+  
+      // Fallback to API call using email if name is not in token
+      const email = this.getEmail();
+      if (email) {
+        // Use the correct API endpoint to fetch user by email
+        const user = await this.http.get<User>(`https://find-me.2.1-user.dpc.com.tn/api/v1/users/email/${email}`).toPromise();
+        
+        if (!user) {
+          throw new Error('User data not found');
+        }
+        
+        return `${user.firstName || ''} ${user.lastName || ''}`.trim();
+      }
+  
+      // If no email is found in the token, fallback to userId logic (for completeness)
+      const userId = this.getUserId();
+      if (!userId) return '';
+      
+      const user = await this.http.get<User>(`https://find-me.2.1-user.dpc.com.tn/api/v1/users/${userId}`).toPromise();
+      
+      if (!user) {
+        throw new Error('User data not found');
+      }
+      
+      return `${user.firstName || ''} ${user.lastName || ''}`.trim();
+      
+    } catch (error) {
+      console.error('Error getting user full name:', error);
+      
+      // Final fallback - use email prefix if the API fails
+      const email = this.getEmail();
+      return email?.split('@')[0] || 'CV';
     }
-
-    // Fallback to API call
-    const userId = this.getUserId();
-    if (!userId) return '';
-    
-    // Use the correct API endpoint
-    const user = await this.http.get<User>(`https://find-me.2.1-user.dpc.com.tn/api/v1/users/${userId}`).toPromise();
-    
-    if (!user) {
-      throw new Error('User data not found');
-    }
-    
-    return `${user.firstName || ''} ${user.lastName || ''}`.trim();
-    
-  } catch (error) {
-    console.error('Error getting user full name:', error);
-    
-    // Final fallback - use email prefix
-    const email = this.getEmail();
-    return email?.split('@')[0] || 'CV';
   }
-}
-
-
+  
   getEmailFromToken(): string {
     const token = this.getToken();
     if (token) {
@@ -143,7 +153,6 @@ async getUserFullName(): Promise<string> {
     }
     return '';
   }
-  
 
   // Logout method: clear token and notify logout
   logout(): void {
