@@ -1,4 +1,4 @@
-<!-- Notification Toast -->
+<!-- Notification Toast - Design amélioré -->
 <div class="toast-container" *ngIf="showToast">
   <div class="toast toast-{{toastType}}">
     <div class="toast-icon">
@@ -8,20 +8,20 @@
       <p class="toast-message">{{ toastMessage }}</p>
     </div>
     <button class="toast-close" (click)="hideToast()">
-      &times;
+      ×
     </button>
   </div>
 </div>
 
 <div class="card-container">
-  <!-- Popup Alert -->
+  <!-- Popup Alert - Design amélioré -->
 <div *ngIf="showPopup" class="custom-popup" [class.success]="popupType === 'success'" [class.error]="popupType === 'error'">
   <div class="popup-header">
     <div class="popup-icon">
       <i class="fas" [class.fa-check-circle]="popupType === 'success'" [class.fa-exclamation-circle]="popupType === 'error'"></i>
     </div>
     <h3 class="popup-title">{{popupTitle}}</h3>
-    <button class="popup-close" (click)="closePopup()">&times;</button>
+    <button class="popup-close" (click)="closePopup()">×</button>
   </div>
   <div class="popup-body">
     <p>{{popupMessage}}</p> 
@@ -30,289 +30,303 @@
 </div>
 
   <div class="card-content">
-    <!-- Steps Container -->
+    <!-- En-tête de la page -->
+    <div class="page-header">
+      <h2 class="page-title">Créez votre CV professionnel</h2>
+      <p class="page-subtitle">Complétez les informations ci-dessous pour générer un CV qui vous représente</p>
+    </div>
+    
+    <!-- Steps Container - Design amélioré -->
     <div class="steps-container relative mb-8">
-      <div class="flex justify-between relative">
+      <div class="steps-wrapper">
         <div *ngFor="let step of steps; let i = index" class="step-item"
-             [class.active]="activeStep === step.number" (click)="goToStep(step.number)">
-
+             [class.active]="activeStep === step.number" 
+             [class.completed]="activeStep > step.number"
+             (click)="goToStep(step.number)">
           <div class="step-circle">
-            {{ step.number }}
+            <span *ngIf="activeStep <= step.number">{{ step.number }}</span>
+            <i *ngIf="activeStep > step.number" class="fas fa-check"></i>
           </div>
- 
           <div class="step-description">
             {{ step.description }}
           </div>
-
           <div *ngIf="i < steps.length - 1" class="step-connector"></div>
         </div>
       </div>
     </div>
 
     <!-- Form Content -->
-    <form [formGroup]="form" (ngSubmit)="onSubmit()">
-
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="cv-form">
       <!-- Step 1 - Page 1 & 2: Academic Formations, Technical Skills, Professional Experiences & Languages -->
       <div *ngIf="activeStep === 1" class="form-step">
         <!-- Page 1: Academic Formations & Technical Skills -->
-        <div *ngIf="currentPage === 1">
+        <div *ngIf="currentPage === 1" class="form-page">
           <!-- Academic Formations -->
-          <div formArrayName="academicFormations" class="mb-8">
-            <div class="flex justify-between mb-2">
-              <h3 class="text-lg font-semibold text-gray-700 mb-0">Formation Académique</h3>
+          <div formArrayName="academicFormations" class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Formation Académique</h3>
               <button type="button" class="btn-add" (click)="addAcademicFormation()">
-                <span class="mr-1">+</span> Ajouter une formation
+                <i class="fas fa-plus-circle"></i> Ajouter une formation
               </button>
             </div>
             <hr class="separator-line">
+            
             <div *ngFor="let formation of academicFormations.controls; let i = index"
-                 class="formation-group mb-4 p-4 border rounded">
+                 class="form-card">
               <div [formGroupName]="i">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <!-- Form Fields -->
-                  <div>
-                    <label>Date de début</label>
-                    <input type="date" formControlName="dateDebut">
-                  </div>
-                  <div>
-                    <label>Date de fin</label>
-                    <input type="date" formControlName="dateFin">
-                  </div>
-                  <div>
-                    <label>Université</label>
-                    <input type="text" formControlName="university">
-                  </div>
-                  <div>
-                    <label>Diplôme</label>
-                    <input type="text" formControlName="diplome">
-                  </div>
-                  <!-- Repeat for other fields -->
-                </div>
-                <div class="flex justify-end mt-2">
+                <div class="form-card-header">
+                  <span class="form-card-title">Formation #{{i+1}}</span>
                   <button type="button" class="btn-remove" (click)="removeAcademicFormation(i)">
-                    <span class="mr-1">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                           class="feather feather-trash-2 w-4 h-4">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <path d="M9 9v6m6-6v6"></path>
-                      </svg>
-                    </span> Supprimer
+                    <i class="fas fa-trash-alt"></i>
                   </button>
                 </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Form Fields -->
+                  <div class="form-group">
+                    <label>Date de début</label>
+                    <input type="date" formControlName="dateDebut" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label>Date de fin</label>
+                    <input type="date" formControlName="dateFin" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label>Université</label>
+                    <input type="text" formControlName="university" class="form-control" placeholder="Ex: Université de Paris">
+                  </div>
+                  <div class="form-group">
+                    <label>Diplôme</label>
+                    <input type="text" formControlName="diplome" class="form-control" placeholder="Ex: Master en Informatique">
+                  </div>
+                </div>
               </div>
+            </div>
+            
+            <div *ngIf="academicFormations.controls.length === 0" class="empty-state">
+              <i class="fas fa-graduation-cap empty-icon"></i>
+              <p>Aucune formation académique ajoutée</p>
+              <button type="button" class="btn-add-empty" (click)="addAcademicFormation()">
+                <i class="fas fa-plus-circle"></i> Ajouter une formation
+              </button>
             </div>
           </div>
 
           <!-- Technical Skills -->
-          <div class="technical-skills mt-8" formGroupName="technicalSkills">
-            <div class="flex justify-between mb-2">
-              <h3 class="text-lg font-semibold text-gray-700 mb-0">Compétences Techniques</h3>
+          <div class="section-container" formGroupName="technicalSkills">
+            <div class="section-header">
+              <h3 class="section-title">Compétences Techniques</h3>
             </div>
             <hr class="separator-line">
+            
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- Skills Inputs -->
-              <div>
+              <div class="form-group">
                 <label>Langages de balisage</label>
-                <input type="text" formControlName="langageBallsage">
+                <input type="text" formControlName="langageBallsage" class="form-control" placeholder="Ex: HTML, XML, Markdown">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Langages de programmation</label>
-                <input type="text" formControlName="languageProgrammation">
+                <input type="text" formControlName="languageProgrammation" class="form-control" placeholder="Ex: JavaScript, Python, Java">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Frameworks</label>
-                <input type="text" formControlName="framework">
+                <input type="text" formControlName="framework" class="form-control" placeholder="Ex: Angular, React, Vue.js">
               </div>
-              <div>
-                <label>Bibliotheque</label>
-                <input type="text" formControlName="bibliotheque">
+              <div class="form-group">
+                <label>Bibliothèques</label>
+                <input type="text" formControlName="bibliotheque" class="form-control" placeholder="Ex: jQuery, Bootstrap, Material UI">
               </div>
-              <div>
-                <label>Apis</label>
-                <input type="text" formControlName="api">
+              <div class="form-group">
+                <label>APIs</label>
+                <input type="text" formControlName="api" class="form-control" placeholder="Ex: REST, GraphQL, WebSockets">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Base de données</label>
-                <input type="text" formControlName="db">
+                <input type="text" formControlName="db" class="form-control" placeholder="Ex: MySQL, MongoDB, PostgreSQL">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Système d'exploitation</label>
-                <input type="text" formControlName="systemExploitation">
+                <input type="text" formControlName="systemExploitation" class="form-control" placeholder="Ex: Windows, Linux, macOS">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Conception</label>
-                <input type="text" formControlName="conception">
+                <input type="text" formControlName="conception" class="form-control" placeholder="Ex: UML, Wireframing, Prototyping">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Méthodologie</label>
-                <input type="text" formControlName="methodologie">
+                <input type="text" formControlName="methodologie" class="form-control" placeholder="Ex: Agile, Scrum, Kanban">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Design Pattern</label>
-                <input type="text" formControlName="designPattern">
+                <input type="text" formControlName="designPattern" class="form-control" placeholder="Ex: MVC, Singleton, Observer">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Architecture</label>
-                <input type="text" formControlName="architechture">
+                <input type="text" formControlName="architechture" class="form-control" placeholder="Ex: Microservices, SOA, Serverless">
               </div>
-              <div>
+              <div class="form-group">
                 <label>Outils</label>
-                <input type="text" formControlName="outils">
+                <input type="text" formControlName="outils" class="form-control" placeholder="Ex: Git, Docker, Jenkins">
               </div>
-              <!-- Repeat for other skills -->
             </div>
-            <div class="flex justify-end mt-2">
+            
+            <div class="form-actions">
               <button type="button" class="btn-primary" (click)="goToNextPage()">
-                Suivant
+                <span>Suivant</span>
+                <i class="fas fa-arrow-right"></i>
               </button>
             </div>
           </div>
         </div>
 
         <!-- Page 2: Professional Experiences & Languages -->
-        <div *ngIf="currentPage === 2">
+        <div *ngIf="currentPage === 2" class="form-page">
           <!-- Professional Experiences -->
-          <div formArrayName="professionalExperiences" class="mb-8">
-            <div class="flex justify-between mb-2">
-              <h3 class="text-lg font-semibold text-gray-700 mb-0">Expériences Professionnelles</h3>
+          <div formArrayName="professionalExperiences" class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Expériences Professionnelles</h3>
               <button type="button" class="btn-add" (click)="addProfessionalExperience()">
-                <span class="mr-1">+</span> Ajouter une expérience
+                <i class="fas fa-plus-circle"></i> Ajouter une expérience
               </button>
             </div>
             <hr class="separator-line">
+            
             <div *ngFor="let experience of professionalExperiences.controls; let i = index"
-                 class="formation-group mb-4 p-4 border rounded">
+                 class="form-card">
               <div [formGroupName]="i">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <!-- Form Fields -->
-                  <div>
-                    <label>Date de début</label>
-                    <input type="date" formControlName="dateDebut">
-                  </div>
-                  <div>
-                    <label>Date de fin</label>
-                    <input type="date" formControlName="dateFin">
-                  </div>
-                  <div>
-                    <label>Titre du poste</label>
-                    <input type="text" formControlName="poste">
-                  </div>
-                  <div>
-                    <label>Nom du projet</label>
-                    <input type="text" formControlName="nomProjet">
-                  </div>
-                  <div>
-                    <label>Entreprise</label>
-                    <input type="text" formControlName="entreprise">
-                  </div>
-                  <div>
-                    <label>Client</label>
-                    <textarea formControlName="client"></textarea>
-                  </div>
-                  <div>
-                    <label>Equipe</label>
-                    <textarea formControlName="equipe"></textarea>
-                  </div>
-                  <div>
-                    <label>Travil réalise</label>
-                    <textarea formControlName="travailRealise"></textarea>
-                  </div>
-                  <div>
-                    <label>Environnement</label>
-                    <textarea formControlName="environnement"></textarea>
-                  </div>
-                  <div>
-                    <label>Description</label>
-                    <textarea formControlName="description"></textarea>
-                  </div>
-                  
-                  <!-- Repeat for other fields -->
-                </div>
-                <div class="flex justify-end mt-2">
+                <div class="form-card-header">
+                  <span class="form-card-title">Expérience #{{i+1}}</span>
                   <button type="button" class="btn-remove" (click)="removeProfessionalExperience(i)">
-                    <span class="mr-1">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                           class="feather feather-trash-2 w-4 h-4">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <path d="M9 9v6m6-6v6"></path>
-                      </svg>
-                    </span> Supprimer
+                    <i class="fas fa-trash-alt"></i>
                   </button>
                 </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <!-- Form Fields -->
+                  <div class="form-group">
+                    <label>Date de début</label>
+                    <input type="date" formControlName="dateDebut" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label>Date de fin</label>
+                    <input type="date" formControlName="dateFin" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label>Titre du poste</label>
+                    <input type="text" formControlName="poste" class="form-control" placeholder="Ex: Développeur Full Stack">
+                  </div>
+                  <div class="form-group">
+                    <label>Nom du projet</label>
+                    <input type="text" formControlName="nomProjet" class="form-control" placeholder="Ex: Plateforme e-commerce">
+                  </div>
+                  <div class="form-group">
+                    <label>Entreprise</label>
+                    <input type="text" formControlName="entreprise" class="form-control" placeholder="Ex: Tech Solutions Inc.">
+                  </div>
+                  <div class="form-group">
+                    <label>Client</label>
+                    <textarea formControlName="client" class="form-control" placeholder="Ex: Société internationale dans le secteur bancaire"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Équipe</label>
+                    <textarea formControlName="equipe" class="form-control" placeholder="Ex: Équipe de 5 développeurs, 1 designer UX/UI"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Travail réalisé</label>
+                    <textarea formControlName="travailRealise" class="form-control" placeholder="Ex: Développement du module de paiement en ligne"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Environnement</label>
+                    <textarea formControlName="environnement" class="form-control" placeholder="Ex: Angular, Node.js, MongoDB, AWS"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label>Description</label>
+                    <textarea formControlName="description" class="form-control" placeholder="Ex: Projet de refonte complète d'une application existante"></textarea>
+                  </div>
+                </div>
               </div>
+            </div>
+            
+            <div *ngIf="professionalExperiences.controls.length === 0" class="empty-state">
+              <i class="fas fa-briefcase empty-icon"></i>
+              <p>Aucune expérience professionnelle ajoutée</p>
+              <button type="button" class="btn-add-empty" (click)="addProfessionalExperience()">
+                <i class="fas fa-plus-circle"></i> Ajouter une expérience
+              </button>
             </div>
           </div>
 
           <!-- Languages -->
-          <div formArrayName="languages" class="mb-8">
-            <div class="flex justify-between mb-2">
-              <h3 class="text-lg font-semibold text-gray-700 mb-0">Langues</h3>
+          <div formArrayName="languages" class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Langues</h3>
               <button type="button" class="btn-add" (click)="addLanguage()">
-                <span class="mr-1">+</span> Ajouter une langue
+                <i class="fas fa-plus-circle"></i> Ajouter une langue
               </button>
             </div>
             <hr class="separator-line">
-            <div *ngFor="let language of languages.controls; let i = index"
-                 class="formation-group mb-4 p-4 border rounded">
-              <div [formGroupName]="i">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <!-- Form Fields -->
-                  <div>
-                    <label>Langue</label>
-                    <select formControlName="name">
-                      <option [ngValue]="''" disabled>Choisir une langue</option>
-                      <option *ngFor="let lang of languageList" [value]="lang">{{ lang }}</option>
-                    </select>
+            
+            <div class="languages-grid">
+              <div *ngFor="let language of languages.controls; let i = index"
+                   class="language-card">
+                <div [formGroupName]="i">
+                  <div class="language-card-content">
+                    <div class="form-group">
+                      <label>Langue</label>
+                      <select formControlName="name" class="form-control">
+                        <option [ngValue]="''" disabled>Choisir une langue</option>
+                        <option *ngFor="let lang of languageList" [value]="lang">{{ lang }}</option>
+                      </select>
+                    </div>
+                    
+                    <div class="form-group">
+                      <label>Niveau</label>
+                      <select formControlName="niveau" class="form-control">
+                        <option [ngValue]="''" disabled>Choisir un niveau</option>
+                        <option *ngFor="let level of levels" [value]="level">{{ level }}</option>
+                      </select>
+                    </div>
                   </div>
-                  
-                  <div>
-                    <label>Niveau</label>
-                    <select formControlName="niveau">
-                      <option [ngValue]="''" disabled>Choisir un niveau</option>
-                      <option *ngFor="let level of levels" [value]="level">{{ level }}</option>
-                    </select>
-                  </div>
-                  
-                  <!-- Repeat for other fields -->
-                </div>
-                <div class="flex justify-end mt-2">
-                  <button type="button" class="btn-remove" (click)="removeLanguage(i)">
-                    <span class="mr-1">
-                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                           class="feather feather-trash-2 w-4 h-4">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <path d="M9 9v6m6-6v6"></path>
-                      </svg>
-                    </span> Supprimer
+                  <button type="button" class="btn-remove-language" (click)="removeLanguage(i)">
+                    <i class="fas fa-times"></i>
                   </button>
                 </div>
               </div>
             </div>
+            
+            <div *ngIf="languages.controls.length === 0" class="empty-state">
+              <i class="fas fa-language empty-icon"></i>
+              <p>Aucune langue ajoutée</p>
+              <button type="button" class="btn-add-empty" (click)="addLanguage()">
+                <i class="fas fa-plus-circle"></i> Ajouter une langue
+              </button>
+            </div>
           </div>
 
           <!-- Navigation Buttons -->
-          <div class="form-actions mt-8 flex justify-between">
+          <div class="form-actions">
             <button type="button" class="btn-secondary" (click)="goToPreviousPage()">
-              Précédent
+              <i class="fas fa-arrow-left"></i>
+              <span>Précédent</span>
             </button>
 
-            <button type="button" class="btn-primary" (click)="goToStep(activeStep + 1)">
-              Suivant
-            </button>
-            
-                          <button type="submit" class="btn-primary">Enregistrer le CV</button>
-
-          
+            <div class="right-buttons">
+              <button type="button" class="btn-primary" (click)="goToStep(activeStep + 1)">
+                <span>Suivant</span>
+                <i class="fas fa-arrow-right"></i>
+              </button>
+              
+              <button type="submit" class="btn-success">
+                <i class="fas fa-save"></i>
+                <span>Enregistrer le CV</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
 
     <!-- Step 2 - model cv Beehive -->
-    <div *ngIf="activeStep === 2" formArrayName="languages" class="step-4-container">  
+    <div *ngIf="activeStep === 2" class="step-container">  
       <div class="header-row">
         <!-- Partie gauche : Label + input + bouton Ajouter -->
         <div class="left-part">
@@ -342,43 +356,49 @@
       
         <!-- Partie droite : Bouton Télécharger -->
         <div class="right-part">
-          <button class="action-button download-button" (click)="generateCV()" >
-            Télécharger Votre CV
+          <button class="action-button download-button" (click)="generateCV()">
+            <span>Télécharger Votre CV</span>
             <i class="fas fa-download"></i>
           </button>
           
         </div>
       </div>
       
-      <app-model-cv></app-model-cv>
+      <div class="cv-preview-container">
+        <app-model-cv></app-model-cv>
+      </div>
     </div>
 
       
       <!-- Step 3 - CodingGame -->
-      <div *ngIf="activeStep === 3" class="step-4-container">    
-        <div class="cv-preview">
+      <div *ngIf="activeStep === 3" class="step-container">    
+        <div class="codingame-container">
           <app-codingame-step (finish)="goToStep(4)"></app-codingame-step>
         </div>
       </div>
 
 
       <!-- Step 4 - diplome+certif -->
-      <div *ngIf="activeStep === 4">
-        <app-certif-diplome></app-certif-diplome>
-        <!-- Contenu de l'étape 2 si nécessaire -->
+      <div *ngIf="activeStep === 4" class="step-container">
+        <div class="certif-container">
+          <app-certif-diplome></app-certif-diplome>
+        </div>
       </div>
 
            
       <!-- Navigation Buttons -->
       <div class="form-actions mt-8 flex justify-between" *ngIf="activeStep !== 1">
         <button *ngIf="activeStep > 1" type="button" class="btn-secondary" (click)="goToStep(activeStep - 1)">
-          Précédent
+          <i class="fas fa-arrow-left"></i>
+          <span>Précédent</span>
         </button>
 
         <button *ngIf="activeStep < steps.length" type="button" class="btn-primary"
             (click)="goToStep(activeStep + 1)">
-          Suivant
+          <span>Suivant</span>
+          <i class="fas fa-arrow-right"></i>
         </button>
       </div>
     </form>
+  </div>
 </div>
