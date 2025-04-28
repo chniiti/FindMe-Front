@@ -5,7 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-mission-details',
   templateUrl: './mission-details.component.html',
-  styleUrl: './mission-details.component.scss'
+  styleUrls: ['./mission-details.component.scss']
 })
 export class MissionDetailsComponent {
   showPostulerCard: boolean = false;

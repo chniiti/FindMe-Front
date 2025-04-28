@@ -1,163 +1,176 @@
-<div class="Container">
-<div class="page-container">
+<div class="container-fluid mission-details-container">
+  <div class="page-container">
     <!-- Left Sidebar -->
     <div class="sidebar">
-      <div class="card">
+      <div class="card company-card">
         <div class="flex-center">
-          <img [src]="jobs[0].logo"  alt="img Logo" class="logo-img">
+          <img [src]="jobs[0]?.logo" alt="Logo Entreprise" class="logo-img">
         </div>
-
-        <h3 class="text-md text-gray-700 font-semibold mb-2">Informations</h3>
+        <h2 class="company-name">{{ jobs[0]?.company }}</h2>
         
-        <p class="text-sm text-gray-600"><span class="font-bold">Date de début:</span> {{ jobs[0]?.date_debut | date:'yyyy-MM-dd' }}</p>
-        <!-- <p class="text-sm text-gray-600"><span class="font-bold">Entreprise:</span> {{ jobs[0]?.company }}</p> -->
-        <!-- <p class="text-sm text-gray-600"><span class="font-bold">Durée de la mission:</span> 
-          {{ jobs[0]?.date_fin - jobs[0]?.date_debut }}
-        </p> -->
-        <p class="text-sm text-gray-600"><span class="font-bold">Années d'expériences requises:</span> {{ jobs[0]?.experience }}</p>
-        <p class="text-sm text-gray-600"><span class="font-bold">Salaire:</span> {{ jobs[0]?.salary }} TND</p>
-        <!-- <p class="text-sm text-gray-600"><span class="font-bold">Statut:</span> {{ jobs[0]?.statut }}</p> -->
-        <p class="text-sm text-gray-600"><span class="font-bold">Type Contrat:</span> {{ jobs[0]?.type }}</p>
-        <p class="text-sm text-gray-600"><span class="font-bold">Ville:</span> {{ jobs[0]?.location }}</p>
-        <p class="text-sm text-gray-600"><span class="font-bold">Nombre de recruteurs:</span> {{ jobs[0]?.nbre_recruteurs }}</p>
-       
+        <div class="divider"></div>
+        
+        <h3 class="section-title">Informations clés</h3>
+        
+        <div class="info-grid">
+          <div class="info-item">
+            <i class="fas fa-calendar-alt info-icon"></i>
+            <div>
+              <span class="info-label">Date de début</span>
+              <span class="info-value">{{ jobs[0]?.date_debut | date:'dd MMM yyyy' }}</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-briefcase info-icon"></i>
+            <div>
+              <span class="info-label">Type de contrat</span>
+              <span class="info-value">{{ jobs[0]?.type }}</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-user-clock info-icon"></i>
+            <div>
+              <span class="info-label">Expérience requise</span>
+              <span class="info-value">{{ jobs[0]?.experience }}</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-money-bill-wave info-icon"></i>
+            <div>
+              <span class="info-label">Salaire</span>
+              <span class="info-value">{{ jobs[0]?.salary }} TND</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt info-icon"></i>
+            <div>
+              <span class="info-label">Localisation</span>
+              <span class="info-value">{{ jobs[0]?.location }}</span>
+            </div>
+          </div>
+          
+          <div class="info-item">
+            <i class="fas fa-users info-icon"></i>
+            <div>
+              <span class="info-label">Recruteurs</span>
+              <span class="info-value">{{ jobs[0]?.nbre_recruteurs }}</span>
+            </div>
+          </div>
+        </div>
       </div>
-  
-      <!-- <div class="card" id="coordinate">
-        <h3 class="text-md text-gray-700 text-semibold mb-2">Vos coordonnées</h3>
-        <p class="text-sm text-gray-600"><span class="card-bold">Nom:</span> ben smida aziz</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Email:</span> azizbensmida0gmail.com</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Statut:</span> célibataire</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Age:</span> 24</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Adresse:</span> 07rue alibelhouene</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">Num de téléphone:</span> 20834585</p>
-        <p class="text-sm text-gray-600"><span class="card-bold">LinkedIn:</span></p>
-      </div> -->
     </div>
     
     <!-- Main Content -->
-    <div class="main-content" >
-      <div class="card card-blue">
-        <div class="flex-between">
-          <div>
-            <p class="text-sm">{{ jobs[0]?.title }}</p>
-            <p class="text-sm">{{ jobs[0]?.company }}</p>
-            
+    <div class="main-content">
+      <div class="card header-card">
+        <div class="mission-header">
+          <div class="mission-title-container">
+            <h1 class="mission-title">{{ jobs[0]?.title }}</h1>
+            <span class="mission-ref">Réf: {{ jobs[0]?.ref }}</span>
           </div>
-          <div>
-          <p class="text-sm" style="display: flex;justify-content: end; margin-bottom: 2px;">{{ jobs[0]?.ref }}</p>
-          <button class="btn btn-primary" (click)="showPostulerCard = true">
-            Postuler Mission
+          <button class="btn btn-primary apply-btn" (click)="showPostulerCard = true">
+            <i class="fas fa-paper-plane"></i> Postuler
           </button>
-        </div>
         </div>
       </div>
     
       <div class="mission-description">
-    
-        <!-- <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Type de contrat</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].type }}</p>
+        <div class="content-section">
+          <h3 class="section-title">
+            <i class="fas fa-file-alt section-icon"></i>
+            Description de la mission
+          </h3>
+          <p class="section-content">{{ jobs[0]?.description }}</p>
         </div>
     
         <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Date de début</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].date_debut | date }}</p>
+          <h3 class="section-title">
+            <i class="fas fa-star section-icon"></i>
+            Avantages de la mission
+          </h3>
+          <p class="section-content">{{ jobs[0]?.avantages }}</p>
         </div>
     
         <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Date de fin</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].date_fin | date }}</p>
-        </div> -->
-    
-        <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Description de la mission</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0]?.description }}</p>
+          <h3 class="section-title">
+            <i class="fas fa-tasks section-icon"></i>
+            Tâches principales
+          </h3>
+          <p class="section-content">{{ jobs[0]?.competences }}</p>
         </div>
     
         <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Avantages De La Mission</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0]?.avantages }}</p>
+          <h3 class="section-title">
+            <i class="fas fa-clipboard-check section-icon"></i>
+            Exigences
+          </h3>
+          <p class="section-content">{{ jobs[0]?.exigences }}</p>
         </div>
-    
-        <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Futures Tâches</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0]?.competences }}</p>
-        </div>
-    
-        <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Exigences</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0]?.exigences }}</p>
-        </div>
-    
-        <!-- <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Expérience requise</h3>
-          <p class="text-sm text-gray-600">{{ jobs[0].experience }}</p>
-        </div> -->
-    
-        <!-- <div class="content-section">
-          <h3 class="text-md text-gray-700 text-semibold mb-2">Langues</h3>
-          <ul class="list-disc text-sm text-gray-600 ml-4">
-            <li *ngFor="let lang of jobs[0].langue">{{ lang }}</li>
-          </ul>
-        </div> -->
       </div>
     </div>
     
-  
     <!-- Postuler Card -->
     <div *ngIf="showPostulerCard" class="postuler-card">
-      <h2 class="text-lg text-gray-800 text-semibold mb-4">Postulez à cette mission</h2>
+      <div class="postuler-header">
+        <h2 class="postuler-title">Postuler à cette mission</h2>
+        <button class="close-btn" (click)="DesactiverCard()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
   
-      <p class="text-sm text-gray-700 mb-2">
-        Ajoutez votre lettre de motivation si votre CV est déjà rempli. Sinon, vous pouvez le compléter en cliquant sur le bouton
-        ci-dessous.
-      </p>
-  
-      <button class="btn btn-primary mb-4">
-        Consulter Mon CV
-      </button>
-  
-      <p class="text-sm text-gray-700 mb-2">Déposez votre lettre de motivation:</p>
-  
-      <!-- File Drop Area -->
-      <div 
-        class="file-drop-area"
-        [class.dragging]="isDragging"
-        (dragover)="onDragOver($event)"
-        (dragleave)="onDragLeave($event)"
-        (drop)="onDrop($event)"
-        (click)="fileInput.click()"
-      >
-        Déplacer le fichier ici
+      <div class="postuler-content">
+        <p class="postuler-text">
+          Ajoutez votre lettre de motivation si votre CV est déjà rempli. Sinon, vous pouvez le compléter en cliquant sur le bouton ci-dessous.
+        </p>
+    
+        <button class="btn btn-secondary cv-btn">
+          <i class="fas fa-file-alt"></i> Consulter Mon CV
+        </button>
+    
+        <p class="upload-label">Déposez votre lettre de motivation:</p>
+    
+        <!-- File Drop Area -->
+        <div 
+          class="file-drop-area"
+          [class.dragging]="isDragging"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+          (click)="fileInput.click()"
+        >
+          <i class="fas fa-cloud-upload-alt upload-icon"></i>
+          <p class="upload-text">Déplacer le fichier ici ou cliquez pour parcourir</p>
+          <p class="upload-hint">Format accepté: PDF (max 20 Mo)</p>
+        </div>
+        
+        <!-- Hidden File Input -->
+        <input 
+          type="file" 
+          #fileInput 
+          accept=".pdf" 
+          class="hidden" 
+          (change)="onFileSelected($event)"
+        />
+        
+        <!-- File Info -->
+        <div *ngIf="uploadedFile" class="file-info">
+          <i class="fas fa-file-pdf file-icon"></i>
+          <span class="file-name">{{ uploadedFile.name }}</span>
+        </div>
       </div>
       
-      <!-- Hidden File Input -->
-      <input 
-        type="file" 
-        #fileInput 
-        accept=".pdf" 
-        class="hidden" 
-        (change)="onFileSelected($event)"
-      />
-      
-      <!-- File Info -->
-      <div *ngIf="uploadedFile" class="flex items-center text-gray-600 text-sm mb-4">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
-          <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4z" />
-          <path fill-rule="evenodd" d="M18 6a1 1 0 00-1-1H3a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1V6zM6 7a1 1 0 00-1 1v4a1 1 0 001 1h8a1 1 0 001-1V8a1 1 0 00-1-1H6z" clip-rule="evenodd" />
-        </svg>
-        {{ uploadedFile.name }}
-      </div>
-      
-      <div class="flex-end">
-        <button class="btn btn-secondary mr-2" (click)="DesactiverCard()">
+      <div class="postuler-actions">
+        <button class="btn btn-outline" (click)="DesactiverCard()">
           Annuler
         </button>
         <button class="btn btn-primary" (click)="AciverCard()">
-          Postuler Mission
+          <i class="fas fa-paper-plane"></i> Postuler
         </button>
       </div>
     </div>
-</div>
+  </div>
 </div>
