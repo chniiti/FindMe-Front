@@ -1,82 +1,160 @@
 <!-- Navbar Header -->
-<header class="flex items-center justify-between px-4 py-3 bg-white shadow-md">
-<!-- <header class="sticky top-0 z-50 flex items-center justify-between px-4 py-3 bg-white shadow-md"> -->
-  <div class="header-left">
-    <div>Find Me</div>
-  </div>
-  <nav class="hidden md:flex space-x-4">
-    <a routerLink="/acceuil-find-me" class="text-gray-700 hover:text-indigo-600 font-small">Accueil</a>
-    <a routerLink="/Missions" class="text-gray-700 hover:text-indigo-600 font-small">Mission & Offre D'emploi</a>
-    <a *ngIf="roleFromToken" routerLink="/cv" class="text-gray-700 hover:text-indigo-600 font-small">Cv</a>
-    
-  </nav>
-  <div *ngIf="!roleFromToken"  class="hidden md:flex space-x-2">
-    <button routerLink="/login" class="bg-indigo-600 text-white px-4 py-2 rounded">Connexion</button>
-    <button routerLink="/session-login" class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded">Inscrit</button>
-  </div>
-  <div class="relative inline-block text-left hidden md:inline-block" *ngIf="roleFromToken">
-    
-    <div #dropdownToggle class="flex items-center cursor-pointer" (click)="toggleDropdown()" 
-         [attr.aria-expanded]="showDropdown" aria-haspopup="true" role="button" tabindex="0">
-      <span class="text-sm text-gray-700 mr-2">{{this.profile?.firstName}} {{this.profile?.lastName}}</span>
-      <img *ngIf="this.ImageProfile" src="{{this.ImageProfile}}" alt="Profile" class="rounded-full h-10 w-10 border border-purple-200">
+<header class="navbar-container">
+  <div class="navbar-content">
+    <!-- Logo Section -->
+    <div class="navbar-logo">
+      <a routerLink="/acceuil-find-me" class="logo-link">
+        <span class="logo-text">Find<span class="logo-accent">Me</span></span>
+      </a>
     </div>
-  
-    <div #dropdownMenu *ngIf="showDropdown" class="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded shadow-lg" id="DopdownProfile">
-      <button routerLink="/cv" (click)="toggleDropdown()" class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Mon Cv</button>
-      <button (click)="logout(); toggleDropdown()" class="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 hover:text-red-800">Déconnecter</button>
+
+    <!-- Navigation Links (Desktop) -->
+    <nav class="navbar-links">
+      <a routerLink="/acceuil-find-me" class="nav-link" routerLinkActive="active">
+        <i class="fas fa-home nav-icon"></i>
+        <span>Accueil</span>
+      </a>
+      <a routerLink="/Missions" class="nav-link" routerLinkActive="active">
+        <i class="fas fa-briefcase nav-icon"></i>
+        <span>Missions & Offres</span>
+      </a>
+      <a *ngIf="roleFromToken" routerLink="/cv" class="nav-link" routerLinkActive="active">
+        <i class="fas fa-file-alt nav-icon"></i>
+        <span>Mon CV</span>
+      </a>
+    </nav>
+
+    <!-- Auth Buttons (Desktop) -->
+    <div *ngIf="!roleFromToken" class="navbar-auth">
+      <button routerLink="/login" class="btn-login">
+        <i class="fas fa-sign-in-alt btn-icon"></i>
+        <span>Connexion</span>
+      </button>
+      <button routerLink="/session-login" class="btn-register">
+        <i class="fas fa-user-plus btn-icon"></i>
+        <span>Inscription</span>
+      </button>
     </div>
+
+    <!-- User Profile (Desktop) -->
+    <div class="navbar-profile" *ngIf="roleFromToken">
+      <div #dropdownToggle class="profile-toggle" (click)="toggleDropdown()" 
+           [attr.aria-expanded]="showDropdown" aria-haspopup="true" role="button" tabindex="0">
+        <div class="profile-info">
+          <span class="profile-name">{{this.profile?.firstName}} {{this.profile?.lastName}}</span>
+          <i class="fas fa-chevron-down profile-arrow" [class.rotate]="showDropdown"></i>
+        </div>
+        <div class="profile-avatar">
+          <img *ngIf="this.ImageProfile" [src]="this.ImageProfile" alt="Profile" class="avatar-img">
+          <div *ngIf="!this.ImageProfile" class="avatar-placeholder">
+            <span>{{getInitials()}}</span>
+          </div>
+        </div>
+      </div>
+    
+      <div #dropdownMenu *ngIf="showDropdown" class="profile-dropdown" id="DopdownProfile">
+        <div class="dropdown-header">
+          <span class="dropdown-name">{{this.profile?.firstName}} {{this.profile?.lastName}}</span>
+          <span class="dropdown-email">{{this.email}}</span>
+        </div>
+        <div class="dropdown-divider"></div>
+        <button routerLink="/cv" (click)="toggleDropdown()" class="dropdown-item">
+          <i class="fas fa-file-alt dropdown-icon"></i>
+          <span>Mon CV</span>
+        </button>
+        <button (click)="logout(); toggleDropdown()" class="dropdown-item dropdown-item-danger">
+          <i class="fas fa-sign-out-alt dropdown-icon"></i>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Hamburger Button (Mobile) -->
+    <button
+      (click)="toggleSideBar()"
+      class="navbar-toggle"
+      aria-label="Ouvrir le menu"
+    >
+      <span class="toggle-bar"></span>
+      <span class="toggle-bar"></span>
+      <span class="toggle-bar"></span>
+    </button>
   </div>
-  
-  
-
-
-
-  <!-- Hamburger Button (visible on mobile) -->
-  <button
-    (click)="toggleSideBar()"
-    class="md:hidden flex items-center px-3 py-2 border rounded text-indigo-600 border-indigo-600"
-    aria-label="Open sidebar"
-  >
-    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M4 6h16M4 12h16M4 18h16"/>
-    </svg>
-  </button>
 </header>
 
 <!-- Sidebar Overlay -->
 <div
-  class="fixed inset-0 bg-black bg-opacity-40 z-40 transition-opacity duration-300"
-  *ngIf="showSideBar"
+  class="sidebar-overlay"
+  [class.active]="showSideBar"
   (click)="toggleSideBar()"
 ></div>
 
-<!-- Sidebar -->
+<!-- Sidebar (Mobile) -->
 <aside
-  class="fixed top-0 left-0 h-screen w-1/2 bg-white z-50 shadow-lg transform transition-transform duration-300"
-  [ngClass]="showSideBar ? 'translate-x-0' : '-translate-x-full'"
-  style="max-width: 100vw;"
+  class="sidebar"
+  [class.active]="showSideBar"
 >
-  <div class="flex items-center justify-between p-4 border-b">
-    <!-- <span class="text-lg font-bold text-indigo-600">Menu</span> -->
-    <div class="header-left">
-      <div>Find Me</div>
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <span class="logo-text">Find<span class="logo-accent">Me</span></span>
     </div>
-    <button (click)="toggleSideBar()" aria-label="Close sidebar" class="text-2xl font-bold text-gray-600">&times;</button>
+    <button (click)="toggleSideBar()" class="sidebar-close" aria-label="Fermer le menu">
+      <i class="fas fa-times"></i>
+    </button>
   </div>
-  <nav class="flex flex-col p-4 space-y-4 relative">
-    <a routerLink="/acceuil-find-me" (click)="toggleSideBar()" class="text-gray-700 hover:text-indigo-600 font-medium">Accueil</a>
-    <a routerLink="/Missions" (click)="toggleSideBar()" class="text-gray-700 hover:text-indigo-600 font-medium">Mission & Offre D'emploi</a>
 
-    <div *ngIf="!roleFromToken" class="space-y-4 space-x-2">
-      <button routerLink="/login" (click)="toggleSideBar()" class="mt-4 bg-indigo-600 text-white px-4 py-2 rounded">Connexion</button>
-      <button routerLink="/session-login" (click)="toggleSideBar()" class="mt-2 bg-indigo-100 text-indigo-700 px-4 py-2 rounded">Inscrit</button>
+  <div class="sidebar-content">
+    <!-- User Profile (if logged in) -->
+    <div class="sidebar-user" *ngIf="roleFromToken">
+      <div class="sidebar-avatar">
+        <img *ngIf="this.ImageProfile" [src]="this.ImageProfile" alt="Profile" class="avatar-img">
+        <div *ngIf="!this.ImageProfile" class="avatar-placeholder">
+          <span>{{getInitials()}}</span>
+        </div>
+      </div>
+      <div class="sidebar-user-info">
+        <span class="sidebar-user-name">{{this.profile?.firstName}} {{this.profile?.lastName}}</span>
+        <span class="sidebar-user-email">{{this.email}}</span>
+      </div>
     </div>
-    <div *ngIf="roleFromToken" class="space-y-4">
-      <a routerLink="/sidebar-header-pages" (click)="toggleSideBar()" class="text-gray-700 hover:text-indigo-600 font-medium">Mon Cv</a><br>
-      <button (click)="logout();toggleSideBar()" class="mt-2 bg-indigo-100 text-indigo-700 px-4 py-2 rounded">Déconnecter</button>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Navigation Links -->
+    <nav class="sidebar-nav">
+      <a routerLink="/acceuil-find-me" (click)="toggleSideBar()" class="sidebar-link" routerLinkActive="active">
+        <i class="fas fa-home sidebar-icon"></i>
+        <span>Accueil</span>
+      </a>
+      <a routerLink="/Missions" (click)="toggleSideBar()" class="sidebar-link" routerLinkActive="active">
+        <i class="fas fa-briefcase sidebar-icon"></i>
+        <span>Missions & Offres</span>
+      </a>
+      <a *ngIf="roleFromToken" routerLink="/cv" (click)="toggleSideBar()" class="sidebar-link" routerLinkActive="active">
+        <i class="fas fa-file-alt sidebar-icon"></i>
+        <span>Mon CV</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Auth Buttons -->
+    <div class="sidebar-actions">
+      <div *ngIf="!roleFromToken" class="sidebar-auth">
+        <button routerLink="/login" (click)="toggleSideBar()" class="sidebar-btn sidebar-btn-login">
+          <i class="fas fa-sign-in-alt sidebar-btn-icon"></i>
+          <span>Connexion</span>
+        </button>
+        <button routerLink="/session-login" (click)="toggleSideBar()" class="sidebar-btn sidebar-btn-register">
+          <i class="fas fa-user-plus sidebar-btn-icon"></i>
+          <span>Inscription</span>
+        </button>
+      </div>
+      
+      <button *ngIf="roleFromToken" (click)="logout(); toggleSideBar()" class="sidebar-btn sidebar-btn-logout">
+        <i class="fas fa-sign-out-alt sidebar-btn-icon"></i>
+        <span>Déconnexion</span>
+      </button>
     </div>
-  </nav>
+  </div>
 </aside>
-

@@ -91,7 +91,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
     }
   }
   
-
   ngOnDestroy(): void {
     this.subscription?.unsubscribe();
   }
@@ -128,7 +127,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
     });
   }
   
-
   private clearProfile(): void {
     this.ImageProfile = null;
     this.profile = null;
@@ -156,6 +154,22 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   toggleDropdown(): void {
     this.showDropdown = !this.showDropdown;
+  }
+
+  /**
+   * Génère les initiales de l'utilisateur à partir de son prénom et nom
+   * @returns Les initiales de l'utilisateur ou un placeholder par défaut
+   */
+  getInitials(): string {
+    if (this.profile && this.profile.firstName && this.profile.lastName) {
+      const firstInitial = this.profile.firstName.charAt(0).toUpperCase();
+      const lastInitial = this.profile.lastName.charAt(0).toUpperCase();
+      return `${firstInitial}${lastInitial}`;
+    } else if (this.email) {
+      // Fallback to first letter of email if profile not loaded
+      return this.email.charAt(0).toUpperCase();
+    }
+    return 'U'; // Default fallback (User)
   }
 
   @HostListener('document:click', ['$event'])
