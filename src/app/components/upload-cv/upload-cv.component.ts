@@ -148,4 +148,57 @@ onSave(parsedData:any): void {
       })) || []
     };
   }
+  // Variable pour suivre l'état du glisser-déposer
+  isDragging = false;
+
+  // Méthode pour gérer le glisser sur la zone
+  onDragOver(event: DragEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragging = true;
+  }
+
+  // Méthode pour gérer la sortie du glisser
+  onDragLeave(event: DragEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragging = false;
+  }
+
+  // Méthode pour gérer le dépôt du fichier
+  onDrop(event: DragEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.isDragging = false;
+    
+    if (event.dataTransfer && event.dataTransfer.files.length > 0) {
+      const file = event.dataTransfer.files[0];
+      if (file.type === 'application/pdf') {
+        this.selectedFile = file;
+        // Simuler l'événement de changement
+        const fileList = new DataTransfer();
+        fileList.items.add(file);
+        
+        const changeEvent = {
+          target: {
+            files: fileList.files
+          }
+        };
+        
+        this.onFileSelected(changeEvent);
+      } else {
+        this.errorMessage = 'Seuls les fichiers PDF sont acceptés.';
+      }
+    }
+  }
+
+  // Méthode pour supprimer le fichier sélectionné
+  removeFile() {
+    this.selectedFile = null;
+    this.errorMessage = '';
+    if (this.fileInput && this.fileInput.nativeElement) {
+      this.fileInput.nativeElement.value = '';
+    }
+  }
 }
+

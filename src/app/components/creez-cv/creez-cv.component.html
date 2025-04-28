@@ -1,27 +1,72 @@
-<div class="flex min-h-screen bg-[#f5f7fc]">
-
+<div class="cv-creation-container">
     <!-- Main Content -->
-    <div class="flex-1 p-4">
+    <div class="cv-creation-content">
+    
+      <!-- Création CV Card -->
+      <div class="cv-creation-card">
+        <div class="card-header">
+          <h2 class="card-title">Créez votre CV</h2>
+          <div class="card-decoration"></div>
+        </div>
       
-    <!-- Discover Your Dream Job Message -->
+        <div class="card-body">
+          <p class="card-description">
+            Créez votre CV professionnel en quelques clics : importez un document existant, ou partez de zéro avec notre éditeur intuitif. Choisissez l'option qui correspond le mieux à vos besoins
+          </p>
+        
+          <div class="card-actions">
+            <button 
+              class="btn-primary"
+              (click)="CreateCvApartiePDF()">
+              <i class="fas fa-file-pdf"></i>
+              <span>Commencer à partir du CV PDF</span>
+            </button>        
 
-    <div class="flex justify-center">
-<div class="bg-[#e2e7ff] rounded-xl p-6 w-3/4 max-w-4xl shadow-lg relative mt-16 ml-32">
-    <h2 class="text-lg font-semibold italic text-gray-800 mb-4">Créez votre CV</h2>
-    <p class="text-gray-600 font-semibold mb-12">Vous pouvez commencer par votre profil, mettre à jour un CV conservé dans votre bibliothèque, importer un CV Europass ou créer un nouveau CV. À vous de choisir!</p>
-    <div class="flex justify-center space-x-4">
-        <button 
-        class="bg-[#7a66cc] hover:bg-[#d8dfff] text-white font-semibold py-2 px-4 rounded-full"
-        (click)="CreateCvApartiePDF()">
-        Commencer à partir du CV PDF
-     </button>        
-
-     <button 
-  class="bg-white hover:bg-gray-100 text-[#7a66cc] font-semibold py-2 px-4 rounded-full border border-[#7a66cc]" 
-  (click)="CreateCvManuellement()">
-  Créer mon CV manuellement
-</button>
-    </div>
-</div>
+            <button 
+              class="btn-secondary" 
+              (click)="CreateCvManuellement()">
+              <i class="fas fa-edit"></i>
+              <span>Créer mon CV manuellement</span>
+            </button>
+          </div>
+        </div>
+      
+       
+      
+        <!-- CV Tips Section -->
+        <div class="cv-tips-section">
+          <h3 class="tips-title">Conseils pour un CV efficace</h3>
+          <div class="tips-list">
+            <div class="tip-item">
+              <div class="tip-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="tip-content">
+                <h4>Soyez concis</h4>
+                <p>Un CV de 1-2 pages maximum est idéal pour capter l'attention des recruteurs.</p>
+              </div>
+            </div>
+            <div class="tip-item">
+              <div class="tip-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="tip-content">
+                <h4>Personnalisez votre CV</h4>
+                <p>Adaptez votre CV à chaque offre d'emploi pour mettre en avant les compétences pertinentes.</p>
+              </div>
+            </div>
+            <div class="tip-item">
+              <div class="tip-icon"><i class="fas fa-check-circle"></i></div>
+              <div class="tip-content">
+                <h4>Utilisez des mots-clés</h4>
+                <p>Intégrez des termes spécifiques à votre secteur pour passer les filtres ATS.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      
+        <div class="card-footer">
+          <div class="card-info">
+            <i class="fas fa-info-circle"></i>
+            <span>Choisissez l'option qui vous convient le mieux pour créer un CV professionnel</span>
+          </div>
+        </div>
+      </div>
     </div>
 </div>
