@@ -6,9 +6,9 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class ApiRoutingServiceUser {
-  private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/v1/users'; // Make sure this URL is correct for your API
+  //private apiUrl = 'https://find-me.2.1-user.dpc.com.tn/api/v1/users'; // Make sure this URL is correct for your API
 
-  // private apiUrl = 'http://localhost:9068/api/v1/users';
+   private apiUrl = 'http://localhost:9068/api/v1/users';
 
   constructor(private http: HttpClient) { }
 
@@ -31,11 +31,16 @@ export class ApiRoutingServiceUser {
       'Authorization': `Bearer ${token}`,
       'Content-Type': 'application/json'
     });
-
-    // Assuming the backend expects a PUT request to update user by email
-    const url = `${this.apiUrl}/updateByEmail/${email}`; // Update URL to match backend endpoint
+    
+  
+    const encodedEmail = encodeURIComponent(email); 
+    
+    const url = `${this.apiUrl}/update?email=${encodedEmail}`;
+  
     return this.http.put(url, updatedUserData, { headers });
   }
+  
+  
 
   // Request API POST method
   requestApi(urlPath: string, body: any, params?: HttpParams): Observable<string> {
