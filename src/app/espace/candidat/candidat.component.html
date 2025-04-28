@@ -1,115 +1,145 @@
 <div class="flex min-h-screen bg-[#f5f7fc]">
-  <!-- Sidebar -->
-  <aside class="fixed top-10 left-2 h-full " style="width: 19%;margin-left: 5%;">
-    <div class="ml-6 mt-16">
-      <!-- Profile and Navigation Card -->
-      <div class="rounded-lg bg-white shadow-md mb-4">
-        <div class="p-2 text-center">
-          <img *ngIf="this.ImageProfile" src="{{this.ImageProfile}}"
-               alt="Profile"
-               class="rounded-full h-24 w-24 mx-auto mb-4 border border-purple-200">
-          <h2 class="text-lg font-semibold text-gray-800 mb-2">{{this.profile?.firstName}} {{this.profile?.lastName}}</h2>
-          <p class="text-sm text-gray-500 mb-1">{{this.profile?.titre}}</p>
+  <!-- Sidebar améliorée -->
+  <aside class="fixed top-0 left-0 h-full shadow-lg bg-white z-10" style="width: 280px;">
+    <div class="h-full flex flex-col">
+      <!-- En-tête de la sidebar avec logo -->
+      <div class="sidebar-header p-4 border-b border-gray-200 bg-gradient-to-r from-[#f9fafb] to-[#f3f4f6]">
+        <h1 class="text-xl font-bold text-gray-800">Find<span class="text-[#5A3FC9]">Me</span></h1>
+      </div>
+      
+      <!-- Profil utilisateur -->
+      <div class="p-5">
+        <div class="profile-card rounded-xl bg-white shadow-md p-6 text-center relative overflow-hidden">
+          <!-- Fond décoratif -->
+          <div class="absolute top-0 left-0 right-0 h-24 bg-gradient-to-r from-[#5A3FC9]/10 to-[#7367F0]/10"></div>
+          
+          <!-- Image de profil -->
+          <div class="relative">
+            <div class="profile-image-container mx-auto mb-4">
+              <img *ngIf="this.ImageProfile" [src]="this.ImageProfile"
+                   alt="Profile"
+                   class="rounded-full h-24 w-24 object-cover border-4 border-white shadow-md">
+              <div *ngIf="!this.ImageProfile" class="profile-placeholder h-24 w-24 rounded-full flex items-center justify-center bg-[#5A3FC9]/20 text-[#5A3FC9] text-2xl font-bold">
+                {{this.profile?.firstName?.charAt(0) || ''}}{{this.profile?.lastName?.charAt(0) || ''}}
+              </div>
+            </div>
+          </div>
+          
+          <!-- Informations utilisateur -->
+          <h2 class="text-lg font-semibold text-gray-800 mb-1">{{this.profile?.firstName || 'Prénom'}} {{this.profile?.lastName || 'Nom'}}</h2>
+          <p class="text-sm text-gray-500 mb-3">{{this.profile?.titre || 'Titre professionnel'}}</p>
+          
+          <!-- Bouton de profil -->
           <a [routerLink]="['/profil']"
-             class="inline-block bg-[#5A3FC9] text-white font-semibold py-2 px-4 rounded-full mt-4 shadow-md 
-                    hover:bg-[#3C1DA5] transition duration-300">
-            Vérifier mon profil
+             class="profile-button inline-flex items-center justify-center bg-[#5A3FC9] text-white font-semibold py-2 px-4 rounded-lg shadow-md 
+                    hover:bg-[#3C1DA5] transition duration-300 w-full">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            Voir mon profil
           </a>
         </div>
-        <!-- Navigation -->
-        <nav>
-          <ul *ngIf="urlEndString === 'cv' || urlEndString === 'Missions' || urlEndString === 'profil'" class="px-4">
-            <!-- CV Items -->
-            <li *ngIf="urlEndString === 'cv'" class="mb-2">
-              <a (click)="activeSection = 'accueil'"
-                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
-                 [class.bg-purple-100]="activeSection === 'accueil'">
-                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                </svg>
-                Espace Cv
-              </a>
-            </li>
-
-            <li *ngIf="urlEndString === 'cv'" class="mb-2">
-              <a (click)="activeSection = 'cvmanuelle'"
-                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
-                 [class.bg-purple-100]="activeSection === 'cvmanuelle'">
-                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M7 7h10M7 11h10M7 15h6M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
-                </svg>
-                Remplir CV Manuelle
-              </a>
-            </li>
-
-            <li *ngIf="urlEndString === 'cv'" class="mb-2">
-              <a (click)="activeSection = 'uploadcvpdf'"
-                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
-                 [class.bg-purple-100]="activeSection === 'uploadcvpdf'">
-                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5 5 5M12 15V5" />
-                </svg>
-                Remplir CV a partir du PDF
-              </a>
-            </li>
-
-            <!-- Missions Section -->
-            <li *ngIf="urlEndString === 'Missions'" class="mb-2">
-              <a (click)="activeSection = 'accueil'"
-                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
-                 [class.bg-purple-100]="activeSection === 'accueil'">
-                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                </svg>
-                Mission & Offre
-              </a>
-            </li>
-            <!-- User Section -->
-            <li *ngIf="urlEndString === 'profil'" class="mb-2">
-              <a routerLink="/cv"
-                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
-                 [class.bg-purple-100]="activeSection === 'espacecv'">
-                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                </svg>
-                Espace Cv
-              </a>
-            </li>
-            <li *ngIf="urlEndString === 'profil'" class="mb-2">
-              <a routerLink="/Missions"
-                 class="flex items-center text-gray-700 hover:text-purple-700 px-2 py-2 rounded-md hover:bg-purple-50 cursor-pointer"
-                 [class.bg-purple-100]="activeSection === 'espacecv'">
-                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
-                </svg>
-                Espace Mission
-              </a>
-            </li>
-            <!-- Logout -->
-            <li class="mt-6 border-t mb-4">
-              <a (click)="logout()"
-                 class="flex items-center text-red-600 hover:text-red-800 px-2 py-2 rounded-md hover:bg-red-100 cursor-pointer">
-                <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v1" />
-                </svg>
-                Déconnexion
-              </a>
-            </li>
-          </ul>
-        </nav>
       </div>
+      
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto px-4 py-2">
+        <ul *ngIf="urlEndString === 'cv' || urlEndString === 'Missions' || urlEndString === 'profil'" class="space-y-1">
+          <!-- CV Items -->
+          <li *ngIf="urlEndString === 'cv'">
+            <h3 class="text-xs uppercase font-semibold text-gray-500 tracking-wider px-3 py-2">Espace CV</h3>
+            <a (click)="activeSection = 'accueil'"
+               class="nav-link flex items-center text-gray-700 hover:text-[#5A3FC9] px-3 py-3 rounded-lg hover:bg-[#5A3FC9]/10 cursor-pointer transition-all duration-200"
+               [class.active-link]="activeSection === 'accueil'">
+              <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M3 12l9-9 9 9v9a2 2 0 01-2 2h-4a2 2 0 01-2-2V15H9v6a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+              </svg>
+              <span>Accueil CV</span>
+            </a>
+          </li>
+
+          <li *ngIf="urlEndString === 'cv'">
+            <a (click)="activeSection = 'cvmanuelle'"
+               class="nav-link flex items-center text-gray-700 hover:text-[#5A3FC9] px-3 py-3 rounded-lg hover:bg-[#5A3FC9]/10 cursor-pointer transition-all duration-200"
+               [class.active-link]="activeSection === 'cvmanuelle'">
+              <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M7 7h10M7 11h10M7 15h6M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+              </svg>
+              <span>Remplir CV Manuellement</span>
+            </a>
+          </li>
+
+          <li *ngIf="urlEndString === 'cv'">
+            <a (click)="activeSection = 'uploadcvpdf'"
+               class="nav-link flex items-center text-gray-700 hover:text-[#5A3FC9] px-3 py-3 rounded-lg hover:bg-[#5A3FC9]/10 cursor-pointer transition-all duration-200"
+               [class.active-link]="activeSection === 'uploadcvpdf'">
+              <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5 5 5M12 15V5" />
+              </svg>
+              <span>Importer CV PDF</span>
+            </a>
+          </li>
+
+          <!-- Missions Section -->
+          <li *ngIf="urlEndString === 'Missions'">
+            <h3 class="text-xs uppercase font-semibold text-gray-500 tracking-wider px-3 py-2">Missions</h3>
+            <a (click)="activeSection = 'accueil'"
+               class="nav-link flex items-center text-gray-700 hover:text-[#5A3FC9] px-3 py-3 rounded-lg hover:bg-[#5A3FC9]/10 cursor-pointer transition-all duration-200"
+               [class.active-link]="activeSection === 'accueil'">
+              <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Missions & Offres</span>
+            </a>
+          </li>
+          
+          <!-- User Section -->
+          <li *ngIf="urlEndString === 'profil'">
+            <h3 class="text-xs uppercase font-semibold text-gray-500 tracking-wider px-3 py-2">Navigation</h3>
+            <a routerLink="/cv"
+               class="nav-link flex items-center text-gray-700 hover:text-[#5A3FC9] px-3 py-3 rounded-lg hover:bg-[#5A3FC9]/10 cursor-pointer transition-all duration-200"
+               [class.active-link]="activeSection === 'espacecv'">
+              <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Espace CV</span>
+            </a>
+          </li>
+          
+          <li *ngIf="urlEndString === 'profil'">
+            <a routerLink="/Missions"
+               class="nav-link flex items-center text-gray-700 hover:text-[#5A3FC9] px-3 py-3 rounded-lg hover:bg-[#5A3FC9]/10 cursor-pointer transition-all duration-200"
+               [class.active-link]="activeSection === 'espacecv'">
+              <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Espace Mission</span>
+            </a>
+          </li>
+        </ul>
+        
+        <!-- Logout -->
+        <div class="mt-6 pt-6 border-t border-gray-200">
+          <button (click)="logout()"
+                 class="flex w-full items-center text-red-600 hover:text-red-800 px-3 py-3 rounded-lg hover:bg-red-50 cursor-pointer transition-all duration-200">
+            <svg class="h-5 w-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v1" />
+            </svg>
+            <span>Déconnexion</span>
+          </button>
+        </div>
+      </nav>
     </div>
   </aside>
 
-  <!-- Main Content -->
-  <main class="ml-64 flex-1 p-8 overflow-y-auto">
+  <!-- Main Content avec marge ajustée -->
+  <main class="ml-[280px] flex-1 p-8 overflow-y-auto">
     <ng-container [ngSwitch]="activeSection">
       <div *ngSwitchCase="'accueil'">
         <app-profil *ngIf="urlEndString === 'profil'" ></app-profil>
@@ -125,14 +155,10 @@
         <app-information-cv></app-information-cv>
       </div>
 
-      
       <div *ngSwitchDefault>
         <h2 class="text-2xl font-bold mb-4">Sélectionnez une section</h2>
         <p>Veuillez choisir une section dans le menu de gauche.</p>
       </div>
-
-
-
     </ng-container>
   </main>
 </div>
