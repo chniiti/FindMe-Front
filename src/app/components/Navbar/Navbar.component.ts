@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { DocumentServiceService } from '../../services/document-service.service';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 import { jwtDecode } from 'jwt-decode';
+import { CvService } from '../../services/cv.service';
 
 @Component({
   selector: 'app-Navbar',
@@ -34,7 +35,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
     private router: Router,
     private authService: AuthService,
     private documentService: DocumentServiceService,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    private cvService: CvService,
   ) {}
 
   ngOnInit(): void {
@@ -123,6 +125,16 @@ export class NavbarComponent implements OnInit, OnDestroy {
       },
       error: (error) => {
         console.error('❌ Erreur lors de la récupération des infos personnelles', error);
+      }
+    });
+    this.cvService.getCvByUserId(this.userId!).subscribe(cv => {
+      console.log("aziz")
+        if (cv) {
+        if (cv.titreDeProfil) {
+          sessionStorage.setItem("TitreProfile", cv.titreDeProfil);
+        }
+      } else {
+        console.warn("⚠️ Aucun CV trouvé pour cet utilisateur.");
       }
     });
   }

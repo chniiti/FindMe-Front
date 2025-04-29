@@ -38,7 +38,7 @@ style="display:none" (change)="onFileSelected($event)" />
                     <div class="card-body">
                         <!-- Informations Personnelles -->
                         <div class="section-header">
-                            <h3>Informations Professionnelles</h3>
+                            <h3>Informations Personnelles</h3>
                             <button (click)="editBlock('personal')"
 class="edit-button">
                                 <i class="fas fa-pen"></i>
@@ -47,9 +47,18 @@ class="edit-button">
                         <div *ngIf="isEditingPersonal">
                             <div class="form-group">
                                 <input [(ngModel)]="profileName"
-class="form-control" placeholder="Nom et prénom" />
-                                <input [(ngModel)]="profileBirthDate"
-class="form-control" placeholder="Date de naissance" />
+class="form-control" placeholder="Nom" />
+
+
+<input [(ngModel)]="profilePrenom"
+class="form-control" placeholder="Prenom" />
+<input
+type="date"
+[(ngModel)]="profileBirthDate"
+class="form-control"
+placeholder="Date de naissance"
+/>
+
                                 <textarea
 [(ngModel)]="profileDescription" class="form-control"
 placeholder="Résumé professionnel"></textarea>
@@ -61,8 +70,8 @@ class="save-button">
                         </div>
                         <div *ngIf="!isEditingPersonal"
 class="info-group">
-                            <p><strong>Nom:</strong> {{ profileName
-}}</p>
+                            <p><strong>Nom:</strong> {{ profileName}}</p> 
+                            <p><strong>Prénom:</strong> {{ profilePrenom}}</p>
                             <p><strong>Date de naissance:</strong> {{
 profileBirthDate }}</p>
                             <div class="description-text">

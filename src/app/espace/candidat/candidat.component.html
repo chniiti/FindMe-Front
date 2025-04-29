@@ -27,7 +27,7 @@
           
           <!-- Informations utilisateur -->
           <h2 class="text-lg font-semibold text-gray-800 mb-1">{{this.profile?.firstName || 'Prénom'}} {{this.profile?.lastName || 'Nom'}}</h2>
-          <p class="text-sm text-gray-500 mb-3">{{this.profile?.titre || 'Titre professionnel'}}</p>
+          <p class="text-sm text-gray-500 mb-3">{{this.TitreProfile }}</p>
           
           <!-- Bouton de profil -->
           <a [routerLink]="['/profil']"

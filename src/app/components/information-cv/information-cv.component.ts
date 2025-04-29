@@ -355,7 +355,11 @@ popupTitle: string = '';
   levels: string[] = ['Débutant', 'Intermédiaire', 'Avancé', 'Courant', 'Langue Maternelle'];
 
   AjouterTitreDeProfil(): void {
-    if (!this.titreDeProfilControl.value) {
+    if (this.titreDeProfilControl.value) {
+      sessionStorage.setItem("TitreProfile", this.titreDeProfilControl.value ?? '');
+
+      this.authService.notifyProfileUpdate();}
+    else if (!this.titreDeProfilControl.value) {
       this.showAlert('Attention', 'Veuillez saisir un titre pour votre profil', 'info');
       return;
     }

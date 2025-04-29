@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 import { DocumentServiceService } from '../../services/document-service.service';
 import { Subscription } from 'rxjs';
+import { CvService } from '../../services/cv.service';
 
 @Component({
   selector: 'app-candidat-espace',
@@ -12,6 +13,7 @@ import { Subscription } from 'rxjs';
   styleUrl: './candidat.component.scss'
 })
 export class CandidatEspaceComponent implements OnInit, OnDestroy {
+  TitreProfile: string | null = null;
   ImageProfile: string | null = null;
   profile: any = null;
   userId: number | null = null;
@@ -19,13 +21,15 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
   activeSection: string = 'accueil';
   urlEndString: string = '';
   private subscription?: Subscription;
+  titreDeProfil: string=''
 
   constructor(
     private apiRoutingServiceUser: ApiRoutingServiceUser,
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
     private authService: AuthService,
-    private documentService: DocumentServiceService
+    private documentService: DocumentServiceService,
+    private cvService: CvService
   ) {
     if (isPlatformBrowser(this.platformId)) {
       this.getUrlEndString();
@@ -45,6 +49,7 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
       }
     }
   }
+  
 
   ngOnInit() {
     if (!isPlatformBrowser(this.platformId)) return;
@@ -59,10 +64,12 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
     // Try to load from sessionStorage first
     const storedProfile = sessionStorage.getItem('profile');
     const storedImageProfile = sessionStorage.getItem('ImageProfile');
+    const storedTitreProfile = sessionStorage.getItem("TitreProfile");
 
-    if (storedProfile && storedImageProfile) {
+    if (storedProfile && storedImageProfile && storedTitreProfile ) {
       this.profile = JSON.parse(storedProfile);
       this.ImageProfile = storedImageProfile;
+      this.TitreProfile = storedTitreProfile;
       console.log('✅ Loaded profile and image from sessionStorage');
     } else {
       // If not in sessionStorage, load from API
@@ -88,6 +95,8 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
 
     this.loadProfileImage(token);
     this.loadUserProfile(token);
+    this.loadTitreProfile(this.userId)   
+    
   }
 
   private loadProfileImage(token: string): void {
@@ -123,9 +132,20 @@ export class CandidatEspaceComponent implements OnInit, OnDestroy {
       }
     );
   }
-
+  private loadTitreProfile(userId: number): void {
+    this.cvService.getCvByUserId(this.userId!).subscribe(cv => {
+        if (cv) {
+        if (cv.titreDeProfil) {
+          sessionStorage.setItem("TitreProfile", cv.titreDeProfil);
+        }
+      } else {
+        console.warn("⚠️ Aucun CV trouvé pour cet utilisateur.");
+      }
+    });
+  }
   private clearProfile(): void {
     this.ImageProfile = null;
+    this.TitreProfile=null;
     this.profile = null;
     this.userId = null;
     this.email = null;

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from './auth.service';
 import { Cv } from '../_model/Cv';
-import { Observable, Subject } from 'rxjs'; // Ajout de Subject ici
+import { Observable, Subject, BehaviorSubject  } from 'rxjs'; // Ajout de Subject ici
 
 
 
@@ -16,6 +16,9 @@ export class CvService {
   private apiUrl = 'http://localhost:9158/api/v1';
 
   public cvUpdated = new Subject<Cv>();
+
+  public titreProfilSubject= new BehaviorSubject<string | null>(null)
+
 
   // private apiUrl = 'https://find-me.2.1-cv.dpc.com.tn/api/v1'; 
   //private apiUrl = 'http://localhost:9158/api/v1';
@@ -49,6 +52,8 @@ export class CvService {
   saveCv(userId: number,cvData: Cv): Observable<Cv> {
     return this.http.post<Cv>(`${this.apiUrl}/save`, cvData);
   }
+
+
 
   
 }

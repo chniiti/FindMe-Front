@@ -4,6 +4,8 @@ import { Component, Inject, PLATFORM_ID, OnInit } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ApiRoutingServiceUser } from '../../services/api-routing-user.service';
 import { User } from '../../models/User.model';
+import { FormBuilder, FormGroup, FormArray, Validators, FormControl } from '@angular/forms';
+
 
 @Component({
   selector: 'app-carte-profil-candiat',
@@ -14,14 +16,17 @@ export class CarteProfilCandiatComponent implements OnInit {
 
   profilePicture: string = '';
   profileTitre: string = 'Titre';
-  profileName: string = 'Nom et prénom';
+  profileName: string = 'Nom';
+  profilePrenom: string= 'prenom';
   profileEmail: string = 'aaaa@aaaa.aaa';
   profilePhone: string = '+216 00000000';
   profileLinkedIn: string = 'Entrer lien de LinkedIn';
   profileLocation: string = 'Addresse';
-  profileBirthDate: string = '...';
+  profileBirthDate: string = 'Année-moi-jour';
   profileDescription: string = 'Résumé professionnel';
   profileSexe: any;
+  titreDeProfilControl = new FormControl('');
+  
 
   // Editing states
   isEditingContact: boolean = false;
@@ -142,7 +147,8 @@ export class CarteProfilCandiatComponent implements OnInit {
   updateProfile(): void {
     if (this.userData) {
       this.profileTitre = this.userData.nomSociete || 'Titre';
-      this.profileName = `${this.userData.firstName || ''} ${this.userData.lastName || ''}`.trim() || 'Nom et prénom';
+      this.profileName = this.userData.lastName;
+      this.profilePrenom= this.userData.firstName ;
       this.profileEmail = this.userData.email || 'aaaa@aaaa.aaa';
       this.profilePhone = this.userData.phone || '+216 00000000';
       this.profileLinkedIn = this.userData.linkedinUrl || 'Entrer lien de LinkedIn';
@@ -182,6 +188,16 @@ export class CarteProfilCandiatComponent implements OnInit {
     this.apiServiceUser.updateUserByEmail(this.userData.email, updatedData, token).subscribe({
       next: (response) => {
         console.log('User updated successfully:', response);
+        const storedProfile = sessionStorage.getItem('profile');
+const existingProfile = storedProfile ? JSON.parse(storedProfile) : {};
+
+existingProfile.firstName = updatedData.firstName;
+existingProfile.lastName = updatedData.lastName;
+
+sessionStorage.setItem('profile', JSON.stringify(existingProfile));
+
+        
+        this.authService.notifyProfileUpdate();
         this.loadUserData();
       },
       error: (error) => {
@@ -210,10 +226,8 @@ export class CarteProfilCandiatComponent implements OnInit {
         this.userData.nomSociete = newValue;
         this.profileTitre = newValue;
       } else if (field === 'name') {
-        const names = newValue.split(' ');
-        this.userData.firstName = names[0] || '';
-        this.userData.lastName = names.slice(1).join(' ') || '';
-        this.profileName = newValue;
+        this.profileName = this.userData.lastName;
+        this.profilePrenom = this.userData.firstName;
       } else if (field === 'birthdate') {
         // Handle date conversion
         this.userData.dateOfBirth = new Date(newValue);
@@ -258,9 +272,8 @@ export class CarteProfilCandiatComponent implements OnInit {
       this.isSavedPersonal = true;
       this.isEditingPersonal = false;
   
-      const names = this.profileName.trim().split(' ');
-      this.userData.firstName = names[0] || '';
-      this.userData.lastName = names.slice(1).join(' ') || '';
+      this.userData.firstName = this.profilePrenom;
+      this.userData.lastName = this.profileName;
       this.userData.dateOfBirth = this.profileBirthDate as any;
       this.userData.sexe = this.profileDescription;
       this.userData.email = this.profileEmail; // 🔵 ici aussi !
